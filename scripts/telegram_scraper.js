@@ -1299,7 +1299,7 @@ async function fetchMessagesWithCatchUp(client, target, lastSeenId, state) {
   return { messages, catchUpPages };
 }
 
-export async function extractListingsFromTarget(client, target, state = {}) {
+export async function extractListingsFromTarget(client, target, state = {}, archiveDb = configuredSupabase) {
   if (!state.lastSeenMessageIds) {
     state.lastSeenMessageIds = {};
   }
@@ -1330,6 +1330,11 @@ export async function extractListingsFromTarget(client, target, state = {}) {
       listings: [],
     };
   }
+
+  // Store the entire new batch before parsing. Retrying an interrupted batch
+  // uses the same channel/message IDs and leaves already archived rows intact.
+  const archived = await archiveChannelMessages(archiveDb, newMessages, target.token, target.displayLabel);
+  console.log(`${target.displayLabel}: ensured ${archived} raw message(s) in channel_messages.`);
 
   // Cluster messages by sender + time proximity or groupedId (albums)
   const clusters = mergeAdjacentClusters(clusterMessages(newMessages));
@@ -1528,20 +1533,6 @@ export async function extractListingsFromTarget(client, target, state = {}) {
     `${target.displayLabel}: photo matching summary. Cluster-matched: ${matchedPhotoCount}, no public photo: ${noPublicPhotoCount}.`,
   );
 
-  // Archive ALL raw messages to channel_messages table for BI
-  if (supabase) {
-    const allRawMessages = clusters.flatMap((c) => c.rawMessages || []);
-    if (allRawMessages.length > 0) {
-      const channelId = target.token;
-      const channelName = target.displayLabel;
-      const archived = await archiveChannelMessages(supabase, allRawMessages, channelId, channelName);
-      if (archived > 0) {
-        console.log(`${target.displayLabel}: archived ${archived} raw message(s) to channel_messages.`);
-      }
-    }
-  }
-
-  // Processing succeeded end-to-end — now it is safe to advance the mark.
   commitHighWaterMark();
 
   return {

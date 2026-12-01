@@ -682,16 +682,15 @@ import { classifyMessageType } from '../src/lib/message_classifier.js';
 export { classifyMessageType };
 
 export async function archiveChannelMessages(supabase, messages, channelId, channelName, companionIdMap = new Map()) {
-  if (!supabase || !Array.isArray(messages) || messages.length === 0) return 0;
-
-  let archived = 0;
+  if (!messages.length) return 0;
+  if (!supabase) throw new Error('Message archive is unavailable.');
   const batch = [];
 
   for (const msg of messages) {
     const msgId = Number(msg.id);
     if (!msgId) continue;
 
-    const text = msg.message || '';
+    const text = msg.message || msg.text || '';
     const messageType = classifyMessageType(text);
 
     batch.push({
@@ -713,26 +712,16 @@ export async function archiveChannelMessages(supabase, messages, channelId, chan
   // Upsert in batches of 50
   for (let i = 0; i < batch.length; i += 50) {
     const chunk = batch.slice(i, i + 50);
-    try {
-      const { error } = await supabase
-        .from('channel_messages')
-        .upsert(chunk, { onConflict: 'channel_id,telegram_message_id', ignoreDuplicates: true });
-
-      if (error && !error.message?.includes('column') && !error.message?.includes('channel_messages')) {
-        console.warn(`Archive batch error: ${error.message}`);
-      } else {
-        archived += chunk.length;
-      }
-    } catch (err) {
-      // Table might not exist yet — skip gracefully
-      if (!err.message?.includes('channel_messages')) {
-        console.warn(`Archive error: ${err.message}`);
-      }
-      break;
+    const { error } = await supabase
+      .from('channel_messages')
+      .upsert(chunk, { onConflict: 'channel_id,telegram_message_id', ignoreDuplicates: true });
+    if (error) {
+      throw new Error(`Message archive failed for ${channelId}: ${error.message}`);
     }
   }
 
-  return archived;
+  // A replay may already have stored some or all of these IDs.
+  return batch.length;
 }
 
 /**
