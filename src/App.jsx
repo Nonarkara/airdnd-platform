@@ -12,7 +12,6 @@ import LiveIntakeStrip from './components/LiveIntakeStrip';
 import ProximityFinder from './components/ProximityFinder';
 import Footer from './components/Footer';
 import AdminGuard from './components/admin/AdminGuard';
-import { listings as backupListings } from './data/mockData';
 import { ensurePlacement } from './lib/placement_client';
 import { auth } from './lib/firebase';
 import { onAuthStateChanged } from 'firebase/auth';
@@ -34,10 +33,6 @@ const REFRESH_INTERVAL_MS = 30_000;
 // before we know we have every operator. A 1200-doc cap silently dropped venues.
 const ALL_LOCATIONS_VALUE = 'all-locations';
 const ALL_TAGS_VALUE = 'all-tags';
-const normalizedBackupListings = normalizeListings(backupListings, {
-  source: 'backup',
-  isFallback: true,
-});
 const ListingMap = lazy(() => import('./components/ListingMap'));
 const Methodology = lazy(() => import('./components/Methodology'));
 const AdminDashboard = lazy(() => import('./components/admin/AdminDashboard'));
@@ -78,21 +73,6 @@ function promotionScore(listing) {
   const mentions = Number(listing?.mentionCount || listing?.mention_count || 0);
   return hits * 10 + mentions;
 }
-const DATA_SOURCE_NOTES = {
-  automatic: {
-    supabase: 'Directory is up to date with the latest listings.',
-    firestore: 'Directory is up to date with the latest listings (via Firestore).',
-    snapshot: 'Showing the latest published snapshot of the directory.',
-    backup: 'Showing cached listings. Live updates will resume shortly.',
-  },
-  manual: {
-    supabase: 'Directory refreshed with the latest listings.',
-    firestore: 'Directory refreshed with the latest listings (via Firestore).',
-    snapshot: 'Refreshed with the latest published snapshot.',
-    backup: 'Refreshed with cached listings.',
-  },
-};
-
 function getLatestListingTimestamp(listings) {
   if (!Array.isArray(listings) || listings.length === 0) {
     return 0;
@@ -210,25 +190,17 @@ async function fetchSnapshotListings() {
 // (public/data.json) and never queries Supabase or Firestore for listings.
 // Supabase restricted the project's org on 2026-10-18; photos now come from
 // the airdnd-media Pages project (see src/lib/media.js).
-async function loadListingsWithFallback(mode = 'automatic') {
-  const notes = DATA_SOURCE_NOTES[mode] || DATA_SOURCE_NOTES.automatic;
-
+async function loadListingsWithFallback(previousSnapshot) {
   try {
-    // Every listing leaves here with a placement verdict (geoPrecision):
-    // a coordinate survives only if its own address confirms it.
-    const snapshotListings = await ensurePlacement(await fetchSnapshotListings());
+    const listings = await ensurePlacement(await fetchSnapshotListings());
+    if (!listings.length) throw new Error('No usable directory records in the snapshot.');
+    return { listings, source: 'snapshot', lastLoadedAt: new Date().toISOString(), warning: null };
+  } catch (error) {
     return {
-      listings: snapshotListings,
-      source: 'snapshot',
-      note: notes.snapshot,
-      warning: null,
-    };
-  } catch (snapshotError) {
-    return {
-      listings: await ensurePlacement(normalizedBackupListings),
-      source: 'backup',
-      note: notes.backup,
-      warning: sanitizeLoadError(snapshotError, 'Snapshot unavailable.'),
+      listings: previousSnapshot?.listings ?? [],
+      source: previousSnapshot ? 'backup' : 'unavailable',
+      lastLoadedAt: previousSnapshot?.lastLoadedAt ?? null,
+      warning: sanitizeLoadError(error, 'Snapshot unavailable.'),
     };
   }
 }
@@ -237,10 +209,9 @@ function createDataState(result) {
   return {
     source: result.source,
     sourceLabel: SOURCE_LABELS[result.source],
-    note: result.note,
     isLoading: false,
     isRefreshing: false,
-    lastLoadedAt: new Date().toISOString(),
+    lastLoadedAt: result.lastLoadedAt,
     warning: result.warning,
   };
 }
@@ -268,8 +239,8 @@ function App() {
   const [mapSource, setMapSource] = useState('directory');
   const [feedListings, setFeedListings] = useState([]);
   const [dataState, setDataState] = useState({
-    source: 'backup',
-    sourceLabel: SOURCE_LABELS.backup,
+    source: 'unavailable',
+    sourceLabel: '',
     note: 'Loading directory listings...',
     isLoading: true,
     isRefreshing: false,
@@ -278,16 +249,18 @@ function App() {
   });
   const isActiveRef = useRef(true);
   const loadInFlightRef = useRef(false);
+  const lastSnapshotRef = useRef(null);
   const pendingAutoRefreshRef = useRef(false);
   const manualLoadRef = useRef(async () => {});
 
   const t = tCtx;
+  const directoryUnavailable = !dataState.isLoading && dataState.source === 'unavailable';
   const deferredSearchTerm = useDeferredValue(searchTerm);
   const metrics = useMemo(() => createMetrics(allListings), [allListings]);
   const intakeSummary = useMemo(() => createIntakeSummary(allListings), [allListings]);
   const displayDataState = useMemo(() => ({
     ...dataState,
-    sourceLabel: t.sourceLabels?.[dataState.source] || dataState.sourceLabel,
+    sourceLabel: dataState.isLoading ? '' : (t.sourceLabels?.[dataState.source] || dataState.sourceLabel),
     note: dataState.isLoading
       ? t.dataNotes?.loading || dataState.note
       : t.dataNotes?.[dataState.source] || dataState.note,
@@ -429,16 +402,16 @@ function App() {
       try {
         setDataState((current) => ({
           ...current,
-          isLoading: current.lastLoadedAt === null,
-          isRefreshing: current.lastLoadedAt !== null,
+          isRefreshing: !current.isLoading,
           warning: null,
         }));
 
-        const result = await loadListingsWithFallback();
+        const result = await loadListingsWithFallback(lastSnapshotRef.current);
         if (!isActiveRef.current) {
           return;
         }
 
+        if (result.source === 'snapshot') lastSnapshotRef.current = result;
         setAllListings(result.listings);
         setDataState(createDataState(result));
       } finally {
@@ -465,16 +438,16 @@ function App() {
       try {
         setDataState((current) => ({
           ...current,
-          isLoading: current.lastLoadedAt === null,
           isRefreshing: true,
           warning: null,
         }));
 
-        const result = await loadListingsWithFallback(mode);
+        const result = await loadListingsWithFallback(lastSnapshotRef.current);
         if (!isActiveRef.current) {
           return;
         }
 
+        if (result.source === 'snapshot') lastSnapshotRef.current = result;
         setAllListings(result.listings);
         setDataState(createDataState(result));
       } finally {
@@ -595,6 +568,7 @@ function App() {
         onRefresh={handleRefresh}
         isRefreshing={dataState.isRefreshing}
         sourceLabel={displayDataState.sourceLabel}
+        sourceUnavailable={directoryUnavailable}
         activeView="directory"
         setActiveView={setActiveView}
         metrics={metrics}
@@ -680,6 +654,7 @@ function App() {
               onRefresh={handleRefresh}
               isRefreshing={dataState.isRefreshing}
               sourceLabel={displayDataState.sourceLabel}
+              sourceUnavailable={directoryUnavailable}
               activeView="places"
               setActiveView={setActiveView}
               metrics={metrics}
@@ -708,6 +683,7 @@ function App() {
               onRefresh={handleRefresh}
               isRefreshing={dataState.isRefreshing}
               sourceLabel={displayDataState.sourceLabel}
+              sourceUnavailable={directoryUnavailable}
               activeView="places"
               setActiveView={setActiveView}
               metrics={metrics}
@@ -736,6 +712,7 @@ function App() {
               onRefresh={handleRefresh}
               isRefreshing={dataState.isRefreshing}
               sourceLabel={displayDataState.sourceLabel}
+              sourceUnavailable={directoryUnavailable}
               activeView="directory"
               setActiveView={setActiveView}
               metrics={metrics}
@@ -762,6 +739,7 @@ function App() {
               onRefresh={handleRefresh}
               isRefreshing={dataState.isRefreshing}
               sourceLabel={displayDataState.sourceLabel}
+              sourceUnavailable={directoryUnavailable}
               activeView="directory"
               setActiveView={setActiveView}
               metrics={metrics}
@@ -790,6 +768,7 @@ function App() {
               onRefresh={handleRefresh}
               isRefreshing={dataState.isRefreshing}
               sourceLabel={displayDataState.sourceLabel}
+              sourceUnavailable={directoryUnavailable}
               metrics={metrics}
             />
             <main className="app-main" style={{ padding: 'var(--gutter)' }}>
@@ -894,6 +873,7 @@ function App() {
               onRefresh={handleRefresh}
               isRefreshing={dataState.isRefreshing}
               sourceLabel={displayDataState.sourceLabel}
+              sourceUnavailable={directoryUnavailable}
               activeView={activeView}
               setActiveView={setActiveView}
               metrics={metrics}
@@ -958,68 +938,78 @@ function App() {
                 role="tabpanel"
                 style={{ display: activeView === 'directory' ? 'block' : 'none' }}
               >
-                <HeroSection
-                  t={t}
-                  metrics={metrics}
-                  dataState={displayDataState}
-                  intakeSummary={intakeSummary}
-                />
-                <LiveIntakeStrip
-                  t={t}
-                  listings={allListings}
-                  intakeSummary={intakeSummary}
-                  lastLoadedAt={dataState.lastLoadedAt}
-                />
+                {!directoryUnavailable && (
+                  <>
+                    <HeroSection
+                      t={t}
+                      metrics={metrics}
+                      dataState={displayDataState}
+                      intakeSummary={intakeSummary}
+                    />
+                    <LiveIntakeStrip
+                      t={t}
+                      listings={allListings}
+                      intakeSummary={intakeSummary}
+                      lastLoadedAt={dataState.lastLoadedAt}
+                    />
 
-                <ProximityFinder
-                  listings={allListings}
-                  onSelect={setSelectedListing}
-                />
+                    <ProximityFinder
+                      listings={allListings}
+                      onSelect={setSelectedListing}
+                    />
+                  </>
+                )}
 
                 <section id="live-listings" className="listing-section">
-                  <div className="section-header">
-                    <div>
-                      <span className="section-kicker">{t.featured.kicker}</span>
-                      <h2>{t.featured.title}</h2>
-                      <p className="section-subtitle">{t.featured.subtitle}</p>
+                  {directoryUnavailable ? (
+                    <h1>{t.featured.title}</h1>
+                  ) : (
+                    <div className="section-header">
+                      <div>
+                        <span className="section-kicker">{t.featured.kicker}</span>
+                        <h2>{t.featured.title}</h2>
+                        <p className="section-subtitle">{t.featured.subtitle}</p>
+                      </div>
+                      <div className="section-meta">
+                        <span>{filteredListings.length} {t.featured.countLabel}</span>
+                        <span>{displayDataState.sourceLabel}</span>
+                      </div>
                     </div>
-                    <div className="section-meta">
-                      <span>{filteredListings.length} {t.featured.countLabel}</span>
-                      <span>{displayDataState.sourceLabel}</span>
-                    </div>
-                  </div>
+                  )}
 
-                  <FilterBar
-                    searchTerm={searchTerm}
-                    setSearchTerm={setSearchTerm}
-                    locationOptions={locationOptions}
-                    activeLocation={activeLocation}
-                    setActiveLocation={setActiveLocation}
-                    activityOptions={activityOptions}
-                    activeActivity={activeActivity}
-                    setActiveActivity={setActiveActivity}
-                    activePriceTier={activePriceTier}
-                    setActivePriceTier={setActivePriceTier}
-                    activeOpenStatus={activeOpenStatus}
-                    setActiveOpenStatus={setActiveOpenStatus}
-                    onOpenDistrictDrawer={() => setIsDistrictDrawerOpen(true)}
-                    sortOptions={SORT_OPTIONS}
-                    sortBy={sortBy}
-                    setSortBy={setSortBy}
-                    onRefresh={handleRefresh}
-                    isRefreshing={dataState.isRefreshing}
-                    onClearFilters={clearFilters}
-                    hasActiveFilters={
-                      Boolean(searchTerm.trim()) ||
-                      activeLocation !== ALL_LOCATIONS_VALUE ||
-                      activeActivity !== ALL_TAGS_VALUE ||
-                      activePriceTier !== 'all' ||
-                      activeOpenStatus !== 'all' ||
-                      sortBy !== DEFAULT_SORT
-                    }
-                    resultCount={filteredListings.length}
-                    t={t}
-                  />
+                  {dataState.source !== 'unavailable' && (
+                    <FilterBar
+                      searchTerm={searchTerm}
+                      setSearchTerm={setSearchTerm}
+                      locationOptions={locationOptions}
+                      activeLocation={activeLocation}
+                      setActiveLocation={setActiveLocation}
+                      activityOptions={activityOptions}
+                      activeActivity={activeActivity}
+                      setActiveActivity={setActiveActivity}
+                      activePriceTier={activePriceTier}
+                      setActivePriceTier={setActivePriceTier}
+                      activeOpenStatus={activeOpenStatus}
+                      setActiveOpenStatus={setActiveOpenStatus}
+                      onOpenDistrictDrawer={() => setIsDistrictDrawerOpen(true)}
+                      sortOptions={SORT_OPTIONS}
+                      sortBy={sortBy}
+                      setSortBy={setSortBy}
+                      onRefresh={handleRefresh}
+                      isRefreshing={dataState.isRefreshing}
+                      onClearFilters={clearFilters}
+                      hasActiveFilters={
+                        Boolean(searchTerm.trim()) ||
+                        activeLocation !== ALL_LOCATIONS_VALUE ||
+                        activeActivity !== ALL_TAGS_VALUE ||
+                        activePriceTier !== 'all' ||
+                        activeOpenStatus !== 'all' ||
+                        sortBy !== DEFAULT_SORT
+                      }
+                      resultCount={filteredListings.length}
+                      t={t}
+                    />
+                  )}
 
                   <ErrorBoundary>
                   <ListingGrid
@@ -1027,6 +1017,7 @@ function App() {
                     onCardClick={setSelectedListing}
                     t={t}
                     dataState={displayDataState}
+                    onRetry={handleRefresh}
                     onClearFilters={clearFilters}
                     hasActiveFilters={
                       Boolean(searchTerm.trim()) ||

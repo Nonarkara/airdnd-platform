@@ -1,5 +1,5 @@
 /* eslint-disable react-refresh/only-export-components */
-import { createContext, useContext, useState } from 'react';
+import { createContext, useContext, useEffect, useState } from 'react';
 import { translations } from '../translations';
 
 const LanguageContext = createContext(null);
@@ -14,10 +14,15 @@ export function LanguageProvider({ children }) {
     localStorage.setItem('sabai_lang', lang);
   }
 
-  const t = translations[language] || translations.en;
+  const activeLanguage = Object.hasOwn(translations, language) ? language : 'en';
+  const t = translations[activeLanguage];
+
+  useEffect(() => {
+    document.documentElement.lang = activeLanguage === 'zh' ? 'zh-Hans' : activeLanguage;
+  }, [activeLanguage]);
 
   return (
-    <LanguageContext.Provider value={{ language, setLanguage: setAndPersist, t }}>
+    <LanguageContext.Provider value={{ language: activeLanguage, setLanguage: setAndPersist, t }}>
       {children}
     </LanguageContext.Provider>
   );

@@ -19,11 +19,13 @@ function ListingGrid({
   t,
   dataState,
   onClearFilters,
+  onRetry,
   hasActiveFilters,
   isLoading,
 }) {
   const [visibleCount, setVisibleCount] = useState(60);
   const visibleListings = listings.slice(0, visibleCount);
+  const unavailable = dataState?.source === 'unavailable';
 
   return (
     <div className="listing-grid-container">
@@ -32,6 +34,13 @@ function ListingGrid({
           {Array.from({ length: 10 }).map((_, i) => (
             <SkeletonRow key={i} />
           ))}
+        </div>
+      ) : unavailable ? (
+        <div className="grid-state-card grid-state-card--unavailable">
+          <p role="status">{dataState.note}</p>
+          <button type="button" className="btn-load-more" onClick={onRetry} disabled={dataState.isRefreshing}>
+            {t.filters.refreshButton}
+          </button>
         </div>
       ) : listings.length === 0 ? (
         <div className="grid-state-card">

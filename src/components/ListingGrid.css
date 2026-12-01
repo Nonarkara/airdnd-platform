@@ -67,6 +67,25 @@
   font-size: var(--fs-body);
 }
 
+.grid-state-card--unavailable p {
+  color: var(--ink);
+}
+
+.grid-state-card--unavailable .btn-load-more {
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+.grid-state-card--unavailable .btn-load-more:hover {
+  color: var(--color-surface);
+  background: var(--ink);
+}
+
+.grid-state-card--unavailable .btn-load-more:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
 .load-more-container {
   display: flex;
   justify-content: center;
