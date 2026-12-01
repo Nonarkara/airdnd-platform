@@ -10,8 +10,8 @@
   </array>
   <key>StartInterval</key><integer>120</integer>
   <key>RunAtLoad</key><true/>
-  <key>StandardOutPath</key><string>/Volumes/Data/AirDnD/logs/publish.log</string>
-  <key>StandardErrorPath</key><string>/Volumes/Data/AirDnD/logs/publish.log</string>
+  <key>StandardOutPath</key><string>/Users/axiom/Library/Logs/airdnd-publish.log</string>
+  <key>StandardErrorPath</key><string>/Users/axiom/Library/Logs/airdnd-publish.log</string>
   <key>EnvironmentVariables</key>
   <dict>
     <key>DATABASE_URL</key><string>postgresql://localhost:5432/airdnd</string>
