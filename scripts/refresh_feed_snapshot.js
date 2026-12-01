@@ -18,6 +18,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { createDataClient, closeDataClient } from './lib/local_db.js';
+import { telegramPostKey } from './lib/telegram_post_key.js';
 import { rewriteMediaUrl } from '../src/lib/media.js';
 import dotenv from 'dotenv';
 import { formatTelLink, formatLineUrl, formatTelegramUrl, formatMapsUrl, inferCityFromLocation } from '../src/lib/normalization.js';
@@ -65,7 +66,7 @@ async function pullRecentListingMessages() {
   return out;
 }
 
-async function pullPhotosForGroups(groupIds, telegramMessageIds, channelIds) {
+async function pullPhotosForGroups(groupIds, telegramMessageIds) {
   const photos = [];
   // Pull photos by grouped_id (in chunks so the IN list isn't enormous)
   const chunks = (arr, size) => {
@@ -319,22 +320,14 @@ async function main() {
   const photos = await pullPhotosForGroups(groupIds, tgMessageIds);
   console.log(`  ${photos.length} photos resolved`);
 
-  // Index photos by group / telegram_message_id
-  const photosByGid = new Map();
-  const photosByTmId = new Map();
-  for (const p of photos) {
-    const url = rewriteMediaUrl(p.supabase_url || p.drive_url);
-    if (!url) continue;
-    if (p.grouped_id) {
-      const arr = photosByGid.get(p.grouped_id) || [];
-      arr.push({ url, ts: p.message_date, size: p.file_size_bytes });
-      photosByGid.set(p.grouped_id, arr);
-    }
-    if (p.telegram_message_id) {
-      const arr = photosByTmId.get(p.telegram_message_id) || [];
-      arr.push({ url, ts: p.message_date, size: p.file_size_bytes });
-      photosByTmId.set(p.telegram_message_id, arr);
-    }
+  const photosByPost = new Map();
+  for (const photo of photos) {
+    const key = telegramPostKey(photo);
+    const url = rewriteMediaUrl(photo.supabase_url || photo.drive_url);
+    if (!key || !url) continue;
+    const group = photosByPost.get(key) || [];
+    group.push({ url, ts: photo.message_date });
+    photosByPost.set(key, group);
   }
 
   // Collapse the messages stream into one card per Telegram POST.
@@ -346,7 +339,8 @@ async function main() {
   // album as auxiliary thumbnails.
   const groups = new Map();
   for (const m of messages) {
-    const key = m.grouped_id || `solo-${m.telegram_message_id}-${m.channel_id || ''}`;
+    const key = telegramPostKey(m);
+    if (!key) continue;
     const existing = groups.get(key);
     const textLen = (m.message_text || '').length;
     if (!existing || textLen > existing.textLen) {
@@ -366,9 +360,7 @@ async function main() {
 
   const cards = [...groups.values()]
     .map(({ lead: m }) => {
-      const photoArr = m.grouped_id
-        ? (photosByGid.get(m.grouped_id) || [])
-        : (photosByTmId.get(m.telegram_message_id) || []);
+      const photoArr = photosByPost.get(telegramPostKey(m)) || [];
       // Dedup photos by url, sort by timestamp
       const seen = new Set();
       const photoUrls = photoArr
