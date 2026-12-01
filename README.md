@@ -1,6 +1,8 @@
 # Air DnD Dashboard
 
-Air DnD is a React + Vite dashboard for Bangkok-first listing intelligence. The app prefers live Supabase data, falls back to `public/data.json` when live data is unavailable, and finally uses bundled backup records if both live and snapshot inputs fail.
+Air DnD is a React + Vite dashboard for community-sourced listing intelligence. The public site reads published snapshots. A failed refresh keeps the last successful snapshot for the current tab. On first load with no usable snapshot, the directory shows an unavailable state.
+
+The production runbook below describes the M3 PostgreSQL and Cloudflare Pages path. Express, Render and Supabase instructions in the development sections describe historical configurations. Confirm the active collector and writer before using an old command.
 
 ## Runtime modes
 
@@ -11,14 +13,14 @@ Air DnD is a React + Vite dashboard for Bangkok-first listing intelligence. The 
 
 The web server is intentionally decoupled from the Telegram bot so the UI can stay stable even if Telegram polling or Gemini extraction fails.
 
-## Health checks
+## Express health check (historical web deployment)
 
 - `GET /health`: production health contract for external monitors such as UptimeRobot.
 - Returns `200` with `status: "ok"` when the built SPA shell exists, `public/data.json` and `public/feed.json` are valid non-empty arrays, and the heartbeat has not raised `logs/heartbeat.stall`.
 - Returns `503` with `status: "degraded"` when a critical check fails. The JSON response includes per-check details under `checks` so an operator can see whether the break is the build artifact, data snapshot, feed snapshot, or heartbeat.
 - The response is `Cache-Control: no-store`; monitors should always hit the live server state.
 
-## Data pipeline
+## Legacy data pipeline commands
 
 - `npm run scrape`: parse `scripts/sample_data.txt`, normalize listings, write a fresh snapshot, and sync Supabase when the service role key is available
 - `npm run scrape:live`: pull recent Telegram messages from the configured Telegram source targets, normalize listings, write a fresh snapshot, and sync Supabase when possible
@@ -51,7 +53,7 @@ Default curated demo target set:
 - `dialog:3769808713`
 - `@newmassagerama5`
 
-## Launch checklist
+## Legacy launch checklist
 
 1. Run `npm run scrape:live` to refresh the Telegram snapshot. If parsing fails, the previous snapshot is preserved.
 2. Run `npm run verify:snapshot` to confirm the saved fallback dataset is non-empty.
@@ -61,7 +63,7 @@ Default curated demo target set:
 6. Confirm `GET /health` returns `200` before pointing uptime monitoring at the deployment.
 7. Open the dashboard and confirm the source badge shows `Live`, `Verified snapshot`, or `Verified backup`, and that listings render in the grid.
 
-## Reliability rules
+## Legacy fallback rules
 
 - The frontend checks Supabase first.
 - If Supabase errors, times out, or returns no rows, the frontend loads `public/data.json`.
@@ -88,6 +90,8 @@ the Firestore delta while the old cloud intake still writes there), and — only
 the content changed, and at most every 10 minutes — publishes new photos
 (`npm run media:sync`), builds, and deploys. Logs: `/Volumes/Data/AirDnD/logs/publish*.log`.
 So **merging to `main` is deploying**.
+
+**Live verification.** The publisher compares the public HTML, browser entry script, directory, feed, feed metadata and gallery index against the completed build. It writes `verified_release` in the publisher state directory only after these checks pass. A failed comparison appears in `publish-deploy.log` and leaves the revision eligible for retry. The public `/health` page contains health information for readers. Check the Express endpoint only on an Express deployment.
 
 **Guard.** `npm run build` runs `scripts/guard_no_supabase.js` first and the publisher
 runs it again on `dist/` (`--dist`). It refuses to build or deploy if `src/` imports
