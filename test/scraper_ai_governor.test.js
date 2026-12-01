@@ -2,15 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert';
 import './helpers/scraper_env.js';
 
-// Regression fix #3 (2026-09-08): the AI governor's serialization guarantee
-// was false. waitAiTurn read aiLastCallAt, slept, then stamped Date.now() —
-// a classic TOCTOU. N concurrent channels all read the same aiLastCallAt,
-// waited the same window, then fired at the same instant, bursting past the
-// rate limit the governor exists to prevent. The slot must be reserved before
-// any await so each caller chains onto the previous slot.
-
-// The module reads AI_MIN_GAP_MS once at import time — set it small so the
-// test runs in ~100ms while still asserting real spacing.
+// Keep the interval short while testing an actual event-loop stall.
 process.env.AI_MIN_GAP_MS = '25';
 
 const { waitAiTurn } = await import('../scripts/telegram_scraper.js');
@@ -20,16 +12,18 @@ function sleep(ms) {
 }
 
 test('waitAiTurn serializes concurrent callers into a slot chain', async () => {
-  // Three callers fire at the same instant. The old implementation let all
-  // three resolve ~together (all read the same lastCallAt, slept, then all
-  // stamped). The fix reserves each slot synchronously, so resolutions land
-  // roughly aiMinGapMs apart in call order.
-  const startedAt = Date.now();
-  const done = await Promise.all([
-    waitAiTurn().then(() => Date.now() - startedAt),
-    waitAiTurn().then(() => Date.now() - startedAt),
-    waitAiTurn().then(() => Date.now() - startedAt),
+  const startedAt = performance.now();
+  const donePromise = Promise.all([
+    waitAiTurn().then(() => performance.now() - startedAt),
+    waitAiTurn().then(() => performance.now() - startedAt),
+    waitAiTurn().then(() => performance.now() - startedAt),
   ]);
+  // Let the first caller start, then block long enough that both future
+  // reservations would become due before the event loop can serve either.
+  await new Promise((resolve) => setImmediate(resolve));
+  const resumed = performance.now() + 70;
+  while (performance.now() < resumed) { /* simulate synchronous CPU work */ }
+  const done = await donePromise;
 
   // Earliest caller goes first, each later caller lands >= ~gap after the prior.
   assert.ok(done[0] >= 0, `first caller should not wait long, got ${done[0]}ms`);

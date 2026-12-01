@@ -10,6 +10,7 @@ import {
   isVerifiedLocation,
   mergeCanonicalGroup,
   normalizePublicListing,
+  publicListingPhotos,
   resolveGoogleMapsData,
   validatePublicListing,
 } from '../src/lib/listing_contract.js';
@@ -299,4 +300,18 @@ test('a heading is never shown as a business name; the listing stays', async () 
   assert.equal(alone.postedTitle, 'Facebook page');
   assert.ok(alone.aliasNames.includes('Facebook page'));
   assert.equal(alone.phone, '0811111111');
+});
+
+
+test('directory publication withholds all photos when a merged mention is flagged', () => {
+  const ready = {
+    id: 1, name: 'Fixture Massage', phone: '081-123-4567',
+    imageUrl: '/images/sample.jpg', allPhotoUrls: ['/images/sample.jpg'],
+  };
+  const flagged = { ...ready, id: 2, is_safe_image: false };
+  const merged = mergeCanonicalGroup([ready, flagged]);
+  assert.equal(merged.phone, ready.phone);
+  assert.ok(merged.allPhotoUrls.includes(ready.imageUrl));
+  assert.deepEqual(publicListingPhotos(merged), { imageUrl: null, allPhotoUrls: [] });
+  assert.deepEqual(publicListingPhotos(ready), { imageUrl: ready.imageUrl, allPhotoUrls: ready.allPhotoUrls });
 });

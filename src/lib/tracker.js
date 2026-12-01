@@ -1,14 +1,12 @@
 import { db } from './firebase.js';
-import { collection, addDoc, limit, query, getDocs } from 'firebase/firestore';
+import { collection, addDoc } from 'firebase/firestore';
 
 const SESSION_KEY = 'sabai_session_id';
 const GEO_KEY = 'sabai_geo';
 const TRACKING_KEY = 'sabai_tracking_disabled';
-const EXTENDED_TRACKING_KEY = 'sabai_extended_tracking_disabled';
 let sessionId = null;
 let geo = null;
 let trackingDisabled = sessionStorage.getItem(TRACKING_KEY) === '1';
-let extendedTrackingDisabled = sessionStorage.getItem(EXTENDED_TRACKING_KEY) === '1';
 
 function getSessionId() {
   if (sessionId) return sessionId;
@@ -33,91 +31,50 @@ function getSessionId() {
   return sessionId;
 }
 
+function coarseLocation(data) {
+  return { country: data.country_name || data.country || null, city: data.city || null };
+}
+
 async function fetchGeo() {
-  const cached = sessionStorage.getItem(GEO_KEY);
-  if (cached) {
-    try {
-      geo = JSON.parse(cached);
-      return;
-    } catch {
-      // Corrupted cache (e.g. a previous version of the app stored a
-      // different shape). Drop it and re-fetch rather than crashing
-      // the whole app.
-      try { sessionStorage.removeItem(GEO_KEY); } catch { /* ignore */ }
-    }
-  }
   try {
-    const controller = new AbortController();
-    const timeoutId = window.setTimeout(() => controller.abort(), 2000);
-    const resp = await fetch('https://ipapi.co/json/', {
-      signal: controller.signal,
-    });
-    window.clearTimeout(timeoutId);
-    const data = await resp.json();
-    geo = {
-      ipAddress: data.ip || null,
-      country: data.country_name || data.country || null,
-      countryCode: data.country_code || data.country || null,
-      region: data.region || data.region_code || null,
-      city: data.city || null,
-      latitude: data.latitude || data.lat || null,
-      longitude: data.longitude || data.lon || null,
-      timezone: data.timezone || data.utc_offset || null,
-      org: data.org || data.asn || null,
-    };
-    try { sessionStorage.setItem(GEO_KEY, JSON.stringify(geo)); } catch { /* ignore quota errors */ }
+    const cached = sessionStorage.getItem(GEO_KEY);
+    if (cached) {
+      geo = coarseLocation(JSON.parse(cached));
+      // Rewrite caches from before the telemetry fields were reduced.
+      sessionStorage.setItem(GEO_KEY, JSON.stringify(geo));
+      return;
+    }
   } catch {
-    geo = {};
+    try { sessionStorage.removeItem(GEO_KEY); } catch { /* storage unavailable */ }
+  }
+
+  try {
+    const resp = await fetch('https://ipapi.co/json/', { signal: AbortSignal.timeout(2000) });
+    if (!resp.ok) return;
+    geo = coarseLocation(await resp.json());
+    try { sessionStorage.setItem(GEO_KEY, JSON.stringify(geo)); } catch { /* storage unavailable */ }
+  } catch {
+    geo = null;
   }
 }
 
 function disableTracking() {
   trackingDisabled = true;
-  sessionStorage.setItem(TRACKING_KEY, '1');
-}
-
-function disableExtendedTracking() {
-  extendedTrackingDisabled = true;
-  sessionStorage.setItem(EXTENDED_TRACKING_KEY, '1');
-}
-
-function stripExtendedVisitorFields(payload) {
-  const {
-    ip_address,
-    country_code,
-    region,
-    timezone,
-    org,
-    ...basicPayload
-  } = payload;
-
-  return basicPayload;
+  try { sessionStorage.setItem(TRACKING_KEY, '1'); } catch { /* storage unavailable */ }
 }
 
 function basePayload() {
-  const payload = {
+  return {
     session_id: getSessionId(),
-    referrer: document.referrer || null,
+    referrer: document.referrer.split(/[?#]/, 1)[0] || null,
     user_agent: navigator.userAgent || null,
     language: navigator.language || null,
     screen_w: screen.width || null,
     screen_h: screen.height || null,
     country: geo?.country || null,
     city: geo?.city || null,
-    latitude: geo?.latitude || null,
-    longitude: geo?.longitude || null,
     created_at: new Date().toISOString(),
   };
-
-  if (!extendedTrackingDisabled) {
-    payload.ip_address = geo?.ipAddress || null;
-    payload.country_code = geo?.countryCode || null;
-    payload.region = geo?.region || null;
-    payload.timezone = geo?.timezone || null;
-    payload.org = geo?.org || null;
-  }
-
-  return payload;
 }
 
 async function insertPageView(payload) {
@@ -146,20 +103,10 @@ export function trackListingClick(listingId) {
 function endSession() {
   if (trackingDisabled) return;
   insertPageView({
-    ...(extendedTrackingDisabled ? stripExtendedVisitorFields(basePayload()) : basePayload()),
+    ...basePayload(),
     page: window.location.hash || '/',
     event_type: 'session_end',
   }).catch(() => {});
-}
-
-async function probeTable() {
-  if (trackingDisabled) return;
-  try {
-    const q = query(collection(db, 'page_views'), limit(1));
-    await getDocs(q);
-  } catch {
-    disableTracking();
-  }
 }
 
 // --- Demand signals (Phase 1: The Whisper) ---
@@ -212,9 +159,9 @@ export async function unsaveSignal(listingId) {
 }
 
 export async function initSession() {
-  getSessionId();
-  await Promise.all([fetchGeo(), probeTable()]);
   if (trackingDisabled) return;
+  getSessionId();
+  await fetchGeo();
 
   trackPageView(window.location.hash || '/');
 
