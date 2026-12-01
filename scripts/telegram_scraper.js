@@ -70,27 +70,23 @@ const aiEnrichmentPerCycle = Number.parseInt(process.env.AI_ENRICHMENT_PER_CYCLE
 const aiCycleBudget = Number.parseInt(process.env.AI_ENRICHMENT_PER_CYCLE_TOTAL || '12', 10);
 const aiMinGapMs = Number.parseInt(process.env.AI_MIN_GAP_MS || '4000', 10);
 let aiCallsRemaining = aiCycleBudget;
-let aiLastCallAt = 0;
+let aiLastCallAt = -Infinity;
+let aiTurn = Promise.resolve();
 let aiDisabledReason = null;
 let aiDisabledLogged = false;
 function resetAiCycleBudget() {
   aiCallsRemaining = aiCycleBudget;
 }
-export async function waitAiTurn() {
-  // Reserve the next slot SYNCHRONOUSLY, before any await: the previous
-  // version read aiLastCallAt, slept, then stamped Date.now() — so N
-  // concurrent channels each read the same aiLastCallAt, waited the same
-  // window, and fired together. The whole point was serializing them. The
-  // reservation below is atomic (nothing is awaited between read and write);
-  // each caller chains onto the previous slot and sleep-until its reserved
-  // time instead of all waking in unison.
-  const now = Date.now();
-  const nextSlot = Math.max(now, aiLastCallAt + aiMinGapMs);
-  const waitMs = nextSlot - now;
-  aiLastCallAt = nextSlot;
-  if (waitMs > 0) {
-    await new Promise((resolve) => setTimeout(resolve, waitMs));
-  }
+export function waitAiTurn() {
+  // Space actual releases. After an event-loop stall, multiple precomputed
+  // timers can otherwise be due together and burst the provider's limit.
+  const turn = aiTurn.then(async () => {
+    const waitMs = Math.ceil(aiLastCallAt + aiMinGapMs - performance.now());
+    if (waitMs > 0) await delay(waitMs);
+    aiLastCallAt = performance.now();
+  });
+  aiTurn = turn;
+  return turn;
 }
 // Local-model transport: the always-on M3 Air runs Ollama (or the operator
 // gateway — both speak OpenAI /v1/chat/completions). Same prompt contract and
