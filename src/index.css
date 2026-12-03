@@ -602,3 +602,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .site-footer, .lcard__media, .lcard__photo-count, .cv4, .cv5, .cv6, .modal-image-section, .district-drawer-content, .data-source-legend, .page-banner--dark, .place-photo-missing, .inquiry-overlay {
   --accent-ink: var(--mango);
 }
+
+/* App.jsx sets these buttons to 11px inline (owned by PR #35); the 12px floor
+   needs !important until that file moves them into a stylesheet. */
+.map-view-selector > button { font-size: var(--fs-xs) !important; }
