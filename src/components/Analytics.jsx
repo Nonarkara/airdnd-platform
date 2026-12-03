@@ -437,7 +437,7 @@ export default function Analytics() {
             <div className="ngo-stats-row" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.5rem', marginBlock: '0.75rem' }}>
               <div className="ngo-metric-card" style={{ padding: '0.5rem', border: '1px solid var(--color-line-soft)', background: 'var(--color-bg-inset)', textAlign: 'center' }}>
                 <span className="ngo-metric-val" style={{ display: 'block', fontSize: '20px', fontWeight: 'bold', color: 'var(--color-action)' }}>{listings.filter(l => l.priceValue && l.priceValue < 500).length}</span>
-                <span className="ngo-metric-label" style={{ fontSize: '9px', textTransform: 'uppercase', color: 'var(--color-cream-muted)', fontFamily: 'var(--font-mono)' }}>Low Price Outliers</span>
+                <span className="ngo-metric-label" style={{ fontSize: 'var(--fs-2xs)', color: 'var(--color-cream-muted)', fontFamily: 'var(--font-mono)' }}>Low Price Outliers</span>
               </div>
               <div className="ngo-metric-card" style={{ padding: '0.5rem', border: '1px solid var(--color-line-soft)', background: 'var(--color-bg-inset)', textAlign: 'center' }}>
                 <span className="ngo-metric-val" style={{ display: 'block', fontSize: '20px', fontWeight: 'bold', color: 'var(--color-status)' }}>
@@ -448,7 +448,7 @@ export default function Analytics() {
                     return isGeneric && hasNoPhotos;
                   }).length}
                 </span>
-                <span className="ngo-metric-label" style={{ fontSize: '9px', textTransform: 'uppercase', color: 'var(--color-cream-muted)', fontFamily: 'var(--font-mono)' }}>High Anonymity Profiles</span>
+                <span className="ngo-metric-label" style={{ fontSize: 'var(--fs-2xs)', color: 'var(--color-cream-muted)', fontFamily: 'var(--font-mono)' }}>High Anonymity Profiles</span>
               </div>
             </div>
 
@@ -522,7 +522,7 @@ export default function Analytics() {
                   },
                 ].map((cell) => (
                   <div key={cell.label} style={{ background: 'var(--color-surface, var(--surface))', padding: '12px' }}>
-                    <div style={{ fontFamily: 'var(--font-mono)', fontSize: '9px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--color-cream-muted, var(--ink-3))' }}>{cell.label}</div>
+                    <div style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--fs-2xs)', color: 'var(--color-cream-muted, var(--ink-3))' }}>{cell.label}</div>
                     <div style={{ fontFamily: 'var(--font-mono)', fontSize: '1.25rem', fontWeight: 600, marginTop: '6px', color: 'var(--color-cream, var(--ink))' }}>{cell.value}</div>
                     <div style={{ fontFamily: 'var(--font-mono)', fontSize: '9px', marginTop: '4px', color: 'var(--color-cream-muted, var(--ink-3))' }}>{cell.note}</div>
                   </div>

@@ -30,8 +30,6 @@
   font-family: var(--font-mono);
   font-size: var(--text-micro);
   font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
 .an-back {
@@ -146,8 +144,6 @@
   font-family: var(--font-mono);
   font-size: var(--text-micro);
   font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
 .an-facts-panel {
@@ -175,8 +171,6 @@
   font-family: var(--font-mono);
   font-size: var(--text-micro);
   font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
 .an-fact strong {
@@ -329,8 +323,6 @@
   margin: 0 0 0.75rem;
   font-family: var(--font-mono);
   font-size: 10px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
   color: var(--mango);
 }
 
@@ -379,8 +371,6 @@
   margin: 0.85rem 0 0;
   font-family: var(--font-mono);
   font-size: 10px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--ink-2);
 }
 
@@ -506,7 +496,6 @@
   font-family: var(--font-mono);
   font-size: 0.55rem;
   color: var(--color-cream-muted);
-  text-transform: uppercase;
   padding-right: 0.5rem;
   border-right: 1px solid var(--color-line-soft);
 }
@@ -603,8 +592,6 @@
   font-family: var(--font-mono);
   font-size: var(--text-micro);
   font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
 .an-table-row span {
@@ -974,8 +961,6 @@
   font-family: var(--font-mono);
   font-size: 9px;
   font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   grid-column: 1;
   grid-row: 1;
   white-space: nowrap;

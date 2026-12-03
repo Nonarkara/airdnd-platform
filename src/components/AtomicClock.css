@@ -8,8 +8,6 @@
   background: var(--color-bg);
   font-family: var(--font-mono);
   font-size: var(--text-micro);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
   user-select: none;
 }
 

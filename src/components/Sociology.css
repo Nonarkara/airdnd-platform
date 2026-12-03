@@ -16,8 +16,6 @@
   font-family: var(--font-mono);
   font-size: 0.64rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--color-cream-muted);
   text-decoration: none;
 }
@@ -70,7 +68,6 @@
   font-family: var(--font-display);
   font-size: var(--text-display);
   font-weight: 700;
-  text-transform: uppercase;
   letter-spacing: -0.01em;
   line-height: 1;
   margin: 0.25rem 0 1rem;
@@ -130,8 +127,6 @@
 .soc-stat-label {
   font-family: var(--font-mono);
   font-size: var(--text-micro);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
   color: var(--color-cream-muted);
 }
 
@@ -148,8 +143,6 @@
 .soc-chart-label {
   font-family: var(--font-mono);
   font-size: var(--text-micro);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
   color: var(--color-cream-muted);
   margin-bottom: 0.5rem;
 }
@@ -193,8 +186,6 @@
 .soc-day-name {
   font-family: var(--font-mono);
   font-size: var(--text-micro);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
   color: var(--color-cream-muted);
 }
 
@@ -226,8 +217,6 @@
 .soc-bar-label {
   font-family: var(--font-mono);
   font-size: var(--text-micro);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
   color: var(--color-cream-muted);
   white-space: nowrap;
   overflow: hidden;
@@ -281,8 +270,6 @@
 .soc-table th {
   font-family: var(--font-mono);
   font-size: var(--text-micro);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
   color: var(--color-cream-muted);
   padding: 0.35rem 0.5rem;
   text-align: left;
@@ -381,8 +368,6 @@
   gap: 0.4rem;
   font-family: var(--font-mono);
   font-size: var(--text-micro);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
   color: var(--color-cream-muted);
 }
 
@@ -424,8 +409,6 @@
 .soc-lex-lang {
   font-family: var(--font-mono);
   font-size: var(--text-micro);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
   color: var(--color-cream-muted);
 }
 
@@ -483,8 +466,6 @@
 .soc-quote-role {
   font-family: var(--font-mono);
   font-size: var(--text-micro);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
   color: var(--color-action);
   margin-top: 0.2rem;
 }
@@ -505,8 +486,6 @@
 .soc-footer-note {
   font-family: var(--font-mono);
   font-size: var(--text-micro);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
   color: var(--color-cream-muted);
 }
 
@@ -516,8 +495,6 @@
   padding: 4rem 0;
   font-family: var(--font-mono);
   font-size: var(--text-micro);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
   color: var(--color-cream-muted);
 }
 

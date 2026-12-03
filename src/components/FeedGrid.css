@@ -37,8 +37,6 @@
   color: var(--color-cream-muted);
   font-family: var(--font-mono);
   font-size: var(--text-micro);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
 /* Dense ledger rows: a thumbnail and the facts, nothing else. Wrapping flex
@@ -166,9 +164,7 @@
   font-family: var(--font-mono);
   font-size: var(--text-micro);
   font-weight: 700;
-  letter-spacing: 0.06em;
   text-decoration: none;
-  text-transform: uppercase;
 }
 
 .feed-row-chip:hover { border-color: var(--color-action); color: var(--color-action); }
@@ -189,8 +185,6 @@
 .feed-ledger > div { display: flex; flex-direction: column; gap: 2px; }
 .feed-ledger dt {
   font-size: var(--text-micro);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
   color: var(--color-cream-muted);
 }
 .feed-ledger dd {
@@ -234,10 +228,8 @@
   font-family: var(--font-mono);
   font-size: var(--text-micro);
   font-weight: 700;
-  letter-spacing: 0.1em;
   color: inherit;
   opacity: 0.7;
-  text-transform: uppercase;
 }
 
 @media (max-width: 560px) {

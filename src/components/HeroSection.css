@@ -53,10 +53,8 @@
   max-width: 46ch;
   font-family: var(--font-mono);
   font-size: var(--fs-xs);
-  letter-spacing: 0.06em;
   line-height: 1.45;
   color: var(--banner-teal, #0d7377);
-  text-transform: uppercase;
 }
 
 .masthead__stats {
@@ -83,8 +81,6 @@
 .masthead__stats dt {
   font-family: var(--font-mono);
   font-size: 11px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
   color: var(--ink-3);
 }
 
@@ -138,8 +134,6 @@
   color: var(--mango);
   font-family: var(--font-mono);
   font-size: 13px;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
   text-decoration: none;
   transition: background 0.15s ease, color 0.15s ease;
 }

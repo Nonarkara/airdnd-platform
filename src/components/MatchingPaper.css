@@ -15,8 +15,6 @@
   font-family: var(--font-mono);
   font-size: var(--fs-2xs);
   font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--ink-3);
   text-decoration: none;
 }
@@ -27,8 +25,6 @@
   font-family: var(--font-mono);
   font-size: var(--fs-2xs);
   font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--mango);
 }
 
@@ -60,8 +56,6 @@
   font-family: var(--font-mono);
   font-size: var(--fs-2xs);
   font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--ink-3);
   text-decoration: none;
 }
@@ -83,8 +77,6 @@
 .match-table th {
   font-family: var(--font-mono);
   font-size: var(--fs-2xs);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
   color: var(--ink-3);
   padding: 0.4rem 0.6rem;
   text-align: left;
@@ -102,8 +94,6 @@
 .match-td-fn {
   font-family: var(--font-mono);
   font-size: var(--fs-2xs);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
   color: var(--mango) !important;
   white-space: nowrap;
   font-weight: 700;
@@ -119,8 +109,6 @@
   display: block;
   font-family: var(--font-mono);
   font-size: var(--fs-2xs);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
   color: var(--ink-4);
   margin-bottom: var(--s3);
 }

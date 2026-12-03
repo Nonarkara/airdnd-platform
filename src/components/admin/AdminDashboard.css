@@ -22,7 +22,6 @@
   font-size: clamp(2rem, 5vw, 3.5rem);
   line-height: 0.95;
   margin: 0;
-  text-transform: uppercase;
 }
 
 .admin-subtitle {
@@ -58,8 +57,6 @@
   font-family: var(--font-mono);
   font-size: 0.64rem;
   font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   transition: background var(--transition-fast), color var(--transition-fast);
 }
 
@@ -96,7 +93,6 @@
   color: var(--color-cream-muted);
   font-family: var(--font-mono);
   font-size: 0.82rem;
-  text-transform: uppercase;
 }
 
 .admin-grid {
@@ -122,8 +118,6 @@
   font-family: var(--font-mono);
   font-size: 0.66rem;
   font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
 }
 
 .admin-table {
@@ -139,9 +133,7 @@
   font-family: var(--font-mono);
   font-size: 0.58rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
   text-align: left;
-  text-transform: uppercase;
 }
 
 .admin-table td {

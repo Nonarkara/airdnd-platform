@@ -31,8 +31,6 @@
 .health-eyebrow {
   font-family: var(--font-mono);
   font-size: var(--fs-xs);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
   color: var(--ink-3);
   margin-bottom: var(--s4);
 }
@@ -65,8 +63,6 @@
 .health-links a {
   font-family: var(--font-mono);
   font-size: var(--fs-xs);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--navy, var(--ink));
   border-bottom: 1px solid var(--mango);
   padding-bottom: 2px;
@@ -93,8 +89,6 @@
   padding: 12px 16px;
   font-family: var(--font-mono);
   font-size: var(--fs-xs);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
   color: var(--ink-3);
   background: transparent;
   border: 0;
@@ -128,8 +122,6 @@
 .health-stats em {
   font-family: var(--font-mono);
   font-size: var(--fs-xs);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--ink-3);
   font-style: normal;
 }
@@ -145,8 +137,6 @@
   font-family: var(--font-display);
   font-weight: 500;
   font-size: var(--fs-body);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   margin-bottom: var(--s4);
 }
 
@@ -156,8 +146,6 @@
   font-family: var(--font-display);
   font-weight: 600;
   font-size: var(--fs-micro);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
   /* Amber carries the rule, not the glyphs: #f59e0b on this cream surface
      measures 2.04:1, well under the 4.5:1 floor (CLAUDE.md §11.10). Ink for
      the text keeps it readable while the accent still marks the section. */
@@ -198,8 +186,6 @@
 .health-table th {
   font-family: var(--font-mono);
   font-size: var(--fs-xs);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
   color: var(--ink-3);
   font-weight: 500;
 }
@@ -222,8 +208,6 @@
 .health-bkk h3 {
   font-family: var(--font-mono);
   font-size: var(--fs-xs);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
   margin-bottom: var(--s4);
 }
 
@@ -243,9 +227,7 @@
   border-top: 1px solid var(--line);
   font-family: var(--font-mono);
   font-size: var(--fs-xs);
-  letter-spacing: 0.06em;
   color: var(--ink-3);
-  text-transform: uppercase;
 }
 
 .health-error,
@@ -253,15 +235,11 @@
   color: var(--ink-3);
   font-family: var(--font-mono);
   font-size: var(--fs-xs);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
 .health-subhead {
   font-family: var(--font-mono);
   font-size: var(--fs-xs);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
   color: var(--ink);
   margin: var(--s7) 0 var(--s3);
 }
@@ -275,8 +253,6 @@
 .health-chart h3 {
   font-family: var(--font-mono);
   font-size: var(--fs-xs);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
   margin-bottom: var(--s4);
 }
 
@@ -360,8 +336,6 @@
 .health-hypotheses h3 {
   font-family: var(--font-mono);
   font-size: var(--fs-xs);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
   color: var(--mango);
   margin-bottom: var(--s3);
 }

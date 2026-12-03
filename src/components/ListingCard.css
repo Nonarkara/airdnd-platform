@@ -53,8 +53,6 @@
   font-family: var(--font-mono);
   font-size: var(--fs-xs);
   color: var(--ink-3);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
   min-width: 0;
 }
 
@@ -86,8 +84,6 @@
 .lcard__ads .mono { font-size: 18px; font-weight: 700; }
 .lcard__ads-unit {
   font-size: var(--fs-xs);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   opacity: 0.75;
 }
 
@@ -125,8 +121,6 @@
   font-family: var(--font-mono);
   font-size: var(--fs-xs);
   font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   text-decoration: none;
   transition: color 0.14s var(--ease), border-color 0.14s var(--ease), background 0.14s var(--ease);
 }

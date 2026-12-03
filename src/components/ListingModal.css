@@ -211,8 +211,6 @@
   font-family: var(--font-mono);
   font-size: 0.54rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
 .modal-image-stamp strong {
@@ -233,8 +231,6 @@
   font-family: var(--font-mono);
   font-size: 0.52rem;
   font-weight: 700;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
   cursor: pointer;
   transition: color var(--transition-fast);
 }
@@ -251,8 +247,6 @@
   font-family: var(--font-mono);
   font-size: 0.55rem;
   font-weight: 700;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
   text-decoration: none;
 }
 
@@ -335,8 +329,6 @@ a.metric-link .metric-value {
   font-family: var(--font-mono);
   font-size: 0.54rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
 /*
@@ -360,8 +352,6 @@ a.metric-link .metric-value {
   font-family: var(--font-mono);
   font-size: var(--text-micro);
   font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
 .modal-signal-eyebrow::before {
@@ -394,8 +384,6 @@ a.metric-link .metric-value {
   color: var(--color-cream-muted);
   font-family: var(--font-mono);
   font-size: var(--text-micro);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
 }
 
 .modal-signal-tags {
@@ -414,8 +402,6 @@ a.metric-link .metric-value {
   color: var(--color-cream-soft);
   font-family: var(--font-mono);
   font-size: var(--text-micro);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
 }
 
 .modal-signal-quote {
@@ -437,8 +423,6 @@ a.metric-link .metric-value {
   font-family: var(--font-mono);
   font-size: var(--text-micro);
   font-style: normal;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
 }
 
 .modal-contact-row {
@@ -468,10 +452,8 @@ a.metric-link .metric-value {
   font-family: var(--font-mono);
   font-size: 0.64rem;
   font-weight: 700;
-  letter-spacing: 0.06em;
   text-align: center;
   text-decoration: none;
-  text-transform: uppercase;
   transition: background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
 }
 
@@ -516,8 +498,6 @@ a.metric-link .metric-value {
   font-family: var(--font-mono);
   font-size: var(--text-micro);
   font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
 .modal-owner-hint p {
@@ -548,8 +528,6 @@ a.metric-link .metric-value {
   font-family: var(--font-mono);
   font-size: 0.58rem;
   font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
 }
 
 .modal-description p {
@@ -672,9 +650,7 @@ a.metric-link .metric-value {
   display: block;
   font-family: var(--font-mono);
   font-size: 8px;
-  letter-spacing: 0.1em;
   color: var(--ink-4);
-  text-transform: uppercase;
   margin-bottom: 10px;
 }
 
@@ -704,8 +680,6 @@ a.metric-link .metric-value {
 .modal-intel-verdict strong {
   font-family: var(--font-mono);
   font-size: 11px;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
 }
 .modal-intel-verdict span {
   font-size: var(--fs-xs);

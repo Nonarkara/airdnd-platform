@@ -38,9 +38,7 @@
   font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 700;
-  letter-spacing: 0.12em;
   color: #ff7440;
-  text-transform: uppercase;
   margin-bottom: 0.25rem;
 }
 
@@ -98,8 +96,6 @@
   font-family: var(--font-mono);
   font-size: 10px;
   font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
   color: #ff7440;
   background: #141018;
   padding: 10px 14px;
@@ -170,8 +166,6 @@
   font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
   cursor: pointer;
   transition: all 0.15s ease;
   white-space: nowrap;

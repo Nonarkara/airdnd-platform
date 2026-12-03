@@ -17,8 +17,6 @@
   border-bottom: 1px solid var(--mango);
   font-family: var(--font-mono);
   font-size: var(--fs-xs);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
   color: var(--ink-3);
 }
 
@@ -81,8 +79,6 @@
   font-family: var(--font-mono);
   font-size: var(--fs-xs);
   font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
   background: transparent;
 }
 
@@ -94,8 +90,6 @@
 .intel-label {
   font-family: var(--font-mono);
   font-size: var(--fs-xs);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
   color: var(--mango);
 }
 
