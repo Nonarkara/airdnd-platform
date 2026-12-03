@@ -71,7 +71,7 @@
 .brand-copy small {
   color: var(--color-cream-muted);
   font-family: var(--font-mono);
-  font-size: 0.58rem;
+  font-size: 0.75rem;
   font-weight: 700;
 }
 
@@ -145,7 +145,7 @@
   background: var(--color-bg-inset);
   color: var(--color-cream-soft);
   font-family: var(--font-mono);
-  font-size: 0.58rem;
+  font-size: 0.75rem;
   font-weight: 700;
 }
 

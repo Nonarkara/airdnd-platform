@@ -39,14 +39,14 @@
 
 .map-activity-rail__kicker {
   font-family: var(--font-mono);
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   font-weight: 700;
   color: var(--ink-3);
 }
 
 .map-activity-rail__count {
   font-family: var(--font-mono);
-  font-size: 0.6rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.06em;
   color: var(--accent-ink);
@@ -96,7 +96,7 @@
 
 .map-activity-rail__pill {
   font-family: var(--font-mono);
-  font-size: 0.6rem;
+  font-size: 0.75rem;
   font-weight: 700;
   padding: 2px 6px;
   border: 1px solid currentColor;
@@ -130,7 +130,7 @@
   align-items: baseline;
   gap: 0.45rem;
   font-family: var(--font-mono);
-  font-size: 0.6rem;
+  font-size: 0.75rem;
   letter-spacing: 0.04em;
   color: var(--ink-3);
 }

@@ -269,7 +269,7 @@
 }
 
 .map-source-count {
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   font-weight: 700;
   padding: 0 0.35rem;
   background: var(--color-status-soft);
@@ -379,7 +379,7 @@
   background: rgba(10, 10, 12, 0.7);
   border: 1px solid var(--color-line);
   font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   color: var(--color-cream-dim);
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
@@ -427,7 +427,7 @@
 
 .longdo-popup .popup-kicker {
   font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   color: #2DD4BF;
 }
 
@@ -454,7 +454,7 @@
 
 .longdo-popup .popup-key {
   font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   color: var(--color-cream-dim);
   min-width: 4.4rem;
 }
@@ -503,7 +503,7 @@
 
 .map-quickjump-count {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   padding: 0 0.4rem;
   background: var(--color-status-soft);
   color: var(--color-status);
@@ -631,14 +631,14 @@
 .map-nearest-empty {
   color: var(--color-cream-muted);
   font-family: var(--font-mono);
-  font-size: 0.6rem;
+  font-size: 0.75rem;
   line-height: 1.4;
 }
 
 .map-reach-label {
   color: var(--color-cream-muted);
   font-family: var(--font-mono);
-  font-size: 0.6rem;
+  font-size: 0.75rem;
   font-weight: 700;
 }
 
@@ -652,7 +652,7 @@
 .map-reach-stat > span:not(.map-reach-label) {
   color: var(--color-cream-soft);
   font-family: var(--font-mono);
-  font-size: 0.62rem;
+  font-size: 0.75rem;
 }
 
 .map-reach-stat--pink strong { color: var(--accent-ink); }
@@ -675,7 +675,7 @@
   background: transparent;
   color: var(--color-cream);
   font-family: var(--font-text);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   text-align: left;
   cursor: pointer;
 }
@@ -687,8 +687,8 @@
 
 .map-nearest-row:focus-visible { outline: 1px solid var(--color-action); outline-offset: 2px; }
 .map-nearest-row > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.map-nearest-row small { font-family: var(--font-mono); font-size: 0.56rem; white-space: nowrap; }
-.map-nearest-row strong { font-family: var(--font-mono); font-size: 0.62rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.map-nearest-row small { font-family: var(--font-mono); font-size: 0.75rem; white-space: nowrap; }
+.map-nearest-row strong { font-family: var(--font-mono); font-size: 0.75rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .availability-text--available small { color: var(--color-status); }
 .availability-text--open small { color: var(--color-data); }
 .availability-text--closed small,
@@ -795,7 +795,7 @@
   color: var(--color-cream) !important;
   box-shadow: none !important;
   font-family: var(--font-mono);
-  font-size: 0.6rem;
+  font-size: 0.75rem;
 }
 
 .popup-view-btn:hover {
@@ -966,7 +966,7 @@
   background: var(--color-surface-translucent, rgba(10, 10, 12, 0.78));
   border: 1px solid var(--color-line);
   font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   color: var(--color-cream-dim);
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
@@ -1001,7 +1001,7 @@
     gap: 0.25rem;
   }
   .map-architecture-pill {
-    font-size: 0.6rem;
+    font-size: 0.75rem;
     padding: 0.2rem 0.45rem;
   }
   .listing-map-quickjump {
@@ -1020,7 +1020,7 @@
   background: var(--color-bg);
   color: var(--color-cream-soft);
   font-family: var(--font-mono);
-  font-size: 0.56rem;
+  font-size: 0.75rem;
   pointer-events: none;
 }
 
@@ -1061,7 +1061,7 @@
 .leaflet-control-attribution {
   background: rgba(26, 23, 20, 0.8) !important;
   color: rgba(245, 240, 232, 0.4) !important;
-  font-size: 0.55rem !important;
+  font-size: 0.75rem !important;
 }
 
 .leaflet-control-attribution a {
@@ -1282,7 +1282,7 @@
 .pending-contacts {
   display: flex;
   gap: 0.6rem;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 600;
   white-space: nowrap;
 }
@@ -1446,7 +1446,7 @@
 
   .listing-map-count {
     margin-top: 0;
-    font-size: 0.7rem;
+    font-size: 0.75rem;
     line-height: 1.35;
   }
 
@@ -1481,14 +1481,14 @@
 
   .map-quickjump-label {
     flex-shrink: 0;
-    font-size: 0.65rem;
+    font-size: 0.75rem;
   }
 
   .map-source-chip {
     flex-shrink: 0;
     min-height: 44px;
     padding: 0.55rem 0.85rem;
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     white-space: nowrap;
   }
 
@@ -1539,7 +1539,7 @@
     flex-shrink: 0;
     min-height: 44px;
     padding: 0.55rem 0.85rem;
-    font-size: 0.72rem;
+    font-size: 0.75rem;
   }
 
   /* The map itself. This is the single most important rule on mobile:
@@ -1659,7 +1659,7 @@
   }
 
   .map-info-open .map-architecture-pill {
-    font-size: 0.65rem;
+    font-size: 0.75rem;
   }
 
   /* AQI and rain legends are conditional anyway, but on mobile they
@@ -1670,7 +1670,7 @@
     left: 0.6rem;
     right: 0.6rem;
     max-width: calc(100% - 1.2rem);
-    font-size: 0.7rem;
+    font-size: 0.75rem;
   }
 
   /* FAB row: Fit all + Use my location as floating buttons at the
@@ -1694,7 +1694,7 @@
     background: var(--color-bg);
     color: var(--color-cream);
     font-family: var(--font-mono);
-    font-size: 0.7rem;
+    font-size: 0.75rem;
     font-weight: 700;
     cursor: pointer;
   }
@@ -1739,7 +1739,7 @@
     background: var(--color-bg);
     color: var(--color-cream);
     font-family: var(--font-mono);
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     font-weight: 700;
     text-decoration: none;
   }
@@ -1886,7 +1886,7 @@
   padding: var(--s2, 8px) 0;
   border-bottom: 1px solid var(--color-line);
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   letter-spacing: 0.04em;
   color: var(--color-cream-muted);
 }
