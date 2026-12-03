@@ -160,7 +160,7 @@ function escapeHtml(value) {
 function buildPopupHtml(listing, precision, availability) {
   const lines = [];
   lines.push(`<strong style="font-size:14px">${escapeHtml(listing.name || 'Unknown')}</strong>`);
-  if (listing.location) lines.push(`<div style="font-size:11px;color:#888;margin-top:2px">${escapeHtml(listing.location)}</div>`);
+  if (listing.location) lines.push(`<div class="popup-location">${escapeHtml(listing.location)}</div>`);
   if (precision === 'approx') {
     const unit = unitName(listing);
     const radius = Number(listing.geoRadiusKm);

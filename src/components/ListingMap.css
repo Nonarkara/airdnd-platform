@@ -775,6 +775,11 @@
   text-decoration: underline;
 }
 
+.popup-location {
+  margin-top: 2px;
+  font-size: var(--fs-xs);
+  color: var(--ink-2);
+}
 .popup-availability {
   margin-top: 6px;
   font-family: var(--font-mono);

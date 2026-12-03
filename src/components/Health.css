@@ -122,7 +122,7 @@
 .health-copy h3 {
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: var(--fs-micro);
+  font-size: var(--fs-xs);
   /* Amber carries the rule, not the glyphs: #f59e0b on this cream surface
      measures 2.04:1, well under the 4.5:1 floor (CLAUDE.md §11.10). Ink for
      the text keeps it readable while the accent still marks the section. */
