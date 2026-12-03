@@ -5,7 +5,7 @@
 .cv4 { background: #1a1812; }
 .cv5 { background: #221f18; }
 .cv6 { background: #2a2418; }
-.cv1 .photo__glyph { color: var(--accent-ink); }
+.cv1 .photo__glyph { color: #a04a05; } /* --mango-dim is light in every theme; --accent-ink turns amber in dark ones */
 
 .lcard__photo-count {
   position: absolute;
@@ -157,5 +157,8 @@
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
     line-clamp: 2;
+    /* 1.6: at 1.35 the tone marks of a clipped third Thai line showed under
+       line two as stray fragments. */
+    line-height: 1.6;
   }
 }

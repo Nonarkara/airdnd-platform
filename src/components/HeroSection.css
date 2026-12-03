@@ -1,4 +1,8 @@
-/* Directory masthead — sits inside PageBanner translucent panel. */
+/* Directory masthead — sits inside PageBanner translucent panel.
+   The panel is fixed light paper in every theme, so the ledger and the CTA
+   use fixed paper colours too; theme tokens turned them pale-on-pale in the
+   dark and high-contrast themes. */
+.masthead { --accent-ink: #a04a05; }
 
 .masthead__eyebrow {
   letter-spacing: 0.18em;
@@ -77,7 +81,7 @@
   font-family: var(--font-text);
   font-size: var(--fs-body);
   line-height: 1.35;
-  color: var(--ink-2);
+  color: #5c5a54;
 }
 
 .masthead__stats dd {
@@ -86,7 +90,7 @@
   font-size: 20px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
-  color: var(--navy, var(--ink));
+  color: #0e1e3c;
   line-height: 1.1;
   text-align: right;
 }
