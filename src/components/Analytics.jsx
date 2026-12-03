@@ -534,10 +534,8 @@ export default function Analytics() {
                 to="/health"
                 style={{
                   fontFamily: 'var(--font-mono)',
-                  fontSize: '10px',
-                  letterSpacing: '0.1em',
-                  textTransform: 'uppercase',
-                  color: 'var(--color-action, var(--mango))',
+                  fontSize: 'var(--fs-2xs)',
+                  color: 'var(--accent-ink)',
                   borderBottom: '1px solid var(--color-action, var(--mango))',
                 }}
               >
