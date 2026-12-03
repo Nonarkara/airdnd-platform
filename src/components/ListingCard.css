@@ -5,7 +5,11 @@
 .cv4 { background: #1a1812; }
 .cv5 { background: #221f18; }
 .cv6 { background: #2a2418; }
-.cv1 .photo__glyph { color: #a04a05; } /* --mango-dim is light in every theme; --accent-ink turns amber in dark ones */
+/* --mango-dim is light paper in the light theme and dark brown in dark and
+   high-contrast, so the initial needs ink on one and the accent on the other. */
+.cv1 .photo__glyph { color: #a04a05; }
+[data-theme='dark'] .cv1 .photo__glyph,
+[data-theme='high-contrast'] .cv1 .photo__glyph { color: var(--mango); }
 
 .lcard__photo-count {
   position: absolute;
