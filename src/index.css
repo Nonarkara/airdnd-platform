@@ -9,7 +9,8 @@
    warm-dark values, so the whole app adopts the new aesthetic at once.
    ============================================================================ */
 
-@import url('https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;500;600&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap');
+/* Fonts load once, from the <link> in index.html (same three families and
+   weights). A second @import here was a render-blocking duplicate request. */
 @import url('./award-pass.css');
 
 :root {
@@ -590,8 +591,11 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   /* Hard reading-width ceiling for long-form pages on iPad landscape.
      Without this, a 1024px viewport with 90ch of body text reads at
      ~75 characters per line which is below the readability optimum. */
-  .prose, .paper, .methodology, .analytics, .health, .sociology, .faq,
-  .trends, .insights, .paper, .public-works, .field-note {
+  /* Prose only. Page roots (.methodology, .analytics, .paper …) used to be
+     capped here too, which squeezed whole pages, charts and tables included,
+     into a 60ch column with dead margins at 1024. Paragraphs are already
+     held to the reading measure by #root p { max-width: var(--read) }. */
+  .prose {
     max-width: min(60ch, 100%);
   }
 }
