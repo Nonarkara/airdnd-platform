@@ -224,19 +224,6 @@
 .paper-tab-panel.is-active { display: block; }
 
 /* ── Economic chart (new tab) ───────────────────────────────────────────── */
-.paper-econ-chart {
-  margin: var(--s6) 0;
-  padding: var(--s5);
-  border: 1px solid var(--line);
-  border-top: 2px solid var(--line-2);
-  background: var(--surface);
-}
-.paper-econ-chart svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: visible;
-}
 
 /* ── Quote block ────────────────────────────────────────────────────────── */
 .paper-quote {
@@ -316,37 +303,8 @@
 }
 
 /* ── Policy comparison table ────────────────────────────────────────────── */
-.paper-policy-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  gap: 1px;
-  background: var(--line);
-  border: 1px solid var(--line);
-  margin: var(--s6) 0;
-  font-size: var(--fs-sm);
-}
-.paper-policy-header {
-  background: var(--surface-2);
-  padding: var(--s3) var(--s4);
-  font-family: var(--font-mono);
-  font-size: var(--fs-2xs);
-  color: var(--accent-ink);
-}
-.paper-policy-cell {
-  background: var(--surface);
-  padding: var(--s3) var(--s4);
-  color: var(--ink-2);
-  line-height: 1.5;
-}
-.paper-policy-cell strong { color: var(--ink); }
 
 /* ── Wage math SVG diagram ──────────────────────────────────────────────── */
-.paper-wage-svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  min-width: 500px;
-}
 
 /* ── Live case callout ──────────────────────────────────────────────────── */
 .paper-live-case {
@@ -422,6 +380,5 @@
   .paper-tab-btn { padding: var(--s3) var(--s4); font-size: 9px; }
   .paper-stats-row { grid-template-columns: repeat(2, 1fr); }
   .paper-arch-grid { grid-template-columns: 1fr; }
-  .paper-policy-grid { grid-template-columns: 1fr; }
   .paper-stat-val { font-size: 1.25rem; }
 }

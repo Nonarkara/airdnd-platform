@@ -1009,8 +1009,7 @@
   }
 }
 
-.availability-legend,
-.reach-ring-legend {
+.availability-legend {
   position: absolute;
   z-index: 401;
   display: flex;
@@ -1031,13 +1030,7 @@
   transform: translateX(-50%);
 }
 
-.reach-ring-legend {
-  top: 14px;
-  left: 64px;
-}
-
-.availability-legend span,
-.reach-ring-legend span {
+.availability-legend span {
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
@@ -1116,11 +1109,6 @@
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 0.35rem 0.65rem;
-  }
-
-  .reach-ring-legend {
-    left: 60px;
-    gap: 0.45rem;
   }
 
   /* Ensure all interactive map elements meet 44pt iOS minimum */
@@ -1615,8 +1603,7 @@
      `.map-info-open` class set by the "i" button. */
   .availability-legend,
   .data-source-legend,
-  .map-architecture-strip,
-  .reach-ring-legend {
+  .map-architecture-strip {
     display: none;
   }
 
@@ -1649,8 +1636,7 @@
      stack at the top-right of the map. */
   .map-info-open .availability-legend,
   .map-info-open .data-source-legend,
-  .map-info-open .map-architecture-strip,
-  .map-info-open .reach-ring-legend {
+  .map-info-open .map-architecture-strip {
     display: flex;
     position: absolute;
     top: 3.6rem;

@@ -26,11 +26,6 @@
 }
 
 /* Hero (legacy — PageBanner now owns the masthead) */
-.faq-hero {
-  padding: 4rem 0 2.5rem;
-  border-bottom: 1px solid var(--line, #2a2a3a);
-  margin-bottom: 2.5rem;
-}
 
 .faq-kicker {
   display: block;
@@ -184,10 +179,6 @@ details[open] .faq-q::after {
 @media (max-width: 600px) {
   .faq-page {
     padding: 0 1rem 4rem;
-  }
-
-  .faq-hero {
-    padding: 2.5rem 0 2rem;
   }
 
   .faq-stats {
