@@ -33,18 +33,22 @@
   color: var(--color-cream-muted);
 }
 
+/* One row of whole items. What does not fit wraps below and is clipped, so
+   a name is never cut at the screen edge and nothing scrolls. */
 .live-intake-marquee {
   position: relative;
   min-width: 0;
+  height: 2.9rem;
   overflow: hidden;
 }
 
 .live-intake-track {
   display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
   align-items: center;
-  gap: 1rem;
-  width: max-content;
-  animation: live-intake-scroll 34s linear infinite;
+  column-gap: 1rem;
+  height: 100%;
 }
 
 .live-intake-item {
@@ -59,6 +63,9 @@
 }
 
 .live-intake-item strong {
+  max-width: 20ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
   color: var(--color-cream);
   font-family: var(--font-body);
   font-size: var(--text-body);
@@ -95,22 +102,6 @@
   font-size: var(--text-body);
 }
 
-@keyframes live-intake-scroll {
-  from {
-    transform: translateX(0);
-  }
-
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .live-intake-track {
-    animation: none;
-  }
-}
-
 @media (max-width: 720px) {
   .live-intake-strip {
     grid-template-columns: 1fr;
@@ -122,21 +113,7 @@
     min-height: 2.35rem;
   }
 
-  .live-intake-marquee {
-    overflow-x: auto;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  .live-intake-marquee::-webkit-scrollbar {
-    display: none;
-  }
-
   .live-intake-track {
-    animation: none;
     padding-inline: 0.75rem;
   }
 }
-
-/* Stale: nothing has arrived recently, so nothing should look like it is moving. */
-.live-intake-strip.is-stale .live-intake-track { animation: none; }
