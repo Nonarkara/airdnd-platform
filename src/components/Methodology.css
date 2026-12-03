@@ -93,8 +93,10 @@
   text-transform: none;
 }
 
+/* One accent-coloured phrase in a headline is a giveaway: the title is one
+   ink, and the phrase keeps its own line break. */
 .meth-title-accent {
-  color: var(--accent-ink);
+  color: inherit;
 }
 
 .meth-hero .meth-line {
