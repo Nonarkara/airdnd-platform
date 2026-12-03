@@ -134,6 +134,9 @@ function getListingCoordinates(listing) {
   const latitude = Number.parseFloat(listing?.latitude);
   const longitude = Number.parseFloat(listing?.longitude);
   if (!Number.isFinite(latitude) || !Number.isFinite(longitude)) return null;
+  // A point outside Thailand is a bad geocode, not a place (two listings were
+  // stored at Osaka and pulled the whole map out to sea). Listed, never drawn.
+  if (latitude < 5 || latitude > 21 || longitude < 97 || longitude > 106) return null;
   const level = listing?.geoPrecision;
   if (level === undefined || level === 'exact') return { coords: [latitude, longitude], precision: 'exact' };
   if (level === 'tambon' || level === 'district') return { coords: [latitude, longitude], precision: 'approx' };
