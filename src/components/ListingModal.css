@@ -407,7 +407,7 @@ a.metric-link .metric-value {
 .modal-signal-quote {
   margin: 0;
   padding: 0.55rem 0.7rem;
-  border-left: 2px solid var(--color-action);
+  border-left: 2px solid var(--line-2); /* a quote rule, not an accent stripe */
   background: transparent;
   color: var(--color-cream);
   font-family: var(--font-body);

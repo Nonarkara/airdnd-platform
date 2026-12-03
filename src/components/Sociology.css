@@ -88,8 +88,6 @@
   color: var(--color-cream-muted);
   max-width: 72ch;
   margin-top: 1rem;
-  padding-left: 1rem;
-  border-left: 2px solid var(--color-action);
 }
 
 .soc-note strong {

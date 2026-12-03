@@ -38,7 +38,8 @@
   font-family: var(--font-display);
   font-weight: 600;
   font-size: var(--fs-body);
-  line-height: 1.2;
+  /* 1.35, not 1.2: Thai tone marks above and vowels below need the room. */
+  line-height: 1.35;
   letter-spacing: 0.01em;
   color: var(--ink);
   overflow: hidden;
@@ -144,4 +145,15 @@
   .lcard__fresh { display: none; }
   .lcard__actions { grid-column: 3; grid-row: 2; }
   .lcard__meta { display: none; }
+  /* The venue name is the row's reason to exist. On a phone it had 55px
+     ("Rel…") beside a badge; it now wraps to two lines and the badge
+     drops under it. */
+  .lcard__name-row { flex-wrap: wrap; gap: 2px 8px; }
+  .lcard__name {
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+  }
 }

@@ -1345,8 +1345,6 @@
 }
 
 .epidemic-caveat {
-  border-left: 2px solid var(--mango);
-  padding-left: 12px;
   color: var(--ink-3) !important;
 }
 

@@ -433,8 +433,7 @@
   grid-column: 1 / -1;
   font-size: 11px;
   color: var(--accent-ink);
-  border-left: 2px solid var(--gold, #f59e0b);
-  padding: 0.35rem 0.75rem;
+  padding: 0.35rem 0;
   margin: 0 0 2rem;
   opacity: 0.8;
 }

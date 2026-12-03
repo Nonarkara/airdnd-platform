@@ -242,7 +242,7 @@
 .paper-quote {
   margin: var(--s6) 0;
   padding: var(--s5) var(--s5) var(--s5) var(--s6);
-  border-left: 3px solid var(--mango);
+  border-left: 2px solid var(--line-2); /* a quote rule, not an accent stripe */
   background: var(--surface);
 }
 .paper-quote p {
@@ -352,7 +352,6 @@
 .paper-live-case {
   margin: var(--s6) 0;
   border: 1px solid #ff3366;
-  border-left: 3px solid #ff3366;
   background: rgba(255, 51, 102, 0.04);
   padding: var(--s4) var(--s5);
 }
