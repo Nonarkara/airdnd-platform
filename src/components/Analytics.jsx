@@ -453,7 +453,7 @@ export default function Analytics() {
             </div>
 
             <div className="ngo-outreach-lists" style={{ marginTop: '0.75rem' }}>
-              <span className="section-kicker" style={{ fontSize: '9px', color: 'var(--accent-ink)' }}>LOW PRICE INTERVENTION TARGETS</span>
+              <span className="section-kicker" style={{ fontSize: '9px', color: 'var(--accent-ink)' }}>Low price intervention targets</span>
               <div className="an-table an-table-mini" style={{ marginBottom: '0.75rem', marginTop: '0.2rem' }}>
                 {lowPriceOutliers.length === 0 ? (
                   <div className="an-empty" style={{ fontSize: '10px', color: 'var(--color-cream-muted)' }}>No low-price outliers detected in snapshot.</div>
@@ -467,7 +467,7 @@ export default function Analytics() {
                 )}
               </div>
 
-              <span className="section-kicker" style={{ fontSize: '9px', color: 'var(--color-status)' }}>HIGH ANONYMITY INTERVENTION TARGETS</span>
+              <span className="section-kicker" style={{ fontSize: '9px', color: 'var(--color-status)' }}>High anonymity intervention targets</span>
               <div className="an-table an-table-mini" style={{ marginTop: '0.2rem' }}>
                 {highAnonymityListings.length === 0 ? (
                   <div className="an-empty" style={{ fontSize: '10px', color: 'var(--color-cream-muted)' }}>No high-anonymity targets detected.</div>
@@ -850,7 +850,7 @@ export default function Analytics() {
           </p>
           <div className="an-outlier-grid">
             <div className="an-outlier-panel">
-              <span className="section-kicker">LOWEST POSTED RATES</span>
+              <span className="section-kicker">Lowest posted rates</span>
               <div className="an-table an-table-mini">
                 {data.cheapestListings.map(({ listing, value }) => (
                   <a key={listing.id} href={listingHref(listing.id)} className="an-table-row an-table-row-link an-mini-row">
@@ -861,7 +861,7 @@ export default function Analytics() {
               </div>
             </div>
             <div className="an-outlier-panel">
-              <span className="section-kicker">HIGHEST POSTED RATES</span>
+              <span className="section-kicker">Highest posted rates</span>
               <div className="an-table an-table-mini">
                 {data.priciestListings.map(({ listing, value }) => (
                   <a key={listing.id} href={listingHref(listing.id)} className="an-table-row an-table-row-link an-mini-row">
@@ -872,7 +872,7 @@ export default function Analytics() {
               </div>
             </div>
             <div className="an-outlier-panel">
-              <span className="section-kicker">MOST PHOTOGRAPHED</span>
+              <span className="section-kicker">Most photographed</span>
               <div className="an-table an-table-mini">
                 {data.mostPhotographed.slice(0, 5).map((listing) => (
                   <a key={listing.id} href={listingHref(listing.id)} className="an-table-row an-table-row-link an-mini-row">
@@ -883,7 +883,7 @@ export default function Analytics() {
               </div>
             </div>
             <div className="an-outlier-panel">
-              <span className="section-kicker">MOST CONTACTABLE</span>
+              <span className="section-kicker">Most contactable</span>
               <div className="an-table an-table-mini">
                 {data.mostContactable.slice(0, 5).map((listing) => (
                   <a key={listing.id} href={listingHref(listing.id)} className="an-table-row an-table-row-link an-mini-row">
@@ -992,7 +992,7 @@ export default function Analytics() {
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1rem' }}>
               {data.locationAtlas.soi.length > 0 && (
                 <div>
-                  <span className="section-kicker">TOP SOIs</span>
+                  <span className="section-kicker">Top SOIs</span>
                   <div className="an-bars" style={{ marginTop: '0.5rem' }}>
                     {data.locationAtlas.soi.slice(0, 8).map((s) => (
                       <Bar key={s.term} label={`ซ. ${s.term}`} value={s.count} max={data.locationAtlas.soi[0].count} color="var(--color-data)" />
@@ -1002,7 +1002,7 @@ export default function Analytics() {
               )}
               {data.locationAtlas.road.length > 0 && (
                 <div>
-                  <span className="section-kicker">TOP ROADS</span>
+                  <span className="section-kicker">Top roads</span>
                   <div className="an-bars" style={{ marginTop: '0.5rem' }}>
                     {data.locationAtlas.road.slice(0, 8).map((s) => (
                       <Bar key={s.term} label={`ถ. ${s.term}`} value={s.count} max={data.locationAtlas.road[0].count} color="var(--color-status)" />
@@ -1012,7 +1012,7 @@ export default function Analytics() {
               )}
               {data.locationAtlas.rama.length > 0 && (
                 <div>
-                  <span className="section-kicker">RAMA HUBS</span>
+                  <span className="section-kicker">Rama hubs</span>
                   <div className="an-bars" style={{ marginTop: '0.5rem' }}>
                     {data.locationAtlas.rama.slice(0, 6).map((s) => (
                       <Bar key={s.term} label={s.term} value={s.count} max={data.locationAtlas.rama[0].count} color="var(--color-action)" />
@@ -1022,7 +1022,7 @@ export default function Analytics() {
               )}
               {data.locationAtlas.bts.length > 0 && (
                 <div>
-                  <span className="section-kicker">BTS STATIONS</span>
+                  <span className="section-kicker">BTS stations</span>
                   <div className="an-bars" style={{ marginTop: '0.5rem' }}>
                     {data.locationAtlas.bts.slice(0, 6).map((s) => (
                       <Bar key={s.term} label={`BTS ${s.term}`} value={s.count} max={data.locationAtlas.bts[0].count} color="var(--color-data)" />
@@ -1293,7 +1293,7 @@ export default function Analytics() {
               </p>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1rem' }}>
                 <div>
-                  <span className="section-kicker">AGGREGATORS</span>
+                  <span className="section-kicker">Aggregators</span>
                   <div className="an-table" style={{ marginTop: '0.5rem' }}>
                     <div className="an-table-head"><span>Channel</span><span>Total</span><span>Listings</span><span>SNR</span></div>
                     {patterns.channelTiers.aggregators.map((c) => (
@@ -1307,7 +1307,7 @@ export default function Analytics() {
                   </div>
                 </div>
                 <div>
-                  <span className="section-kicker">BOUTIQUE</span>
+                  <span className="section-kicker">Boutique</span>
                   <div className="an-table" style={{ marginTop: '0.5rem' }}>
                     <div className="an-table-head"><span>Channel</span><span>Total</span><span>Listings</span><span>SNR</span></div>
                     {patterns.channelTiers.boutique.filter((c) => c.channel !== 'unknown').map((c) => (
@@ -1347,7 +1347,7 @@ export default function Analytics() {
                   </div>
                 </div>
                 <div>
-                  <span className="section-kicker">ROADS</span>
+                  <span className="section-kicker">Roads</span>
                   <div className="an-bars" style={{ marginTop: '0.5rem' }}>
                     {patterns.geoHeat.road.slice(0, 10).map((r) => (
                       <div key={r.term} className="an-bar-row">

@@ -116,7 +116,6 @@ export default function FieldIntelligence({ listings }) {
   return (
     <section className="fi" aria-label="Field intelligence findings">
       <header className="fi-head">
-        <span className="fi-kicker">Field Intelligence · What the archive actually shows</span>
         <h2 className="fi-title">Five months inside Bangkok's informal wellness market</h2>
         <p className="fi-lede">
           No peer-reviewed study of Telegram massage-listing channels exists. This archive —

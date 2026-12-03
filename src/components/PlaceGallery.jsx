@@ -48,16 +48,16 @@ function VenueWall({ index, t }) {
   return (
     <section className="place-venue-wall" aria-label={tp.wallLabel || 'Photo archive venues'}>
       <header className="place-section-header">
-        <span className="section-kicker">
-          {fill(tp.kicker || 'Photo archive · {photos} photos · {venues} venues', {
-            photos: fmtCount(index.meta.totalPhotos),
-            venues: index.meta.totalVenues,
-          })}
-        </span>
         <h1>{tp.title || 'Every place we have a photo of'}</h1>
         <p>
           {tp.intro
             || "The Telegram broadcast channels we monitor post a lot of photos. This page makes the full archive visible — what's in the build today, and the volume and date span of what's been collected over time."}
+        </p>
+        <p className="place-section-meta mono">
+          {fill(tp.kicker || 'Photo archive · {photos} photos · {venues} venues', {
+            photos: fmtCount(index.meta.totalPhotos),
+            venues: index.meta.totalVenues,
+          })}
         </p>
       </header>
 

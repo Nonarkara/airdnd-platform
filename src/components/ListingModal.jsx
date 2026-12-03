@@ -354,7 +354,7 @@ function ListingModal({ listing, onClose, t }) {
 
             {/* ── Intelligence Assessment ─────────────────────────── */}
             <div className="modal-intel">
-              <span className="modal-intel-eyebrow">INTELLIGENCE ASSESSMENT</span>
+              <span className="modal-intel-eyebrow">Intelligence assessment</span>
               <div className="modal-intel-score">
                 <span className="modal-intel-badge" style={{ color: greyMeta.color, borderColor: greyMeta.color }}>
                   {grey.score}%

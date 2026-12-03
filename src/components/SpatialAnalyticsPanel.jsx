@@ -106,7 +106,6 @@ export default function SpatialAnalyticsPanel({ visiblePins = [], totalListings 
   return (
     <div className="spatial-analytics-panel">
       <div className="spatial-header">
-        <span className="spatial-kicker">This view</span>
         <h4>What the map is showing</h4>
       </div>
       

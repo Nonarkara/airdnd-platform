@@ -267,7 +267,6 @@ export default function FeedGrid({ onOpen, t }) {
   return (
     <section className="feed-grid-section" id="live-feed">
       <header className="feed-grid-header">
-        <span className="section-kicker">{t?.feed?.kicker || 'LIVE FEED'}</span>
         <h2>{t?.feed?.title || 'Every post that arrives'}</h2>
         <p className="feed-grid-subtitle">
           {deduped.length > 0

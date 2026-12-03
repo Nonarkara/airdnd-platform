@@ -22,13 +22,6 @@
   padding-right: var(--gutter);
 }
 
-.health-eyebrow {
-  font-family: var(--font-mono);
-  font-size: var(--fs-xs);
-  color: var(--ink-3);
-  margin-bottom: var(--s4);
-}
-
 .health-lead {
   margin-top: var(--s5);
   max-width: 62ch;

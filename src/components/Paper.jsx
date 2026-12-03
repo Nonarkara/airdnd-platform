@@ -216,7 +216,7 @@ function PolicyTable() {
 
 // ── Live case callout ─────────────────────────────────────────────────────────
 // variant: 'red' (criminal / trafficking) | 'sky' (contrast / legitimate) | 'amber' (folk taxonomy)
-function LiveCaseCallout({ date, source, headline, children, variant = 'red', kicker = 'LIVE CASE' }) {
+function LiveCaseCallout({ date, source, headline, children, variant = 'red', kicker = 'Live case' }) {
   return (
     <div className={`paper-live-case${variant !== 'red' ? ` ${variant}` : ''}`}>
       <div className="paper-live-case-header">
@@ -456,10 +456,9 @@ export default function Paper() {
 
       {/* Masthead */}
       <div className="paper-masthead">
-        <span className="eyebrow">Working Paper · Draft 0.4 · Computational Ethnography</span>
         <h1 className="paper-title">The Anxiety Economy</h1>
         <p className="paper-subtitle">Coded Intimacy, Displaced Labour, and the Repressive Hypothesis in Bangkok's Massage-Channel Market</p>
-        <p className="paper-byline"><strong>Peter Carl Riesck</strong> — independent; in informal association with Axiom (Thailand) and several small think tanks that have chosen, deliberately, not to incorporate.</p>
+        <p className="paper-byline">Working paper, draft 0.4. <strong>Peter Carl Riesck</strong> — independent; in informal association with Axiom (Thailand) and several small think tanks that have chosen, deliberately, not to incorporate.</p>
         <p className="paper-namenote">
           <em>A note on the name.</em> The author publishes under a name that is not, in the registrar's sense, his — a practice he shares with almost every subject below. A name, in this economy, is not an identity; it is a firewall. The reader is asked to extend the author the courtesy he extends his subjects: take the analysis on its evidence, and leave the name alone.
         </p>
@@ -518,7 +517,7 @@ export default function Paper() {
 
           <LiveCaseCallout
             variant="amber"
-            kicker="FOLK TAXONOMY"
+            kicker="Folk taxonomy"
             date="24 May 2026"
             source="ไทยรัฐบันเทิง / นวดไหนดี"
             headline='"ต้นหอม ศกุนตลา" opens a massage and spa — immediately clarifies: "สายขาว" (white line) — no hidden services'
@@ -536,7 +535,7 @@ export default function Paper() {
 
           <LiveCaseCallout
             variant="sky"
-            kicker="CONTRAST CASE"
+            kicker="Contrast case"
             date="25 May 2026"
             source="หม่อนไหม สุราษฎร์ / โหนกระแส / นวดไหนดี"
             headline="Surat Thani restaurateur files police report after being threatened at a shopping-mall health massage parlour — for asking a fellow client to silence his phone"

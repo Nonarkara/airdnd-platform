@@ -86,9 +86,6 @@ function HeroSection({ t, metrics, dataState, intakeSummary }) {
       ariaLabelledBy="masthead-title"
       className="masthead"
     >
-      <p className="eyebrow masthead__eyebrow">
-        {heroText.kicker || '01 — NATIONAL INVENTORY'}
-      </p>
       <div className="masthead__row">
         <div className="masthead__copy">
           <h1 id="masthead-title" className="masthead__title">

@@ -27,14 +27,6 @@
 
 /* Hero (legacy — PageBanner now owns the masthead) */
 
-.faq-kicker {
-  display: block;
-  font-size: 10px;
-  font-family: var(--font-mono, 'JetBrains Mono', monospace);
-  color: var(--accent-ink);
-  margin-bottom: 1rem;
-}
-
 .page-banner .faq-title {
   font-size: clamp(1.75rem, 5vw, 2.75rem);
   font-weight: 700;

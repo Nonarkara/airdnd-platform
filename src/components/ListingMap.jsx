@@ -1147,7 +1147,6 @@ export default function ListingMap({
   return (
     <section className="listing-map-section" id="map">
       <div className="listing-map-header">
-        <span className="section-kicker">{t.map?.kicker || 'LIVE MAP'}</span>
         {/* The page's own heading: the map is the main content wherever it is shown. */}
         <h1>{t.map?.title || 'Massage & Spa Locations'}</h1>
         <p className="listing-map-count">
