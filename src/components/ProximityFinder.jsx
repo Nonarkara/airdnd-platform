@@ -208,7 +208,7 @@ function ProximityFinder({ listings, onSelect }) {
                   {maxBudget ? ` · ${tp.under || 'under'} ฿${maxBudget.toLocaleString()}` : ''}
                   {vibe !== 'any' ? ` · ${tp.vibes?.[vibe] || VIBES.find((v) => v.id === vibe)?.label}` : ''}
                 </span>
-                <span className="panel__sub mono" style={{ color: 'var(--mango)' }}>
+                <span className="panel__sub mono" style={{ color: 'var(--accent-ink)' }}>
                   {results.length} {results.length === 1 ? (tp.placeMatched || 'place matched') : (tp.placesMatched || 'places matched')}
                 </span>
               </div>

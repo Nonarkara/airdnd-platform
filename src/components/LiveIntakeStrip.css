@@ -23,12 +23,10 @@
   font-family: var(--font-mono);
   font-size: var(--text-micro);
   font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
 .live-intake-label span {
-  color: var(--color-accent);
+  color: var(--accent-ink);
 }
 
 .live-intake-label strong {

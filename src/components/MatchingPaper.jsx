@@ -407,7 +407,7 @@ export default function MatchingPaper() {
 
       {/* References */}
       <div className="paper-refs">
-        <span className="paper-h" style={{ fontSize: 'var(--fs-xs)', letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--mango)', fontFamily: 'var(--font-mono)' }}>References</span>
+        <span className="paper-h" style={{ fontSize: 'var(--fs-xs)', letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--accent-ink)', fontFamily: 'var(--font-mono)' }}>References</span>
         <ul>
           <li>Cardoso, D., &amp; Scarcelli, C. M. (2021). The bodies of the (digitized) body: Experiences of sexual(ised) work on OnlyFans. <em>MedieKultur: Journal of media and communication research</em>.</li>
           <li>Eisenmann, T., Parker, G., &amp; Van Alstyne, M. (2006). Strategies for two-sided markets. <em>Harvard Business Review</em>, 84(10), 92–101.</li>
@@ -425,9 +425,9 @@ export default function MatchingPaper() {
         <p>Sabai Sabai · Community Intelligence Platform</p>
         <p className="meth-footer-sub">
           Data: 85,632 messages · 9 channels · 2020–2026 ·{' '}
-          <a href="/sociology" style={{ color: 'var(--mango)', borderBottom: '1px solid currentColor' }}>Field Notes →</a>
+          <a href="/sociology" style={{ color: 'var(--accent-ink)', borderBottom: '1px solid currentColor' }}>Field Notes →</a>
           {' · '}
-          <a href="/paper" style={{ color: 'var(--mango)', borderBottom: '1px solid currentColor' }}>Working Paper I →</a>
+          <a href="/paper" style={{ color: 'var(--accent-ink)', borderBottom: '1px solid currentColor' }}>Working Paper I →</a>
         </p>
         <a href="/sociology" className="meth-footer-link">← Field Notes</a>
       </footer>

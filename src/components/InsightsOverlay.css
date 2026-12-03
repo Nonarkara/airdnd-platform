@@ -104,9 +104,7 @@
   font-family: var(--font-mono);
   font-size: var(--text-micro);
   font-weight: 700;
-  text-transform: uppercase;
   color: var(--color-cream-muted);
-  letter-spacing: 0.06em;
 }
 
 .insight-card strong {
@@ -144,9 +142,7 @@
   font-family: var(--font-mono);
   font-size: var(--text-micro);
   font-weight: 700;
-  text-transform: uppercase;
   color: var(--color-cream-muted);
-  letter-spacing: 0.08em;
 }
 
 .pulse-velocity {
@@ -191,8 +187,6 @@
   font-size: var(--text-micro);
   font-weight: 700;
   color: var(--color-cream-soft);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   margin-bottom: 0.75rem;
 }
 
@@ -205,7 +199,7 @@
 .env-error {
   font-family: var(--font-body);
   font-size: var(--text-small);
-  color: var(--color-action);
+  color: var(--accent-ink);
 }
 
 .env-metrics {
@@ -231,7 +225,6 @@
   font-family: var(--font-mono);
   font-size: var(--text-micro);
   font-weight: 700;
-  text-transform: uppercase;
   color: var(--color-cream-muted);
 }
 
@@ -249,7 +242,7 @@
   letter-spacing: 0.05em;
 }
 
-.rain-high { color: var(--color-action); }
+.rain-high { color: var(--accent-ink); }
 .rain-low { color: var(--color-status); }
 
 .insights-footer {
@@ -269,8 +262,6 @@
   font-family: var(--font-mono);
   font-size: var(--text-micro);
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
   transition: border-color var(--transition-fast), color var(--transition-fast);
 }
 

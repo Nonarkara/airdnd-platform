@@ -18,7 +18,7 @@
 .pw-page small { display: block; font-weight: 400; color: var(--color-cream-muted); }
 .pw-page a { text-decoration: underline; text-underline-offset: 3px; }
 .pw-page button { cursor: pointer; background: transparent; color: inherit; border: 1px solid var(--color-line-soft); padding: 10px; min-height: 44px; text-align: left; }
-.pw-page button[aria-pressed="true"] { border-color: var(--color-accent); color: var(--color-accent); }
+.pw-page button[aria-pressed="true"] { border-color: var(--color-accent); color: var(--accent-ink); }
 .pw-page :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
 .pw-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 16px; margin-top: 20px; }
 .pw-controls label { display: grid; gap: 6px; flex: 1 1 220px; }

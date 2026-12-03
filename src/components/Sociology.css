@@ -16,14 +16,12 @@
   font-family: var(--font-mono);
   font-size: 0.64rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--color-cream-muted);
   text-decoration: none;
 }
 
-.meth-back:hover { color: var(--color-accent); }
-.meth-label { color: var(--color-red); }
+.meth-back:hover { color: var(--accent-ink); }
+.meth-label { color: var(--accent-ink); }
 
 .sociology {
   width: 100%;
@@ -52,7 +50,7 @@
 }
 
 .page-banner .soc-banner-link a {
-  color: var(--mango, #f59e0b);
+  color: var(--accent-ink);
   border-bottom: 1px solid currentColor;
   text-decoration: none;
   font-size: var(--text-body, 14px);
@@ -70,7 +68,6 @@
   font-family: var(--font-display);
   font-size: var(--text-display);
   font-weight: 700;
-  text-transform: uppercase;
   letter-spacing: -0.01em;
   line-height: 1;
   margin: 0.25rem 0 1rem;
@@ -91,8 +88,6 @@
   color: var(--color-cream-muted);
   max-width: 72ch;
   margin-top: 1rem;
-  padding-left: 1rem;
-  border-left: 2px solid var(--color-action);
 }
 
 .soc-note strong {
@@ -123,15 +118,13 @@
   font-family: var(--font-mono);
   font-size: 1.5rem;
   font-weight: 700;
-  color: var(--color-action);
+  color: var(--accent-ink);
   line-height: 1;
 }
 
 .soc-stat-label {
   font-family: var(--font-mono);
   font-size: var(--text-micro);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
   color: var(--color-cream-muted);
 }
 
@@ -148,8 +141,6 @@
 .soc-chart-label {
   font-family: var(--font-mono);
   font-size: var(--text-micro);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
   color: var(--color-cream-muted);
   margin-bottom: 0.5rem;
 }
@@ -193,8 +184,6 @@
 .soc-day-name {
   font-family: var(--font-mono);
   font-size: var(--text-micro);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
   color: var(--color-cream-muted);
 }
 
@@ -226,8 +215,6 @@
 .soc-bar-label {
   font-family: var(--font-mono);
   font-size: var(--text-micro);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
   color: var(--color-cream-muted);
   white-space: nowrap;
   overflow: hidden;
@@ -281,8 +268,6 @@
 .soc-table th {
   font-family: var(--font-mono);
   font-size: var(--text-micro);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
   color: var(--color-cream-muted);
   padding: 0.35rem 0.5rem;
   text-align: left;
@@ -299,7 +284,7 @@
 }
 
 .soc-table tbody tr:first-child .soc-td-name {
-  color: var(--color-action);
+  color: var(--accent-ink);
 }
 
 .soc-table td {
@@ -329,7 +314,7 @@
   font-family: var(--font-mono);
   font-size: var(--text-body);
   font-weight: 700;
-  color: var(--color-action);
+  color: var(--accent-ink);
   text-align: right;
 }
 
@@ -353,7 +338,7 @@
 
 .soc-tag.nong {
   border-color: var(--color-action);
-  color: var(--color-action);
+  color: var(--accent-ink);
 }
 
 .soc-tag.nature {
@@ -381,8 +366,6 @@
   gap: 0.4rem;
   font-family: var(--font-mono);
   font-size: var(--text-micro);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
   color: var(--color-cream-muted);
 }
 
@@ -424,12 +407,10 @@
 .soc-lex-lang {
   font-family: var(--font-mono);
   font-size: var(--text-micro);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
   color: var(--color-cream-muted);
 }
 
-.soc-lex-lang.th { color: var(--color-action); }
+.soc-lex-lang.th { color: var(--accent-ink); }
 .soc-lex-lang.en { color: var(--color-data); }
 
 .soc-lex-term {
@@ -483,9 +464,7 @@
 .soc-quote-role {
   font-family: var(--font-mono);
   font-size: var(--text-micro);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--color-action);
+  color: var(--accent-ink);
   margin-top: 0.2rem;
 }
 
@@ -505,8 +484,6 @@
 .soc-footer-note {
   font-family: var(--font-mono);
   font-size: var(--text-micro);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
   color: var(--color-cream-muted);
 }
 
@@ -516,8 +493,6 @@
   padding: 4rem 0;
   font-family: var(--font-mono);
   font-size: var(--text-micro);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
   color: var(--color-cream-muted);
 }
 

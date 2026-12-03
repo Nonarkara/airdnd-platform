@@ -65,8 +65,8 @@ function InsightsOverlay({ listing, onClose, t }) {
     if (aqi === null) return { label: 'Unavailable', color: 'var(--color-cream-muted)' };
     if (aqi <= 50) return { label: 'Good', color: 'var(--color-status)' };
     if (aqi <= 100) return { label: 'Moderate', color: 'var(--color-data)' };
-    if (aqi <= 150) return { label: 'Unhealthy', color: 'var(--color-action)' };
-    return { label: 'Hazardous', color: 'var(--color-action)' };
+    if (aqi <= 150) return { label: 'Unhealthy', color: 'var(--accent-ink)' };
+    return { label: 'Hazardous', color: 'var(--accent-ink)' };
   };
 
   const aqiStatus = getAqiStatus(envData.aqi);

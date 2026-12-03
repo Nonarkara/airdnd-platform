@@ -46,7 +46,7 @@
   width: fit-content;
   padding: 0.25rem 0.6rem;
   background: var(--color-action-soft);
-  color: var(--color-action);
+  color: var(--accent-ink);
   font-family: var(--font-mono);
   font-size: var(--text-micro);
   font-weight: 700;
