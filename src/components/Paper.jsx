@@ -144,8 +144,8 @@ function WageComparisonChart() {
     { label: 'Min. wage — Bangkok (2024)', monthly: 7770, color: 'var(--ink-4)', note: '฿370/day × 21 days' },
     { label: 'Service sector — entry', monthly: 12000, color: 'var(--sky)', note: 'Cashier, hotel staff' },
     { label: 'Office junior', monthly: 18000, color: 'var(--sky)', note: 'Admin, data entry' },
-    { label: 'Informal × 4 sessions/wk', monthly: 30000, color: 'var(--mango)', note: '฿1,875 avg × 16/mo' },
-    { label: 'Informal × 8 sessions/wk', monthly: 60000, color: 'var(--mango)', note: '฿1,875 avg × 32/mo' },
+    { label: 'Informal × 4 sessions/wk', monthly: 30000, color: 'var(--accent-ink)', note: '฿1,875 avg × 16/mo' },
+    { label: 'Informal × 8 sessions/wk', monthly: 60000, color: 'var(--accent-ink)', note: '฿1,875 avg × 32/mo' },
   ];
   const max = 65000;
   const W = 620; const BAR_H = 22; const ROW = 40; const LEFT = 220; const RIGHT = W - LEFT - 80;
@@ -193,7 +193,7 @@ function PolicyTable() {
         <thead>
           <tr>
             {['Model', 'Example', 'Worker safety', 'Trafficking rate', 'Health access'].map(h => (
-              <th key={h} style={{ textAlign: 'left', padding: '8px 10px', borderBottom: '1px solid var(--line)', fontFamily: 'var(--font-mono)', fontSize: '10px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--mango)', fontWeight: 600 }}>{h}</th>
+              <th key={h} style={{ textAlign: 'left', padding: '8px 10px', borderBottom: '1px solid var(--line)', fontFamily: 'var(--font-mono)', fontSize: '10px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--accent-ink)', fontWeight: 600 }}>{h}</th>
             ))}
           </tr>
         </thead>

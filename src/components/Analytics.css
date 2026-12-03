@@ -37,7 +37,7 @@
 }
 
 .an-back:hover {
-  color: var(--color-accent);
+  color: var(--accent-ink);
 }
 
 .an-header-meta {
@@ -73,7 +73,7 @@
 }
 
 .an-badge {
-  color: var(--color-action);
+  color: var(--accent-ink);
 }
 
 .an-hero {
@@ -121,7 +121,7 @@
 .an-stat-val {
   display: block;
   overflow: hidden;
-  color: var(--color-action);
+  color: var(--accent-ink);
   font-family: var(--font-display);
   font-size: clamp(28px, 3vw, 36px);
   font-weight: 500;
@@ -177,7 +177,7 @@
   display: block;
   margin: 0.35rem 0;
   overflow: hidden;
-  color: var(--color-action);
+  color: var(--accent-ink);
   font-family: var(--font-display);
   font-size: clamp(1.25rem, 2vw, 1.75rem);
   font-weight: 500;
@@ -216,7 +216,7 @@
 }
 
 .an-corpus-notes strong {
-  color: var(--color-action);
+  color: var(--accent-ink);
   font-family: var(--font-mono);
 }
 
@@ -290,7 +290,7 @@
 }
 
 .an-bar-val {
-  color: var(--mango);
+  color: var(--accent-ink);
   font-weight: 600;
   text-align: right;
   font-variant-numeric: tabular-nums;
@@ -323,7 +323,7 @@
   margin: 0 0 0.75rem;
   font-family: var(--font-mono);
   font-size: 10px;
-  color: var(--mango);
+  color: var(--accent-ink);
 }
 
 .an-tier-ladder__row {
@@ -443,7 +443,7 @@
 .an-insider-note .section-kicker {
   display: block;
   margin-bottom: 0.45rem;
-  color: var(--mango);
+  color: var(--accent-ink);
 }
 
 .an-insider-note p {
@@ -476,7 +476,7 @@
 }
 
 .an-sentiment-count {
-  color: var(--color-action);
+  color: var(--accent-ink);
   font-family: var(--font-mono);
   font-size: var(--text-micro);
   font-weight: 700;
@@ -602,7 +602,7 @@
 }
 
 .an-table-row strong {
-  color: var(--color-action);
+  color: var(--accent-ink);
   font-family: var(--font-mono);
 }
 
@@ -630,7 +630,7 @@
 
 .an-nick-tag:hover {
   border-color: var(--color-action);
-  color: var(--color-action);
+  color: var(--accent-ink);
 }
 
 .an-nick-count {
@@ -659,7 +659,7 @@
 }
 
 .an-table-link {
-  color: var(--color-action);
+  color: var(--accent-ink);
   text-decoration: none;
 }
 
@@ -764,7 +764,7 @@
 
 .an-footer a:hover {
   border-color: var(--color-accent);
-  color: var(--color-accent);
+  color: var(--accent-ink);
 }
 
 @media (max-width: 900px) {

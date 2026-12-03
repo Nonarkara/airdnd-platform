@@ -135,7 +135,7 @@
 }
 
 .place-venue-stat--count strong {
-  color: var(--mango, #f59e0b);
+  color: var(--accent-ink);
   font-size: 18px;
 }
 
@@ -331,7 +331,7 @@
 .place-venue-loadmore button {
   background: transparent;
   border: 1px solid var(--mango, #f59e0b);
-  color: var(--mango, #f59e0b);
+  color: var(--accent-ink);
   font-family: var(--font-mono, monospace);
   font-size: 11px;
   padding: 0.55rem 1rem;

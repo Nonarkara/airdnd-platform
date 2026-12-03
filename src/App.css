@@ -106,7 +106,7 @@
 }
 
 .nav-links .nav-tab.is-active {
-  color: var(--color-action);
+  color: var(--accent-ink);
   font-weight: 700;
 }
 
@@ -318,7 +318,7 @@
 
 .analytics-callout a::after {
   content: '→';
-  color: var(--color-action);
+  color: var(--accent-ink);
   font-family: var(--font-mono);
 }
 
@@ -587,7 +587,7 @@
   .nav-links a:active,
   .btn-refresh:active,
   .btn-ghost:active {
-    color: var(--mango, #f59e0b);
+    color: var(--accent-ink);
     border-color: var(--mango, #f59e0b);
   }
 }

@@ -17,7 +17,7 @@
 }
 
 .atomic-clock-time {
-  color: var(--color-action);
+  color: var(--accent-ink);
   font-weight: 700;
   letter-spacing: 0.08em;
 }

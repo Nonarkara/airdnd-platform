@@ -35,6 +35,10 @@
   --mango:     #f59e0b;
   --mango-2:   #d97706;
   --mango-dim: #f5e6c8;
+  /* Amber as TEXT. --mango (#f59e0b) reads 2.0:1 on paper, so words in the
+     accent use this deeper amber of the same hue: 5.7:1 on --bg, 4.9:1 on
+     --mango-dim. Fills, rules, borders and dots keep --mango. */
+  --accent-ink: #a04a05;
   --navy:      #0e1e3c;
   --jade:      #0e1e3c;
   --jade-dim:  #e7e5dd;
@@ -174,6 +178,7 @@
 
 [data-theme='dark'] {
   color-scheme: dark;
+  --accent-ink: var(--mango);
   --bg: #0c0b09; --bg-2: #12110e; --surface: #161411; --surface-2: #1c1a16; --surface-3: #242119;
   --line: #2a271f; --line-2: #3d392e;
   --ink: #ebe6dc; --ink-2: #b8b2a6; --ink-3: #7a756c; --ink-4: #524e47;
@@ -190,6 +195,7 @@
    "muted" greys stay legible. Bright, distinct status/data colours. */
 [data-theme='high-contrast'] {
   color-scheme: dark;
+  --accent-ink: var(--mango);
   --bg: #000000;  --bg-2: #000000;  --surface: #000000;  --surface-2: #141414;  --surface-3: #242424;
   --line: #8A8A8A;  --line-2: #FFFFFF;
   --ink: #FFFFFF;  --ink-2: #F0F0F0;  --ink-3: #C8C8C8;  --ink-4: #A0A0A0;
@@ -300,8 +306,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .cluster { display: flex; align-items: center; gap: var(--s3); flex-wrap: wrap; }
 .sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--s5); margin-bottom: var(--s7); }
 .sec-head__t { display: flex; flex-direction: column; gap: 10px; }
-.sec-num { font-family: var(--font-mono); font-size: var(--fs-xs); letter-spacing: .12em; color: var(--mango); }
-.link-more { font-weight: 600; font-size: var(--fs-sm); color: var(--mango-2); display: inline-flex; align-items: center; gap: 6px; transition: gap .15s var(--ease); }
+.sec-num { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--accent-ink); }
+.link-more { font-weight: 600; font-size: var(--fs-sm); color: var(--accent-ink); display: inline-flex; align-items: center; gap: 6px; transition: gap .15s var(--ease); }
 .link-more:hover { gap: 10px; }
 
 .icon { width: 20px; height: 20px; stroke: currentColor; stroke-width: 1.7; fill: none; stroke-linecap: round; stroke-linejoin: round; }
@@ -340,7 +346,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   border: 0;
 }
 .brand__name { font-family: var(--font-display); font-weight: 500; font-size: 1rem; letter-spacing: 0.14em; line-height: 1; text-transform: lowercase; color: var(--navy, var(--ink)); }
-.brand__name em { font-style: normal; color: var(--mango); }
+.brand__name em { font-style: normal; color: var(--accent-ink); }
 .nav { display: flex; align-items: center; gap: 2px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
 .nav::-webkit-scrollbar { display: none; }
 .nav a, .nav-link-btn { font-family: var(--font-text); font-weight: 500; font-size: var(--fs-xs); color: var(--ink-3); padding: 10px 12px; border-radius: 0; white-space: nowrap; flex-shrink: 0; transition: color .15s var(--ease), border-color .15s var(--ease); border-bottom: 1px solid transparent; }
@@ -377,14 +383,14 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .chip.is-active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 .tag { font-family: var(--font-text); font-size: var(--fs-xs); font-weight: 600; display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px; border-radius: 0; background: var(--surface-2); color: var(--ink-2); }
 .tag-jade { background: var(--jade-dim); color: var(--jade); }
-.tag-mango { background: var(--mango-dim); color: var(--mango-2); }
-.tag-gold { background: var(--gold-dim); color: var(--gold); }
+.tag-mango { background: var(--mango-dim); color: var(--accent-ink); }
+.tag-gold { background: var(--gold-dim); color: var(--accent-ink); }
 .badge-verified { font-family: var(--font-text); font-weight: 700; font-size: var(--fs-xs); display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px 4px 7px; border-radius: 0; background: var(--jade-dim); color: var(--jade); }
 
 .status-pill { display: inline-flex; align-items: center; gap: 8px; padding: 7px 13px; border-radius: 0; border: 1px solid var(--line-2); font-family: var(--font-mono); font-size: var(--fs-2xs); color: var(--ink-2); }
 
 /* legacy utility kickers/pills used across existing components */
-.section-kicker { font-family: var(--font-mono); font-size: var(--fs-2xs); font-weight: 600; color: var(--mango); }
+.section-kicker { font-family: var(--font-mono); font-size: var(--fs-2xs); font-weight: 600; color: var(--accent-ink); }
 /* Section labels carry no '// ' prefix: a code comment is not a label. */
 .pill-tag { display: inline-flex; align-items: center; gap: 5px; padding: 4px 11px; border-radius: 0; background: var(--surface-2); border: 1px solid var(--line); color: var(--ink-2); font-family: var(--font-text); font-size: var(--fs-xs); font-weight: 600; }
 
@@ -438,7 +444,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .index-row__price { font-family: var(--font-text); font-weight: 600; text-align: right; white-space: nowrap; color: var(--ink-2); }
 .index-row__price b { color: var(--ink); font-family: var(--font-mono); }
 .rating { display: inline-flex; align-items: center; gap: 5px; font-weight: 700; font-variant-numeric: tabular-nums; }
-.rating .icon { color: var(--gold); }
+.rating .icon { color: var(--accent-ink); }
 
 /* Horizontal inventory ledger — flight-board row, not a photo card */
 /* One column set for the ledger header and every row. The last column has a
@@ -600,3 +606,12 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   }
 }
 
+
+/* Surfaces that stay dark in the light theme keep the bright amber for
+   text: the deep --accent-ink is for paper only. */
+.site-footer, .lcard__media, .lcard__photo-count, .cv4, .cv5, .cv6,
+.modal-image-section, .district-drawer-content, .data-source-legend,
+.page-banner--dark, .place-photo-missing, .insights-overlay-backdrop,
+.inquiry-overlay {
+  --accent-ink: var(--mango);
+}

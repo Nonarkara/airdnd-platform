@@ -89,7 +89,7 @@
   font-family: var(--font-mono);
   font-size: 24px;
   font-weight: 600;
-  color: var(--mango);
+  color: var(--accent-ink);
   line-height: 1.1;
 }
 
@@ -115,7 +115,7 @@
 }
 
 .masthead__stat-link dt {
-  color: var(--mango) !important;
+  color: var(--accent-ink) !important;
 }
 
 .masthead__cta-row {
@@ -131,7 +131,7 @@
   padding: 0.65rem 1rem;
   border: 1px solid var(--mango);
   background: transparent;
-  color: var(--mango);
+  color: var(--accent-ink);
   font-family: var(--font-mono);
   font-size: 13px;
   text-decoration: none;

@@ -57,7 +57,7 @@
   color: var(--ink);
   margin: 0 0 var(--s4);
 }
-.paper-abstract .paper-h { font-size: var(--fs-xs); color: var(--mango); font-family: var(--font-mono); }
+.paper-abstract .paper-h { font-size: var(--fs-xs); color: var(--accent-ink); font-family: var(--font-mono); }
 
 /* ── Sections ───────────────────────────────────────────────────────────── */
 .paper-sec { padding-block: var(--s8); border-bottom: 1px solid var(--line); position: relative; }
@@ -66,7 +66,7 @@
   font-family: var(--font-mono);
   font-size: var(--fs-sm);
   letter-spacing: 0.2em;
-  color: var(--mango);
+  color: var(--accent-ink);
   margin-bottom: var(--s3);
 }
 .paper-lead {
@@ -82,7 +82,7 @@
   font-style: italic;
   font-size: 1.4rem;
   line-height: 1.4;
-  color: var(--mango);
+  color: var(--accent-ink);
   margin: var(--s6) 0 0;
 }
 
@@ -148,7 +148,7 @@
   color: var(--ink); background: var(--mango); padding: 3px 7px;
 }
 .paper-plate-cap { display: block; padding: var(--s4); }
-.paper-plate-n { display: block; font-family: var(--font-mono); font-size: var(--fs-2xs); color: var(--mango); margin-bottom: var(--s2); }
+.paper-plate-n { display: block; font-family: var(--font-mono); font-size: var(--fs-2xs); color: var(--accent-ink); margin-bottom: var(--s2); }
 .paper-plate-text { display: block; font-size: var(--fs-sm); line-height: 1.5; color: var(--ink-2); margin-bottom: var(--s3); }
 .paper-plate-src { display: block; font-size: var(--fs-2xs); line-height: 1.5; color: var(--ink-4); }
 
@@ -216,7 +216,7 @@
 }
 .paper-tab-btn:hover { color: var(--ink); }
 .paper-tab-btn.is-active {
-  color: var(--mango);
+  color: var(--accent-ink);
   border-bottom-color: var(--mango);
 }
 
@@ -280,7 +280,7 @@
   font-family: var(--font-mono);
   font-size: 1.6rem;
   font-weight: 700;
-  color: var(--mango);
+  color: var(--accent-ink);
   line-height: 1;
 }
 .paper-stat-label {
@@ -304,7 +304,7 @@
 .paper-arch-cell-label {
   font-family: var(--font-mono);
   font-size: var(--fs-2xs);
-  color: var(--mango);
+  color: var(--accent-ink);
   margin-bottom: var(--s3);
   display: block;
 }
@@ -330,7 +330,7 @@
   padding: var(--s3) var(--s4);
   font-family: var(--font-mono);
   font-size: var(--fs-2xs);
-  color: var(--mango);
+  color: var(--accent-ink);
 }
 .paper-policy-cell {
   background: var(--surface);
@@ -414,7 +414,7 @@
   background: rgba(245, 158, 11, 0.04);
 }
 .paper-live-case.amber .paper-live-case-kicker {
-  color: var(--mango, #f59e0b);
+  color: var(--accent-ink);
   background: rgba(245, 158, 11, 0.10);
 }
 

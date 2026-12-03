@@ -336,7 +336,7 @@
 .health-hypotheses h3 {
   font-family: var(--font-mono);
   font-size: var(--fs-xs);
-  color: var(--mango);
+  color: var(--accent-ink);
   margin-bottom: var(--s3);
 }
 

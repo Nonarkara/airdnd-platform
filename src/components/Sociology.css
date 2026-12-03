@@ -20,8 +20,8 @@
   text-decoration: none;
 }
 
-.meth-back:hover { color: var(--color-accent); }
-.meth-label { color: var(--color-red); }
+.meth-back:hover { color: var(--accent-ink); }
+.meth-label { color: var(--accent-ink); }
 
 .sociology {
   width: 100%;
@@ -50,7 +50,7 @@
 }
 
 .page-banner .soc-banner-link a {
-  color: var(--mango, #f59e0b);
+  color: var(--accent-ink);
   border-bottom: 1px solid currentColor;
   text-decoration: none;
   font-size: var(--text-body, 14px);
@@ -120,7 +120,7 @@
   font-family: var(--font-mono);
   font-size: 1.5rem;
   font-weight: 700;
-  color: var(--color-action);
+  color: var(--accent-ink);
   line-height: 1;
 }
 
@@ -286,7 +286,7 @@
 }
 
 .soc-table tbody tr:first-child .soc-td-name {
-  color: var(--color-action);
+  color: var(--accent-ink);
 }
 
 .soc-table td {
@@ -316,7 +316,7 @@
   font-family: var(--font-mono);
   font-size: var(--text-body);
   font-weight: 700;
-  color: var(--color-action);
+  color: var(--accent-ink);
   text-align: right;
 }
 
@@ -340,7 +340,7 @@
 
 .soc-tag.nong {
   border-color: var(--color-action);
-  color: var(--color-action);
+  color: var(--accent-ink);
 }
 
 .soc-tag.nature {
@@ -412,7 +412,7 @@
   color: var(--color-cream-muted);
 }
 
-.soc-lex-lang.th { color: var(--color-action); }
+.soc-lex-lang.th { color: var(--accent-ink); }
 .soc-lex-lang.en { color: var(--color-data); }
 
 .soc-lex-term {
@@ -466,7 +466,7 @@
 .soc-quote-role {
   font-family: var(--font-mono);
   font-size: var(--text-micro);
-  color: var(--color-action);
+  color: var(--accent-ink);
   margin-top: 0.2rem;
 }
 

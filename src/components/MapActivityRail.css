@@ -49,7 +49,7 @@
   font-size: 0.6rem;
   font-weight: 700;
   letter-spacing: 0.06em;
-  color: var(--mango);
+  color: var(--accent-ink);
 }
 
 /* List */
@@ -104,7 +104,7 @@
   white-space: nowrap;
 }
 
-.map-activity-rail__pill.is-fresh  { color: var(--mango); }
+.map-activity-rail__pill.is-fresh  { color: var(--accent-ink); }
 .map-activity-rail__pill.is-active { color: var(--ink); border-color: var(--ink); }
 .map-activity-rail__pill.is-recent { color: var(--ink-3); border-color: var(--ink-3); }
 .map-activity-rail__pill.is-stale,

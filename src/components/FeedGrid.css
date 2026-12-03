@@ -144,7 +144,7 @@
 }
 
 .feed-row-facts { color: var(--color-cream-soft); }
-.feed-row-new { color: var(--color-action); font-weight: 700; margin-right: 0.5em; }
+.feed-row-new { color: var(--accent-ink); font-weight: 700; margin-right: 0.5em; }
 .feed-row-held { color: var(--color-cream-soft); }
 
 .feed-row-actions {
@@ -167,7 +167,7 @@
   text-decoration: none;
 }
 
-.feed-row-chip:hover { border-color: var(--color-action); color: var(--color-action); }
+.feed-row-chip:hover { border-color: var(--color-action); color: var(--accent-ink); }
 
 /* Touch targets: 44px on phones, per the project's accessibility floor. */
 @media (max-width: 560px) {
@@ -210,7 +210,7 @@
   padding: 10px 28px;
   border: 1px solid var(--color-action);
   background: transparent;
-  color: var(--color-action);
+  color: var(--accent-ink);
   font-family: var(--font-display);
   font-size: var(--text-title);
   font-weight: 500;

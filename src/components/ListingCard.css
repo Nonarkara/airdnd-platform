@@ -5,7 +5,7 @@
 .cv4 { background: #1a1812; }
 .cv5 { background: #221f18; }
 .cv6 { background: #2a2418; }
-.cv1 .photo__glyph { color: var(--mango); }
+.cv1 .photo__glyph { color: var(--accent-ink); }
 
 .lcard__photo-count {
   position: absolute;
@@ -14,7 +14,7 @@
   z-index: 2;
   padding: 1px 3px;
   background: rgba(0, 0, 0, 0.85);
-  color: #f59e0b;
+  color: var(--accent-ink);
   border: 1px solid rgba(245, 158, 11, 0.4);
   border-radius: 0;
   font-family: var(--font-mono);
@@ -80,7 +80,7 @@
   color: var(--ink-3);
 }
 
-.lcard__ads.is-hot { color: var(--mango); }
+.lcard__ads.is-hot { color: var(--accent-ink); }
 .lcard__ads .mono { font-size: 18px; font-weight: 700; }
 .lcard__ads-unit {
   font-size: var(--fs-xs);
@@ -127,12 +127,12 @@
 
 .lcard__action:hover,
 .lcard__save:hover {
-  color: var(--mango);
+  color: var(--accent-ink);
   border-color: var(--mango);
 }
 
 .lcard__save.is-saved {
-  color: var(--mango);
+  color: var(--accent-ink);
   border-color: var(--mango);
 }
 

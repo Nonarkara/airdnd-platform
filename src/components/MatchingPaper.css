@@ -19,13 +19,13 @@
   text-decoration: none;
 }
 
-.meth-back:hover { color: var(--mango); }
+.meth-back:hover { color: var(--accent-ink); }
 
 .meth-label {
   font-family: var(--font-mono);
   font-size: var(--fs-2xs);
   font-weight: 700;
-  color: var(--mango);
+  color: var(--accent-ink);
 }
 
 .meth-footer {
@@ -60,7 +60,7 @@
   text-decoration: none;
 }
 
-.meth-footer-link:hover { color: var(--mango); }
+.meth-footer-link:hover { color: var(--accent-ink); }
 
 /* ── Comparison table ─────────────────────────────────────────────────────── */
 
@@ -94,7 +94,7 @@
 .match-td-fn {
   font-family: var(--font-mono);
   font-size: var(--fs-2xs);
-  color: var(--mango) !important;
+  color: var(--accent-ink) !important;
   white-space: nowrap;
   font-weight: 700;
 }

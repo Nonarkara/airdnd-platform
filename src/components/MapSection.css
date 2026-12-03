@@ -91,7 +91,7 @@
   font-family: var(--font-display);
   font-size: 0.7rem;
   font-weight: 700;
-  color: var(--color-red);
+  color: var(--accent-ink);
 }
 
 .aqi-metrics {

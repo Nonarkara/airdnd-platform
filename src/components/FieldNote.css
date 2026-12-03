@@ -13,7 +13,7 @@
   flex: none;
   font-family: var(--font-mono);
   font-size: var(--fs-2xs);
-  color: var(--mango);
+  color: var(--accent-ink);
 }
 
 .fieldnote__text {

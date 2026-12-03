@@ -199,7 +199,7 @@
 .env-error {
   font-family: var(--font-body);
   font-size: var(--text-small);
-  color: var(--color-action);
+  color: var(--accent-ink);
 }
 
 .env-metrics {
@@ -242,7 +242,7 @@
   letter-spacing: 0.05em;
 }
 
-.rain-high { color: var(--color-action); }
+.rain-high { color: var(--accent-ink); }
 .rain-low { color: var(--color-status); }
 
 .insights-footer {

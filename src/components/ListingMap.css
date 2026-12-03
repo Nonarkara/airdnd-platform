@@ -111,7 +111,7 @@
   padding: 0.65rem 0;
   border-top: 1px solid var(--color-action);
   border-bottom: 1px solid var(--color-action);
-  color: var(--color-action);
+  color: var(--accent-ink);
   font-family: var(--font-mono);
   font-size: var(--text-micro);
   letter-spacing: 0.08em;
@@ -151,7 +151,7 @@
 .map-quickjump-chip:hover:not(:disabled),
 .map-quickjump-chip:focus-visible {
   border-color: var(--color-action);
-  color: var(--color-action);
+  color: var(--accent-ink);
   outline: none;
 }
 
@@ -162,13 +162,13 @@
 
 .map-quickjump-chip.is-selected {
   border-color: var(--color-action);
-  color: var(--color-action);
+  color: var(--accent-ink);
   background: rgba(245, 158, 11, 0.08);
 }
 
 .map-quickjump-chip.is-selected .map-quickjump-count {
   background: transparent;
-  color: var(--color-action);
+  color: var(--accent-ink);
   border-color: var(--color-action);
 }
 
@@ -187,7 +187,7 @@
 .map-quickjump-clear:hover,
 .map-quickjump-clear:focus-visible {
   border-color: var(--color-action);
-  color: var(--color-action);
+  color: var(--accent-ink);
   outline: none;
 }
 
@@ -201,7 +201,7 @@
 }
 
 .map-city-filter-indicator strong {
-  color: var(--color-action);
+  color: var(--accent-ink);
   font-weight: 600;
 }
 
@@ -243,7 +243,7 @@
 .map-source-chip:hover:not(.is-active),
 .map-source-chip:focus-visible {
   border-color: var(--color-action);
-  color: var(--color-action);
+  color: var(--accent-ink);
   outline: none;
 }
 
@@ -323,7 +323,7 @@
 }
 
 .map-source-search-clear:hover {
-  color: var(--color-action);
+  color: var(--accent-ink);
 }
 
 .map-source-result-count {
@@ -399,7 +399,7 @@
 }
 
 .map-architecture-attrib:hover {
-  color: #f59e0b;
+  color: var(--accent-ink);
   border-color: #f59e0b;
   background: rgba(45, 212, 191, 0.12);
 }
@@ -655,7 +655,7 @@
   font-size: 0.62rem;
 }
 
-.map-reach-stat--pink strong { color: var(--color-action); }
+.map-reach-stat--pink strong { color: var(--accent-ink); }
 .map-reach-stat--blue strong { color: var(--color-data); }
 
 .map-nearest-list {
@@ -682,7 +682,7 @@
 
 .map-nearest-row:hover > span,
 .map-nearest-row:focus-visible > span {
-  color: var(--color-action);
+  color: var(--accent-ink);
 }
 
 .map-nearest-row:focus-visible { outline: 1px solid var(--color-action); outline-offset: 2px; }
@@ -865,7 +865,7 @@
 }
 
 .leaflet-control-layers-list label:hover {
-  color: var(--color-action);
+  color: var(--accent-ink);
 }
 
 .leaflet-control-layers-list input[type="radio"],
@@ -905,7 +905,7 @@
 
 .aqi-legend-title {
   margin-bottom: 4px;
-  color: var(--color-action);
+  color: var(--accent-ink);
 }
 
 .aqi-legend-row {
@@ -1278,7 +1278,7 @@
 
 .pending-view-btn:hover,
 .pending-view-btn:focus-visible {
-  color: var(--color-action);
+  color: var(--accent-ink);
   text-decoration: underline;
   outline: none;
 }
@@ -1300,7 +1300,7 @@
 }
 
 .pending-contacts a {
-  color: var(--color-accent);
+  color: var(--accent-ink);
   text-decoration: none;
   letter-spacing: 0.04em;
 }

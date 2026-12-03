@@ -75,7 +75,7 @@
   min-height: 44px;
   padding: 0 20px;
   border: 1px solid var(--mango);
-  color: var(--mango);
+  color: var(--accent-ink);
   font-family: var(--font-mono);
   font-size: var(--fs-xs);
   font-weight: 700;
@@ -90,7 +90,7 @@
 .intel-label {
   font-family: var(--font-mono);
   font-size: var(--fs-xs);
-  color: var(--mango);
+  color: var(--accent-ink);
 }
 
 @media (max-width: 860px) {

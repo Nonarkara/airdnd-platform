@@ -48,7 +48,7 @@
   font-size: 0.6rem;
   font-weight: 700;
   letter-spacing: 0.06em;
-  color: var(--mango);
+  color: var(--accent-ink);
 }
 
 /* Cells ── 24 flex units, one per hour */
@@ -116,7 +116,7 @@
   z-index: 2;
 }
 .map-time-strip__cell.is-now .map-time-strip__hour {
-  color: var(--mango);
+  color: var(--accent-ink);
   font-weight: 700;
 }
 

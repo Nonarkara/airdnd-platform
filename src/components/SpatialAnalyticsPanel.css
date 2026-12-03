@@ -20,7 +20,7 @@
   font-family: var(--font-mono);
   font-size: 0.65rem;
   font-weight: 700;
-  color: var(--color-action);
+  color: var(--accent-ink);
   margin-bottom: 0.25rem;
 }
 
@@ -105,7 +105,7 @@
 .alpha-rank {
   font-family: var(--font-mono);
   font-size: 0.7rem;
-  color: var(--color-action);
+  color: var(--accent-ink);
   font-weight: 700;
 }
 
