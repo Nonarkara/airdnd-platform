@@ -97,6 +97,9 @@
   align-items: baseline;
   justify-content: space-between;
   gap: var(--s3);
+  min-height: 44px; /* a tap target, though the row itself stays a ledger line */
+  align-items: center;
+  margin-block: calc(-1 * var(--s2));
   text-decoration: none;
   color: inherit;
 }
