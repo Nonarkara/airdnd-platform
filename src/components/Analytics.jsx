@@ -386,7 +386,7 @@ export default function Analytics() {
               {euphemisms.map((e) => (
                 <div key={e.label} className="euphemism-row" style={{ marginBottom: '0.5rem' }}>
                   <Bar label={e.label} value={e.count} max={maxEuphemism} color={e.color || 'var(--color-data)'} />
-                  <span className="euphemism-implied" style={{ display: 'block', fontSize: '9px', color: 'var(--color-cream-muted)', marginLeft: '8.55rem', marginTop: '-2px' }}>
+                  <span className="euphemism-implied" style={{ display: 'block', fontSize: '12px', color: 'var(--color-cream-muted)', marginLeft: '8.55rem', marginTop: '-2px' }}>
                     {e.implied}
                   </span>
                 </div>
@@ -402,10 +402,10 @@ export default function Analytics() {
             </p>
             <div className="an-addon-chart-container" style={{ marginTop: '1rem' }}>
               <div className="an-addon-stack-bar" style={{ display: 'flex', height: '24px', border: '1px solid var(--color-line)', background: 'var(--color-bg-inset)', overflow: 'hidden' }}>
-                <div className="an-addon-stack-segment segment-base" style={{ width: `${(basePriceVal / totalEstimatedPriceVal) * 100}%`, background: 'var(--color-data)', display: 'grid', placeItems: 'center', fontSize: '10px', color: 'var(--color-bg)', fontWeight: 'bold' }}>
+                <div className="an-addon-stack-segment segment-base" style={{ width: `${(basePriceVal / totalEstimatedPriceVal) * 100}%`, background: 'var(--color-data)', display: 'grid', placeItems: 'center', fontSize: '12px', color: 'var(--color-bg)', fontWeight: 'bold' }}>
                   <span>Base Alibi ฿{basePriceVal}</span>
                 </div>
-                <div className="an-addon-stack-segment segment-addon" style={{ width: `${(estimatedAddonVal / totalEstimatedPriceVal) * 100}%`, background: 'var(--color-action)', display: 'grid', placeItems: 'center', fontSize: '10px', color: 'var(--color-bg)', fontWeight: 'bold' }}>
+                <div className="an-addon-stack-segment segment-addon" style={{ width: `${(estimatedAddonVal / totalEstimatedPriceVal) * 100}%`, background: 'var(--color-action)', display: 'grid', placeItems: 'center', fontSize: '12px', color: 'var(--color-bg)', fontWeight: 'bold' }}>
                   <span>Est. Add-On ~฿{estimatedAddonVal}</span>
                 </div>
               </div>
@@ -453,13 +453,13 @@ export default function Analytics() {
             </div>
 
             <div className="ngo-outreach-lists" style={{ marginTop: '0.75rem' }}>
-              <span className="section-kicker" style={{ fontSize: '9px', color: 'var(--accent-ink)' }}>Low price intervention targets</span>
+              <span className="section-kicker" style={{ fontSize: '12px', color: 'var(--accent-ink)' }}>Low price intervention targets</span>
               <div className="an-table an-table-mini" style={{ marginBottom: '0.75rem', marginTop: '0.2rem' }}>
                 {lowPriceOutliers.length === 0 ? (
-                  <div className="an-empty" style={{ fontSize: '10px', color: 'var(--color-cream-muted)' }}>No low-price outliers detected in snapshot.</div>
+                  <div className="an-empty" style={{ fontSize: '12px', color: 'var(--color-cream-muted)' }}>No low-price outliers detected in snapshot.</div>
                 ) : (
                   lowPriceOutliers.map((l) => (
-                    <a key={l.id} href={listingHref(l.id)} className="an-table-row an-table-row-link an-mini-row" style={{ fontSize: '11px', paddingBlock: '0.35rem' }}>
+                    <a key={l.id} href={listingHref(l.id)} className="an-table-row an-table-row-link an-mini-row" style={{ fontSize: '12px', paddingBlock: '0.35rem' }}>
                       <span>{l.name || 'Anonymous Provider'} ({l.city || 'Bangkok'})</span>
                       <strong>{l.priceValue} THB</strong>
                     </a>
@@ -467,13 +467,13 @@ export default function Analytics() {
                 )}
               </div>
 
-              <span className="section-kicker" style={{ fontSize: '9px', color: 'var(--color-status)' }}>High anonymity intervention targets</span>
+              <span className="section-kicker" style={{ fontSize: '12px', color: 'var(--color-status)' }}>High anonymity intervention targets</span>
               <div className="an-table an-table-mini" style={{ marginTop: '0.2rem' }}>
                 {highAnonymityListings.length === 0 ? (
-                  <div className="an-empty" style={{ fontSize: '10px', color: 'var(--color-cream-muted)' }}>No high-anonymity targets detected.</div>
+                  <div className="an-empty" style={{ fontSize: '12px', color: 'var(--color-cream-muted)' }}>No high-anonymity targets detected.</div>
                 ) : (
                   highAnonymityListings.map((l) => (
-                    <a key={l.id} href={listingHref(l.id)} className="an-table-row an-table-row-link an-mini-row" style={{ fontSize: '11px', paddingBlock: '0.35rem' }}>
+                    <a key={l.id} href={listingHref(l.id)} className="an-table-row an-table-row-link an-mini-row" style={{ fontSize: '12px', paddingBlock: '0.35rem' }}>
                       <span>{l.name || 'Unnamed น้อง'} ({l.city || 'Bangkok'})</span>
                       <strong>ID: {l.id}</strong>
                     </a>
@@ -524,7 +524,7 @@ export default function Analytics() {
                   <div key={cell.label} style={{ background: 'var(--color-surface, var(--surface))', padding: '12px' }}>
                     <div style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--fs-2xs)', color: 'var(--color-cream-muted, var(--ink-3))' }}>{cell.label}</div>
                     <div style={{ fontFamily: 'var(--font-mono)', fontSize: '1.25rem', fontWeight: 600, marginTop: '6px', color: 'var(--color-cream, var(--ink))' }}>{cell.value}</div>
-                    <div style={{ fontFamily: 'var(--font-mono)', fontSize: '9px', marginTop: '4px', color: 'var(--color-cream-muted, var(--ink-3))' }}>{cell.note}</div>
+                    <div style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', marginTop: '4px', color: 'var(--color-cream-muted, var(--ink-3))' }}>{cell.note}</div>
                   </div>
                 ))}
               </div>
@@ -551,14 +551,14 @@ export default function Analytics() {
               ].map(({ org, url, note }) => (
                 <div key={org} style={{ borderBottom: '1px solid var(--color-line-soft)', paddingBottom: '0.45rem' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.5rem' }}>
-                    <span style={{ fontSize: '11px', fontWeight: '600', color: 'var(--color-cream)' }}>{org}</span>
-                    <span style={{ fontSize: '9px', fontFamily: 'var(--font-mono)', color: 'var(--color-data)', flexShrink: 0 }}>{url}</span>
+                    <span style={{ fontSize: '12px', fontWeight: '600', color: 'var(--color-cream)' }}>{org}</span>
+                    <span style={{ fontSize: '12px', fontFamily: 'var(--font-mono)', color: 'var(--color-data)', flexShrink: 0 }}>{url}</span>
                   </div>
-                  <p style={{ fontSize: '10px', color: 'var(--color-cream-muted)', margin: '0.1rem 0 0', lineHeight: '1.5' }}>{note}</p>
+                  <p style={{ fontSize: '12px', color: 'var(--color-cream-muted)', margin: '0.1rem 0 0', lineHeight: '1.5' }}>{note}</p>
                 </div>
               ))}
             </div>
-            <p style={{ fontSize: '10px', fontFamily: 'var(--font-mono)', color: 'var(--accent-ink)', marginTop: '0.75rem', lineHeight: '1.5' }}>
+            <p style={{ fontSize: '12px', fontFamily: 'var(--font-mono)', color: 'var(--accent-ink)', marginTop: '0.75rem', lineHeight: '1.5' }}>
               CORE PREVENTION · Condom + testing + consent. No method is 100% except abstinence, but consistent condom use dramatically reduces risk across all venue tiers.
             </p>
           </div>
@@ -643,7 +643,7 @@ export default function Analytics() {
               {data.dailyTimeline.map((d) => (
                 <div key={d.date} className="an-hour-bar">
                   <div className="an-hour-fill" style={{ height: `${(d.count / maxDay2) * 100}%`, background: d.count > 0 ? 'var(--color-action)' : 'var(--color-line)' }} />
-                  <span style={{ fontSize: '8px', writingMode: 'vertical-rl', transform: 'rotate(180deg)', opacity: d.count > 0 ? 0.8 : 0.3 }}>{d.date}</span>
+                  <span style={{ fontSize: '12px', writingMode: 'vertical-rl', transform: 'rotate(180deg)', opacity: d.count > 0 ? 0.8 : 0.3 }}>{d.date}</span>
                 </div>
               ))}
             </div>

@@ -144,7 +144,7 @@
   font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--ink-4);}
 .paper-plate-stamp {
   position: absolute; top: 10px; left: 10px;
-  font-family: var(--font-mono); font-size: 9px; font-weight: 700; letter-spacing: 0.14em;
+  font-family: var(--font-mono); font-size: 12px; font-weight: 700; letter-spacing: 0.14em;
   color: var(--ink); background: var(--mango); padding: 3px 7px;
 }
 .paper-plate-cap { display: block; padding: var(--s4); }
@@ -377,7 +377,7 @@
 
 @media (max-width: 600px) {
   .paper-tabs { padding: 0; }
-  .paper-tab-btn { padding: var(--s3) var(--s4); font-size: 9px; }
+  .paper-tab-btn { padding: var(--s3) var(--s4); font-size: 12px; }
   .paper-stats-row { grid-template-columns: repeat(2, 1fr); }
   .paper-arch-grid { grid-template-columns: 1fr; }
   .paper-stat-val { font-size: 1.25rem; }

@@ -90,7 +90,7 @@
 }
 
 .faq-stat-label {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--ink-3, #777);
   font-family: var(--font-mono, monospace);
   letter-spacing: 0.05em;

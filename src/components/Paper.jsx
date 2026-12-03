@@ -193,7 +193,7 @@ function PolicyTable() {
         <thead>
           <tr>
             {['Model', 'Example', 'Worker safety', 'Trafficking rate', 'Health access'].map(h => (
-              <th key={h} style={{ textAlign: 'left', padding: '8px 10px', borderBottom: '1px solid var(--line)', fontFamily: 'var(--font-mono)', fontSize: '10px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--accent-ink)', fontWeight: 600 }}>{h}</th>
+              <th key={h} style={{ textAlign: 'left', padding: '8px 10px', borderBottom: '1px solid var(--line)', fontFamily: 'var(--font-mono)', fontSize: '12px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--accent-ink)', fontWeight: 600 }}>{h}</th>
             ))}
           </tr>
         </thead>
@@ -201,7 +201,7 @@ function PolicyTable() {
           {rows.map((r, i) => (
             <tr key={i} style={{ borderBottom: '1px solid var(--line)' }}>
               <td style={{ padding: '8px 10px', fontWeight: 600, color: 'var(--ink)', whiteSpace: 'nowrap' }}>{r.model}</td>
-              <td style={{ padding: '8px 10px', color: 'var(--ink-3)', fontSize: '11px' }}>{r.example}</td>
+              <td style={{ padding: '8px 10px', color: 'var(--ink-3)', fontSize: '12px' }}>{r.example}</td>
               <td style={{ padding: '8px 10px' }}>{r.safety}</td>
               <td style={{ padding: '8px 10px' }}>{r.trafficking}</td>
               <td style={{ padding: '8px 10px', color: i === 3 ? 'var(--mango)' : i === 4 ? 'var(--sky)' : 'inherit' }}>{r.health}</td>

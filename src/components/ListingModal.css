@@ -649,7 +649,7 @@ a.metric-link .metric-value {
 .modal-intel-eyebrow {
   display: block;
   font-family: var(--font-mono);
-  font-size: 8px;
+  font-size: 12px;
   color: var(--ink-4);
   margin-bottom: 10px;
 }
@@ -679,7 +679,7 @@ a.metric-link .metric-value {
 }
 .modal-intel-verdict strong {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
 }
 .modal-intel-verdict span {
   font-size: var(--fs-xs);
@@ -689,7 +689,7 @@ a.metric-link .metric-value {
 .modal-intel-maps {
   flex: none;
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: 0.04em;
   text-decoration: none;
   color: var(--ink-3);
@@ -717,7 +717,7 @@ a.metric-link .metric-value {
 }
 .modal-intel-weight {
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size: 12px;
   flex: none;
   width: 18px;
 }

@@ -92,7 +92,7 @@
 }
 
 .ins-lenses__num {
-  font-size: 10px;
+  font-size: 12px;
   color: var(--mango-2, var(--mango));
   font-weight: 700;
 }
@@ -247,7 +247,7 @@
 
 .ins-clock__tick {
   font-family: var(--font-mono);
-  font-size: 8px;
+  font-size: 12px;
   color: var(--ink-4);
 }
 
@@ -278,7 +278,7 @@
 
 .ins-funnel__l {
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 12px;
   color: var(--ink-3);
 }
 
@@ -311,7 +311,7 @@
 .ins-log__tag {
   display: block;
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   color: var(--berry, #a51931);
   margin-bottom: 2px;
@@ -328,7 +328,7 @@
 
 .ins-src {
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.6;
   letter-spacing: 0.02em;
   color: var(--ink-4);
