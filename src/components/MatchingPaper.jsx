@@ -123,7 +123,8 @@ export default function MatchingPaper() {
       <div className="paper-masthead">
         <h1 className="paper-title">The Invisible Handshake</h1>
         <p className="paper-subtitle">How an Informal Economy Solved Algorithmic Matching Without an Algorithm</p>
-        <p className="paper-byline">Working paper, 2026. 
+        <p className="paper-meta">{pc.workingPaper || 'Working paper'} · 2026 · Platform Economics &amp; Informal Markets</p>
+        <p className="paper-byline">
           <strong>Non Arkaraprasertkul</strong> — PhD Anthropologist (Harvard); Architect (MIT);
           Senior Expert, depa (Digital Economy Promotion Agency, Thailand).
           In informal association with Axiom (Thailand) and several small think tanks that have chosen,

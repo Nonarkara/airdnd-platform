@@ -413,7 +413,6 @@ export default function Paper() {
   const head = (
     <header className="meth-header">
       <a href="/sociology" className="meth-back">{pc.backToFieldNotes || '← Field Notes'}</a>
-      <span className="meth-label">{pc.workingPaper || 'Working Paper'}</span>
     </header>
   );
 
@@ -458,7 +457,8 @@ export default function Paper() {
       <div className="paper-masthead">
         <h1 className="paper-title">The Anxiety Economy</h1>
         <p className="paper-subtitle">Coded Intimacy, Displaced Labour, and the Repressive Hypothesis in Bangkok's Massage-Channel Market</p>
-        <p className="paper-byline">Working paper, draft 0.4. <strong>Peter Carl Riesck</strong> — independent; in informal association with Axiom (Thailand) and several small think tanks that have chosen, deliberately, not to incorporate.</p>
+        <p className="paper-meta">{pc.workingPaper || 'Working paper'} · Draft 0.4 · Computational Ethnography</p>
+        <p className="paper-byline"><strong>Peter Carl Riesck</strong> — independent; in informal association with Axiom (Thailand) and several small think tanks that have chosen, deliberately, not to incorporate.</p>
         <p className="paper-namenote">
           <em>A note on the name.</em> The author publishes under a name that is not, in the registrar's sense, his — a practice he shares with almost every subject below. A name, in this economy, is not an identity; it is a firewall. The reader is asked to extend the author the courtesy he extends his subjects: take the analysis on its evidence, and leave the name alone.
         </p>
