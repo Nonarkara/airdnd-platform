@@ -894,7 +894,7 @@ export default function ListingMap({
           const map = mapInstanceRef.current;
           if (!map) return;
           area = L.circle(coords, {
-            radius: radiusKm * 1000, color: '#f59e0b', weight: 1, dashArray: '4 4', fillOpacity: 0.06, interactive: false,
+            radius: radiusKm * 1000, color: 'var(--accent-ink)', weight: 1, dashArray: '4 4', fillOpacity: 0.06, interactive: false,
           }).addTo(map);
         });
         marker.on('popupclose', () => { area?.remove(); area = null; });

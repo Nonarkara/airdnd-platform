@@ -897,8 +897,8 @@ function Methodology() {
               fontWeight="500" letterSpacing="3">IDENTIFIED TRAFFICKING VICTIMS IN THAILAND · NATIONALITY BREAKDOWN</text>
 
             {[
-              { label: 'Myanmar', pct: 58, color: 'var(--mango)' },
-              { label: 'Thai', pct: 22, color: '#f59e0b' },
+              { label: 'Myanmar', pct: 58, color: 'var(--accent-ink)' },
+              { label: 'Thai', pct: 22, color: 'var(--accent-ink)' },
               { label: 'Lao PDR', pct: 10, color: 'var(--ink-3)' },
               { label: 'Cambodian', pct: 6, color: 'var(--navy)' },
               { label: 'Vietnamese', pct: 2, color: 'var(--ink-3)' },

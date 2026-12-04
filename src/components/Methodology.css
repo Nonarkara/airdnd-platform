@@ -31,8 +31,6 @@
   font-family: var(--font-mono);
   font-size: 0.64rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
 .meth-back,
@@ -41,12 +39,12 @@
 }
 
 .meth-back:hover {
-  color: var(--mango);
+  color: var(--accent-ink);
 }
 
 .meth-label,
 .meth-num {
-  color: var(--mango);
+  color: var(--accent-ink);
 }
 
 .meth-hero {
@@ -72,8 +70,6 @@
   opacity: 0.8;
   font-family: var(--font-mono);
   font-size: var(--fs-xs);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
 .meth-hero::after {
@@ -98,7 +94,7 @@
 }
 
 .meth-title-accent {
-  color: var(--mango);
+  color: var(--accent-ink);
 }
 
 .meth-hero .meth-line {
@@ -116,7 +112,7 @@
 }
 
 .meth-author {
-  color: var(--mango);
+  color: var(--accent-ink);
   font-weight: 700;
 }
 
@@ -143,8 +139,6 @@
   margin-bottom: 0.7rem;
   font-size: var(--fs-body);
   font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
   color: var(--navy, var(--ink));
   line-height: 1.25;
 }
@@ -224,8 +218,6 @@
   margin-left: auto;
   font-family: var(--font-mono);
   font-size: 10px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
   padding: 2px 6px;
   border: 1px solid var(--line-2);
   color: var(--ink-3);
@@ -238,7 +230,7 @@
 
 .meth-tier__risk.is-high {
   border-color: var(--mango);
-  color: var(--mango);
+  color: var(--accent-ink);
 }
 
 .meth-tier__meta {
@@ -303,7 +295,7 @@
 
 .meth-card h3 {
   margin-bottom: 0.45rem;
-  color: var(--mango);
+  color: var(--accent-ink);
   font-size: var(--fs-body, var(--text-body));
 }
 
@@ -366,7 +358,7 @@
 }
 
 .meth-section-disclaimer h2 {
-  color: var(--mango);
+  color: var(--accent-ink);
 }
 
 .meth-section-disclaimer p {
@@ -380,7 +372,7 @@
 }
 
 .meth-row-total span:last-child {
-  color: var(--mango);
+  color: var(--accent-ink);
 }
 
 .meth-footer {
@@ -418,7 +410,7 @@
 
 .meth-footer-link:hover {
   border-color: var(--mango);
-  color: var(--mango);
+  color: var(--accent-ink);
 }
 
 @media (max-width: 720px) {
@@ -440,9 +432,8 @@
 .meth-lang-note {
   grid-column: 1 / -1;
   font-size: 11px;
-  color: var(--gold, #f59e0b);
-  border-left: 2px solid var(--gold, #f59e0b);
-  padding: 0.35rem 0.75rem;
+  color: var(--accent-ink);
+  padding: 0.35rem 0;
   margin: 0 0 2rem;
   opacity: 0.8;
 }
@@ -468,8 +459,6 @@
   display: block;
   font-family: var(--font-mono);
   font-size: 10px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
   color: var(--meth-amber);
   margin-bottom: 0.4rem;
 }
@@ -526,8 +515,6 @@
 .meth-resource__tag {
   font-family: var(--font-mono);
   font-size: 9px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
   color: var(--meth-amber);
   border: 1px solid var(--mango-dim, rgba(245, 158, 11, 0.35));
   padding: 2px 6px;
@@ -563,9 +550,7 @@
 .meth-row-head {
   font-size: 10px;
   font-family: var(--font-mono, monospace);
-  letter-spacing: 0.08em;
   color: var(--ink-3, #888);
-  text-transform: uppercase;
   border-bottom: 1px solid var(--line, #2a2a3a);
   padding-bottom: 0.4rem;
   margin-bottom: 0.25rem;

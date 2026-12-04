@@ -73,8 +73,6 @@
   font-family: var(--font-mono);
   font-size: 0.58rem;
   font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
 }
 
 .nav-links {
@@ -108,7 +106,7 @@
 }
 
 .nav-links .nav-tab.is-active {
-  color: var(--color-action);
+  color: var(--accent-ink);
   font-weight: 700;
 }
 
@@ -149,8 +147,6 @@
   font-family: var(--font-mono);
   font-size: 0.58rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
 .source-chip::before {
@@ -177,8 +173,6 @@
   font-family: var(--font-mono);
   font-size: var(--text-micro);
   font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   transition: color var(--transition-fast), background var(--transition-fast), border-color var(--transition-fast);
 }
 
@@ -204,8 +198,6 @@
   font-family: var(--font-mono);
   font-size: 0.58rem;
   font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
 }
 
 .language-picker select, .theme-picker select {
@@ -253,8 +245,6 @@
   font-family: var(--font-mono);
   font-size: var(--text-micro);
   font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
 }
 
 .research-preview-body {
@@ -297,8 +287,6 @@
   font-family: var(--font-mono);
   font-size: var(--text-micro);
   font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
 .section-meta span:first-child {
@@ -330,7 +318,7 @@
 
 .analytics-callout a::after {
   content: '→';
-  color: var(--color-action);
+  color: var(--accent-ink);
   font-family: var(--font-mono);
 }
 
@@ -341,8 +329,6 @@
   color: var(--color-cream-muted);
   font-family: var(--font-mono);
   font-size: var(--text-small);
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
 }
 
 @media (max-width: 1120px) {
@@ -601,7 +587,7 @@
   .nav-links a:active,
   .btn-refresh:active,
   .btn-ghost:active {
-    color: var(--mango, #f59e0b);
+    color: var(--accent-ink);
     border-color: var(--mango, #f59e0b);
   }
 }

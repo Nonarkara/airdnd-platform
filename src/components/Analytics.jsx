@@ -436,8 +436,8 @@ export default function Analytics() {
             
             <div className="ngo-stats-row" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.5rem', marginBlock: '0.75rem' }}>
               <div className="ngo-metric-card" style={{ padding: '0.5rem', border: '1px solid var(--color-line-soft)', background: 'var(--color-bg-inset)', textAlign: 'center' }}>
-                <span className="ngo-metric-val" style={{ display: 'block', fontSize: '20px', fontWeight: 'bold', color: 'var(--color-action)' }}>{listings.filter(l => l.priceValue && l.priceValue < 500).length}</span>
-                <span className="ngo-metric-label" style={{ fontSize: '9px', textTransform: 'uppercase', color: 'var(--color-cream-muted)', fontFamily: 'var(--font-mono)' }}>Low Price Outliers</span>
+                <span className="ngo-metric-val" style={{ display: 'block', fontSize: '20px', fontWeight: 'bold', color: 'var(--accent-ink)' }}>{listings.filter(l => l.priceValue && l.priceValue < 500).length}</span>
+                <span className="ngo-metric-label" style={{ fontSize: 'var(--fs-2xs)', color: 'var(--color-cream-muted)', fontFamily: 'var(--font-mono)' }}>Low Price Outliers</span>
               </div>
               <div className="ngo-metric-card" style={{ padding: '0.5rem', border: '1px solid var(--color-line-soft)', background: 'var(--color-bg-inset)', textAlign: 'center' }}>
                 <span className="ngo-metric-val" style={{ display: 'block', fontSize: '20px', fontWeight: 'bold', color: 'var(--color-status)' }}>
@@ -448,12 +448,12 @@ export default function Analytics() {
                     return isGeneric && hasNoPhotos;
                   }).length}
                 </span>
-                <span className="ngo-metric-label" style={{ fontSize: '9px', textTransform: 'uppercase', color: 'var(--color-cream-muted)', fontFamily: 'var(--font-mono)' }}>High Anonymity Profiles</span>
+                <span className="ngo-metric-label" style={{ fontSize: 'var(--fs-2xs)', color: 'var(--color-cream-muted)', fontFamily: 'var(--font-mono)' }}>High Anonymity Profiles</span>
               </div>
             </div>
 
             <div className="ngo-outreach-lists" style={{ marginTop: '0.75rem' }}>
-              <span className="section-kicker" style={{ fontSize: '9px', color: 'var(--color-action)' }}>LOW PRICE INTERVENTION TARGETS</span>
+              <span className="section-kicker" style={{ fontSize: '9px', color: 'var(--accent-ink)' }}>LOW PRICE INTERVENTION TARGETS</span>
               <div className="an-table an-table-mini" style={{ marginBottom: '0.75rem', marginTop: '0.2rem' }}>
                 {lowPriceOutliers.length === 0 ? (
                   <div className="an-empty" style={{ fontSize: '10px', color: 'var(--color-cream-muted)' }}>No low-price outliers detected in snapshot.</div>
@@ -522,7 +522,7 @@ export default function Analytics() {
                   },
                 ].map((cell) => (
                   <div key={cell.label} style={{ background: 'var(--color-surface, var(--surface))', padding: '12px' }}>
-                    <div style={{ fontFamily: 'var(--font-mono)', fontSize: '9px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--color-cream-muted, var(--ink-3))' }}>{cell.label}</div>
+                    <div style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--fs-2xs)', color: 'var(--color-cream-muted, var(--ink-3))' }}>{cell.label}</div>
                     <div style={{ fontFamily: 'var(--font-mono)', fontSize: '1.25rem', fontWeight: 600, marginTop: '6px', color: 'var(--color-cream, var(--ink))' }}>{cell.value}</div>
                     <div style={{ fontFamily: 'var(--font-mono)', fontSize: '9px', marginTop: '4px', color: 'var(--color-cream-muted, var(--ink-3))' }}>{cell.note}</div>
                   </div>
@@ -534,10 +534,8 @@ export default function Analytics() {
                 to="/health"
                 style={{
                   fontFamily: 'var(--font-mono)',
-                  fontSize: '10px',
-                  letterSpacing: '0.1em',
-                  textTransform: 'uppercase',
-                  color: 'var(--color-action, var(--mango))',
+                  fontSize: 'var(--fs-2xs)',
+                  color: 'var(--accent-ink)',
                   borderBottom: '1px solid var(--color-action, var(--mango))',
                 }}
               >
@@ -560,7 +558,7 @@ export default function Analytics() {
                 </div>
               ))}
             </div>
-            <p style={{ fontSize: '10px', fontFamily: 'var(--font-mono)', color: 'var(--color-action)', marginTop: '0.75rem', lineHeight: '1.5' }}>
+            <p style={{ fontSize: '10px', fontFamily: 'var(--font-mono)', color: 'var(--accent-ink)', marginTop: '0.75rem', lineHeight: '1.5' }}>
               CORE PREVENTION · Condom + testing + consent. No method is 100% except abstinence, but consistent condom use dramatically reduces risk across all venue tiers.
             </p>
           </div>
@@ -799,7 +797,7 @@ export default function Analytics() {
         <section className="an-card">
           <h2>Field Completeness</h2>
           <p className="an-card-sub">
-            Which structured fields the extraction pipeline successfully captured. Contact-complete rows: <strong style={{ color: 'var(--color-action)' }}>{data.contactCompleteCount}</strong> of {data.total}.
+            Which structured fields the extraction pipeline successfully captured. Contact-complete rows: <strong style={{ color: 'var(--accent-ink)' }}>{data.contactCompleteCount}</strong> of {data.total}.
           </p>
           <div className="an-bars">
             {data.completenessRows.map(([label, count]) => (
@@ -943,7 +941,7 @@ export default function Analytics() {
           <section className="an-card an-wide">
             <h2>Credibility Distribution</h2>
             <p className="an-card-sub">
-              Per-listing composite of mention volume, contact-channel breadth, photo count, description quality, and freshness. Median <strong style={{ color: 'var(--color-action)' }}>{data.credibility.median}/100</strong>, mean {data.credibility.mean} across {data.credibility.n} listings. The histogram reveals the population shape — a healthy directory is concentrated in 40–80, not piled at the floor.
+              Per-listing composite of mention volume, contact-channel breadth, photo count, description quality, and freshness. Median <strong style={{ color: 'var(--accent-ink)' }}>{data.credibility.median}/100</strong>, mean {data.credibility.mean} across {data.credibility.n} listings. The histogram reveals the population shape — a healthy directory is concentrated in 40–80, not piled at the floor.
             </p>
             <div className="an-bars">
               {Object.entries(data.credibility.buckets).map(([label, count]) => (
@@ -1052,10 +1050,10 @@ export default function Analytics() {
             <Stat label="Power-Law Fit R²" value={data.mentionPower?.r2 ?? '—'} unit="" />
           </div>
           <p className="an-card-sub" style={{ marginTop: '1rem' }}>
-            <strong style={{ color: 'var(--color-action)' }}>How to read</strong> · Channel entropy <code>H = -Σ pᵢ log₂ pᵢ</code> at <strong>{data.channelEntropy?.h ?? '—'}</strong> bits across <strong>{data.channelEntropy?.k ?? '—'}</strong> sources tells you how spread out the directory's discovery is. Maximum possible is <strong>{data.channelEntropy?.hMax ?? '—'}</strong> bits (every channel equally productive). The current evenness ratio of <strong>{data.channelEntropy ? Math.round(data.channelEntropy.evenness * 100) : '—'}%</strong> reveals one or two dominant feeds.
+            <strong style={{ color: 'var(--accent-ink)' }}>How to read</strong> · Channel entropy <code>H = -Σ pᵢ log₂ pᵢ</code> at <strong>{data.channelEntropy?.h ?? '—'}</strong> bits across <strong>{data.channelEntropy?.k ?? '—'}</strong> sources tells you how spread out the directory's discovery is. Maximum possible is <strong>{data.channelEntropy?.hMax ?? '—'}</strong> bits (every channel equally productive). The current evenness ratio of <strong>{data.channelEntropy ? Math.round(data.channelEntropy.evenness * 100) : '—'}%</strong> reveals one or two dominant feeds.
           </p>
           <p className="an-card-sub">
-            Mention rank vs. count is fit by ordinary least squares on log-log axes: <code>log Cₖ = log C₁ - α · log k</code>. The estimated <strong style={{ color: 'var(--color-action)' }}>α = {data.mentionPower?.alpha ?? '—'}</strong> with <strong>R² = {data.mentionPower?.r2 ?? '—'}</strong> over <strong>{data.mentionPower?.n ?? '—'}</strong> ranked listings. A clean Zipf law (α near 1.0) would mean the most-talked-about parlour gets ~10× the chatter of the 10th, ~100× the 100th. Our directory's α captures the actual concentration of attention.
+            Mention rank vs. count is fit by ordinary least squares on log-log axes: <code>log Cₖ = log C₁ - α · log k</code>. The estimated <strong style={{ color: 'var(--accent-ink)' }}>α = {data.mentionPower?.alpha ?? '—'}</strong> with <strong>R² = {data.mentionPower?.r2 ?? '—'}</strong> over <strong>{data.mentionPower?.n ?? '—'}</strong> ranked listings. A clean Zipf law (α near 1.0) would mean the most-talked-about parlour gets ~10× the chatter of the 10th, ~100× the 100th. Our directory's α captures the actual concentration of attention.
           </p>
         </section>
 
@@ -1108,7 +1106,7 @@ export default function Analytics() {
           <section className="an-card">
             <h2>Listing Half-Life</h2>
             <p className="an-card-sub">
-              For each listing, days elapsed between first observation and most recent activity. Median <strong style={{ color: 'var(--color-action)' }}>{data.lifecycle.median}d</strong>, mean {data.lifecycle.mean}d, max {data.lifecycle.max}d across {data.lifecycle.n} listings.
+              For each listing, days elapsed between first observation and most recent activity. Median <strong style={{ color: 'var(--accent-ink)' }}>{data.lifecycle.median}d</strong>, mean {data.lifecycle.mean}d, max {data.lifecycle.max}d across {data.lifecycle.n} listings.
             </p>
             <div className="an-bars">
               {Object.entries(data.lifecycle.buckets).map(([label, count]) => (
@@ -1291,7 +1289,7 @@ export default function Analytics() {
             <section className="an-card an-wide">
               <h2>③ Channel Tiers · discovery vs volume</h2>
               <p className="an-card-sub">
-                Channels split cleanly into <strong style={{ color: 'var(--color-action)' }}>aggregators</strong> (high message volume, low listing-SNR — they amplify what the community is already saying) and <strong style={{ color: 'var(--color-status)' }}>boutique</strong> (low volume, ≥ 10% listing-SNR — single-business marketing feeds). Each is a product surface: aggregators power volume / discovery queries; boutiques power "follow this parlour" subscriptions.
+                Channels split cleanly into <strong style={{ color: 'var(--accent-ink)' }}>aggregators</strong> (high message volume, low listing-SNR — they amplify what the community is already saying) and <strong style={{ color: 'var(--color-status)' }}>boutique</strong> (low volume, ≥ 10% listing-SNR — single-business marketing feeds). Each is a product surface: aggregators power volume / discovery queries; boutiques power "follow this parlour" subscriptions.
               </p>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1rem' }}>
                 <div>
@@ -1303,7 +1301,7 @@ export default function Analytics() {
                         <span>{c.channel}</span>
                         <span>{c.msgsTotal.toLocaleString()}</span>
                         <span>{c.listings}</span>
-                        <strong style={{ color: 'var(--color-action)' }}>{(c.snr * 100).toFixed(1)}%</strong>
+                        <strong style={{ color: 'var(--accent-ink)' }}>{(c.snr * 100).toFixed(1)}%</strong>
                       </div>
                     ))}
                   </div>
@@ -1329,7 +1327,7 @@ export default function Analytics() {
             <section className="an-card an-wide">
               <h2>④ Geographic Heat Forecasting</h2>
               <p className="an-card-sub">
-                Soi/road density gradients labelled by quartile. <span style={{ color: 'var(--color-action)' }}>HOT</span> areas (top quartile) are saturated supply — a new opening competes for attention. <span style={{ color: 'var(--color-data)' }}>EMERGING</span> areas (bottom quartile) are underserved relative to chatter — relocation / expansion advisory.
+                Soi/road density gradients labelled by quartile. <span style={{ color: 'var(--accent-ink)' }}>HOT</span> areas (top quartile) are saturated supply — a new opening competes for attention. <span style={{ color: 'var(--color-data)' }}>EMERGING</span> areas (bottom quartile) are underserved relative to chatter — relocation / expansion advisory.
               </p>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1rem' }}>
                 <div>
@@ -1371,7 +1369,7 @@ export default function Analytics() {
             <section className="an-card">
               <h2>⑤ Photo-Reuse Fingerprinting</h2>
               <p className="an-card-sub">
-                Same image appearing under multiple listings = duplicate operator, image stockpile, or both. Cross-listing reuse detected today: <strong style={{ color: 'var(--color-action)' }}>{patterns.photoFingerprint.reusedHero.length}</strong> hero-image collisions, <strong>{patterns.photoFingerprint.reusedFilenames.length}</strong> filename collisions in <code>photo_archive</code>. {patterns.photoFingerprint.reusedHero.length === 0 ? `Today's canonical set is clean — every parlour ships a unique hero. The detector is wired and will surface authenticity penalties as new data arrives.` : `${patterns.photoFingerprint.penalisedListingCount} listings carry an authenticity penalty.`}
+                Same image appearing under multiple listings = duplicate operator, image stockpile, or both. Cross-listing reuse detected today: <strong style={{ color: 'var(--accent-ink)' }}>{patterns.photoFingerprint.reusedHero.length}</strong> hero-image collisions, <strong>{patterns.photoFingerprint.reusedFilenames.length}</strong> filename collisions in <code>photo_archive</code>. {patterns.photoFingerprint.reusedHero.length === 0 ? `Today's canonical set is clean — every parlour ships a unique hero. The detector is wired and will surface authenticity penalties as new data arrives.` : `${patterns.photoFingerprint.penalisedListingCount} listings carry an authenticity penalty.`}
               </p>
               {patterns.photoFingerprint.reusedHero.slice(0, 6).map((r) => (
                 <div key={r.url} className="an-table-row">
@@ -1385,7 +1383,7 @@ export default function Analytics() {
             <section className="an-card">
               <h2>⑥ Whisper-Network Safety</h2>
               <p className="an-card-sub">
-                Discussion + feedback messages mined for negative idioms (อย่าไป, ไม่แนะนำ, scam, fake, overpriced…). Idioms tracked: <strong>{patterns.whisperSafety.idiomFrequency.length}</strong>. Listings flagged today: <strong style={{ color: 'var(--color-action)' }}>{patterns.whisperSafety.flaggedListings.length}</strong>. Coverage will expand once <code>linked_listing_id</code> is populated on <code>channel_messages</code> (findings §1.1) — currently using fuzzy name-match.
+                Discussion + feedback messages mined for negative idioms (อย่าไป, ไม่แนะนำ, scam, fake, overpriced…). Idioms tracked: <strong>{patterns.whisperSafety.idiomFrequency.length}</strong>. Listings flagged today: <strong style={{ color: 'var(--accent-ink)' }}>{patterns.whisperSafety.flaggedListings.length}</strong>. Coverage will expand once <code>linked_listing_id</code> is populated on <code>channel_messages</code> (findings §1.1) — currently using fuzzy name-match.
               </p>
               {patterns.whisperSafety.idiomFrequency.length > 0 && (
                 <div className="an-sentiment-cloud" style={{ marginTop: '0.75rem' }}>
@@ -1404,7 +1402,7 @@ export default function Analytics() {
                     <a key={f.id} href={listingHref(f.id)} className="an-table-row an-table-row-link">
                       <span>id {f.id}</span>
                       <span>{f.flagCount}</span>
-                      <strong style={{ color: 'var(--color-action)' }}>{f.idioms.join(', ')}</strong>
+                      <strong style={{ color: 'var(--accent-ink)' }}>{f.idioms.join(', ')}</strong>
                     </a>
                   ))}
                 </div>
@@ -1426,7 +1424,7 @@ export default function Analytics() {
           {[
             { level: 'legit',     label: 'LIKELY LEGIT',  color: '#34d399', note: 'Traditional keywords · Maps-confirmed · full service menu' },
             { level: 'ambiguous', label: 'AMBIGUOUS',     color: '#948499', note: 'Shared alibi vocabulary — indeterminate from text alone' },
-            { level: 'grey',      label: 'GREY SIGNAL',   color: '#f59e0b', note: 'Oil-only · outcall · high repeat-post rate · alibi price range' },
+            { level: 'grey',      label: 'GREY SIGNAL',   color: 'var(--accent-ink)', note: 'Oil-only · outcall · high repeat-post rate · alibi price range' },
             { level: 'strong',    label: 'STRONG GREY',   color: '#ff7440', note: 'NSFW-flagged · coded vocabulary · explicit service tags' },
           ].map(({ level, label, color, note }) => {
             const count = greyDist[level] || 0;

@@ -9,7 +9,8 @@
    warm-dark values, so the whole app adopts the new aesthetic at once.
    ============================================================================ */
 
-@import url('https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;500;600&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap');
+/* Fonts load once, from the <link> in index.html (same three families and
+   weights). A second @import here was a render-blocking duplicate request. */
 @import url('./award-pass.css');
 
 :root {
@@ -34,6 +35,10 @@
   --mango:     #f59e0b;
   --mango-2:   #d97706;
   --mango-dim: #f5e6c8;
+  /* Amber as TEXT. --mango (#f59e0b) reads 2.0:1 on paper, so words in the
+     accent use this deeper amber of the same hue: 5.7:1 on --bg, 4.9:1 on
+     --mango-dim. Fills, rules, borders and dots keep --mango. */
+  --accent-ink: #a04a05;
   --navy:      #0e1e3c;
   --jade:      #0e1e3c;
   --jade-dim:  #e7e5dd;
@@ -173,6 +178,7 @@
 
 [data-theme='dark'] {
   color-scheme: dark;
+  --accent-ink: var(--mango);
   --bg: #0c0b09; --bg-2: #12110e; --surface: #161411; --surface-2: #1c1a16; --surface-3: #242119;
   --line: #2a271f; --line-2: #3d392e;
   --ink: #ebe6dc; --ink-2: #b8b2a6; --ink-3: #7a756c; --ink-4: #524e47;
@@ -189,6 +195,7 @@
    "muted" greys stay legible. Bright, distinct status/data colours. */
 [data-theme='high-contrast'] {
   color-scheme: dark;
+  --accent-ink: var(--mango);
   --bg: #000000;  --bg-2: #000000;  --surface: #000000;  --surface-2: #141414;  --surface-3: #242424;
   --line: #8A8A8A;  --line-2: #FFFFFF;
   --ink: #FFFFFF;  --ink-2: #F0F0F0;  --ink-3: #C8C8C8;  --ink-4: #A0A0A0;
@@ -242,7 +249,7 @@ h1 { font-size: var(--fs-h1); }
 h2 { font-size: var(--fs-h2); }
 h3 { font-size: var(--fs-h3); font-weight: 600; }
 h4 { font-size: var(--fs-h4); font-weight: 600; }
-h5,h6 { font-family: var(--font-mono); font-size: var(--fs-2xs); font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+h5,h6 { font-family: var(--font-mono); font-size: var(--fs-2xs); font-weight: 600; color: var(--ink-3); }
 
 button, input, select, textarea { font: inherit; }
 button { border: 0; cursor: pointer; background: none; color: inherit; }
@@ -286,7 +293,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .lead { font-size: 1.2rem; line-height: 1.5; color: var(--ink-2); }
 .muted { color: var(--ink-3); }
 .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
-.eyebrow { font-family: var(--font-mono); font-size: var(--fs-2xs); font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--ink-3); }
+.eyebrow { font-family: var(--font-mono); font-size: var(--fs-2xs); font-weight: 500; color: var(--ink-3); }
 .num { font-family: var(--font-display); font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
 
 /* ============================================================================
@@ -299,8 +306,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .cluster { display: flex; align-items: center; gap: var(--s3); flex-wrap: wrap; }
 .sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--s5); margin-bottom: var(--s7); }
 .sec-head__t { display: flex; flex-direction: column; gap: 10px; }
-.sec-num { font-family: var(--font-mono); font-size: var(--fs-xs); letter-spacing: .12em; color: var(--mango); }
-.link-more { font-weight: 600; font-size: var(--fs-sm); color: var(--mango-2); display: inline-flex; align-items: center; gap: 6px; transition: gap .15s var(--ease); }
+.sec-num { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--accent-ink); }
+.link-more { font-weight: 600; font-size: var(--fs-sm); color: var(--accent-ink); display: inline-flex; align-items: center; gap: 6px; transition: gap .15s var(--ease); }
 .link-more:hover { gap: 10px; }
 
 .icon { width: 20px; height: 20px; stroke: currentColor; stroke-width: 1.7; fill: none; stroke-linecap: round; stroke-linejoin: round; }
@@ -328,6 +335,13 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .site-header__in--nav-first .nav > * { min-height: 44px; display: inline-flex; align-items: center; padding: 10px 14px; font-size: 14px; letter-spacing: .01em; text-transform: none; white-space: nowrap; }
 .site-header__in--nav-first .nav > :first-child { padding-left: 0; }
 .site-header__in--nav-first .nav { scrollbar-width: thin; scrollbar-color: var(--line-2) transparent; }
+/* Wide screens: nav and utilities share ONE row. Stacked, the header took
+   94px (10% of a 900px screen) for eight links and five small controls. */
+@media (min-width: 1180px) {
+  .site-header__in--nav-first { flex-wrap: nowrap; gap: var(--s5); }
+  .site-header__in--nav-first .nav { flex: 1 1 auto; }
+  .site-header__in--nav-first .header-actions { width: auto; flex: none; padding-block: 0; border-top: 0; overflow: visible; }
+}
 .site-header__in--nav-first .nav::-webkit-scrollbar { display: block; height: 3px; }
 /* Brand mark reserved for hero only — do not reintroduce beside a page wordmark. */
 .brand { display: none; }
@@ -339,10 +353,10 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   border: 0;
 }
 .brand__name { font-family: var(--font-display); font-weight: 500; font-size: 1rem; letter-spacing: 0.14em; line-height: 1; text-transform: lowercase; color: var(--navy, var(--ink)); }
-.brand__name em { font-style: normal; color: var(--mango); }
+.brand__name em { font-style: normal; color: var(--accent-ink); }
 .nav { display: flex; align-items: center; gap: 2px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
 .nav::-webkit-scrollbar { display: none; }
-.nav a, .nav-link-btn { font-family: var(--font-text); font-weight: 500; font-size: var(--fs-xs); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); padding: 10px 12px; border-radius: 0; white-space: nowrap; flex-shrink: 0; transition: color .15s var(--ease), border-color .15s var(--ease); border-bottom: 1px solid transparent; }
+.nav a, .nav-link-btn { font-family: var(--font-text); font-weight: 500; font-size: var(--fs-xs); color: var(--ink-3); padding: 10px 12px; border-radius: 0; white-space: nowrap; flex-shrink: 0; transition: color .15s var(--ease), border-color .15s var(--ease); border-bottom: 1px solid transparent; }
 .nav a:hover, .nav-link-btn:hover { color: var(--ink); background: transparent; border-bottom-color: var(--line-2); }
 .nav a.is-active, .nav-link-btn.is-active { color: var(--ink); background: transparent; border-bottom-color: var(--mango); }
 .spacer { flex: 1; }
@@ -376,14 +390,16 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .chip.is-active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 .tag { font-family: var(--font-text); font-size: var(--fs-xs); font-weight: 600; display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px; border-radius: 0; background: var(--surface-2); color: var(--ink-2); }
 .tag-jade { background: var(--jade-dim); color: var(--jade); }
-.tag-mango { background: var(--mango-dim); color: var(--mango-2); }
-.tag-gold { background: var(--gold-dim); color: var(--gold); }
+.tag-mango { background: var(--mango-dim); color: var(--accent-ink); }
+.tag-gold { background: var(--gold-dim); color: var(--accent-ink); }
 .badge-verified { font-family: var(--font-text); font-weight: 700; font-size: var(--fs-xs); display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px 4px 7px; border-radius: 0; background: var(--jade-dim); color: var(--jade); }
 
-.status-pill { display: inline-flex; align-items: center; gap: 8px; padding: 7px 13px; border-radius: 0; border: 1px solid var(--line-2); font-family: var(--font-mono); font-size: var(--fs-2xs); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+/* Status is text, not a box: an outlined pill read as a button that did
+   nothing (it is not a control). */
+.status-pill { display: inline-flex; align-items: center; gap: 6px; padding: 0; border: 0; font-family: var(--font-mono); font-size: var(--fs-sm); color: var(--ink-2); white-space: nowrap; }
 
 /* legacy utility kickers/pills used across existing components */
-.section-kicker { font-family: var(--font-mono); font-size: var(--fs-2xs); font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--mango); }
+.section-kicker { font-family: var(--font-mono); font-size: var(--fs-2xs); font-weight: 600; color: var(--accent-ink); }
 /* Section labels carry no '// ' prefix: a code comment is not a label. */
 .pill-tag { display: inline-flex; align-items: center; gap: 5px; padding: 4px 11px; border-radius: 0; background: var(--surface-2); border: 1px solid var(--line); color: var(--ink-2); font-family: var(--font-text); font-size: var(--fs-xs); font-weight: 600; }
 
@@ -394,10 +410,10 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .panel-pad { padding: var(--s6); }
 .panel__head { display: flex; align-items: center; justify-content: space-between; gap: var(--s4); padding: var(--s5) var(--s6); border-bottom: 1px solid var(--line); }
 .panel__title { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-h4); }
-.panel__sub { font-family: var(--font-mono); font-size: var(--fs-2xs); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+.panel__sub { font-family: var(--font-mono); font-size: var(--fs-2xs); color: var(--ink-3); }
 
 .kpi { background: var(--surface); border: 1px solid var(--line); border-radius: 0; padding: var(--s5); position: relative; overflow: hidden; }
-.kpi__k { font-family: var(--font-mono); font-size: var(--fs-2xs); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); display: flex; align-items: center; gap: 7px; }
+.kpi__k { font-family: var(--font-mono); font-size: var(--fs-2xs); color: var(--ink-3); display: flex; align-items: center; gap: 7px; }
 .kpi__v { font-family: var(--font-display); font-weight: 700; font-size: clamp(2rem,3.4vw,2.9rem); line-height: 1; margin-top: 12px; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
 .kpi__v small { font-size: .42em; font-weight: 600; color: var(--ink-3); letter-spacing: 0; }
 .kpi__delta { font-family: var(--font-mono); font-size: var(--fs-xs); font-weight: 600; margin-top: 10px; display: inline-flex; align-items: center; gap: 5px; }
@@ -437,7 +453,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .index-row__price { font-family: var(--font-text); font-weight: 600; text-align: right; white-space: nowrap; color: var(--ink-2); }
 .index-row__price b { color: var(--ink); font-family: var(--font-mono); }
 .rating { display: inline-flex; align-items: center; gap: 5px; font-weight: 700; font-variant-numeric: tabular-nums; }
-.rating .icon { color: var(--gold); }
+.rating .icon { color: var(--accent-ink); }
 
 /* Horizontal inventory ledger — flight-board row, not a photo card */
 /* One column set for the ledger header and every row. The last column has a
@@ -501,7 +517,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
    ============================================================================ */
 .site-footer { background: #0A0805; border-top: 1px solid var(--line); padding-block: var(--s10) var(--s7); }
 .foot-cols { display: grid; grid-template-columns: 1.6fr repeat(3,1fr); gap: var(--s7); }
-.foot-col h5 { font-family: var(--font-mono); font-size: var(--fs-2xs); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 var(--s4); }
+.foot-col h5 { font-family: var(--font-mono); font-size: var(--fs-2xs); color: var(--ink-3); margin: 0 0 var(--s4); }
 .foot-col a { display: block; padding: 5px 0; color: var(--ink-3); font-size: var(--fs-sm); }
 .foot-col a:hover { color: var(--ink); }
 
@@ -511,7 +527,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .app-noise-overlay, .app-ambient-glow { display: none; }
 .app-backdrop { position: fixed; inset: 0; z-index: -2; background: var(--bg); }
 
-.skip-link { position: absolute; top: -100px; left: 0; padding: 0.75rem 1rem; background: var(--mango); color: #1a1006; font-family: var(--font-mono); font-size: var(--fs-2xs); font-weight: 700; text-transform: uppercase; z-index: 999; transition: top 0.2s ease; }
+.skip-link { position: absolute; top: -100px; left: 0; padding: 0.75rem 1rem; background: var(--mango); color: #1a1006; font-family: var(--font-mono); font-size: var(--fs-2xs); font-weight: 700; z-index: 999; transition: top 0.2s ease; }
 .skip-link:focus { top: 0; }
 
 @keyframes skeleton-pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
@@ -590,9 +606,21 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   /* Hard reading-width ceiling for long-form pages on iPad landscape.
      Without this, a 1024px viewport with 90ch of body text reads at
      ~75 characters per line which is below the readability optimum. */
-  .prose, .paper, .methodology, .analytics, .health, .sociology, .faq,
-  .trends, .insights, .paper, .public-works, .field-note {
+  /* Prose only. Page roots (.methodology, .analytics, .paper …) used to be
+     capped here too, which squeezed whole pages, charts and tables included,
+     into a 60ch column with dead margins at 1024. Paragraphs are already
+     held to the reading measure by #root p { max-width: var(--read) }. */
+  .prose {
     max-width: min(60ch, 100%);
   }
 }
 
+
+/* Surfaces that stay dark in the light theme keep the bright amber for
+   text: the deep --accent-ink is for paper only. */
+.site-footer, .lcard__media, .lcard__photo-count, .cv4, .cv5, .cv6,
+.modal-image-section, .district-drawer-content, .data-source-legend,
+.page-banner--dark, .place-photo-missing, .insights-overlay-backdrop,
+.inquiry-overlay {
+  --accent-ink: var(--mango);
+}

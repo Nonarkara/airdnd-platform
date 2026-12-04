@@ -5,7 +5,7 @@
   margin: 0;
   padding: 0 0 6rem;
   color: var(--ink, #e8e6e1);
-  font-family: var(--font-ui, 'Space Grotesk', system-ui, sans-serif);
+  font-family: var(--font-text);
 }
 
 .faq-page > .page-banner {
@@ -36,9 +36,7 @@
   display: block;
   font-size: 10px;
   font-family: var(--font-mono, 'JetBrains Mono', monospace);
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--mango, #f59e0b);
+  color: var(--accent-ink);
   margin-bottom: 1rem;
 }
 
@@ -100,7 +98,7 @@
   font-size: 1.5rem;
   font-weight: 700;
   font-family: var(--font-mono, monospace);
-  color: var(--mango, #f59e0b);
+  color: var(--accent-ink);
   line-height: 1;
 }
 
@@ -156,11 +154,11 @@
 
 details[open] .faq-q::after {
   content: '−';
-  color: var(--mango, #f59e0b);
+  color: var(--accent-ink);
 }
 
 .faq-q:hover {
-  color: var(--mango, #f59e0b);
+  color: var(--accent-ink);
 }
 
 .faq-a {
@@ -173,7 +171,7 @@ details[open] .faq-q::after {
 }
 
 .faq-footer-link {
-  color: var(--mango, #f59e0b);
+  color: var(--accent-ink);
   text-decoration: none;
   font-size: 13px;
 }

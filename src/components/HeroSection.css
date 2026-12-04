@@ -1,8 +1,8 @@
-/* Directory masthead — sits inside PageBanner translucent panel. */
-
-.masthead.page-banner {
-  /* PageBanner owns outer chrome; keep class for a11y/selectors. */
-}
+/* Directory masthead — sits inside PageBanner translucent panel.
+   The panel is fixed light paper in every theme, so the ledger and the CTA
+   use fixed paper colours too; theme tokens turned them pale-on-pale in the
+   dark and high-contrast themes. */
+.masthead { --accent-ink: #a04a05; }
 
 .masthead__eyebrow {
   letter-spacing: 0.18em;
@@ -16,10 +16,9 @@
      opened an unexplained gap between the eyebrow and the wordmark. */
   align-items: start;
 }
-/* The stats panel stretches to the copy's height when it is the shorter
-   column (at 1024 its three-column grid is), instead of ending above a
-   294x72 void. Its rows share the extra height. */
-.masthead__row > .masthead__stats { align-self: stretch; }
+/* The ledger is one column of rows, about the copy's own height, so it
+   no longer has to stretch to hide a void. */
+.masthead__row > .masthead__stats { align-self: start; }
 
 .masthead__title {
   font-family: var(--font-display);
@@ -53,73 +52,71 @@
   max-width: 46ch;
   font-family: var(--font-mono);
   font-size: var(--fs-xs);
-  letter-spacing: 0.06em;
   line-height: 1.45;
   color: var(--banner-teal, #0d7377);
-  text-transform: uppercase;
 }
 
+/* The counts are a ruled ledger, not a grid of eight equal tiles
+   (giveaway 6): label left, number right, a hairline under each row,
+   sized to the text. One column, so its height matches the copy beside
+   it. Numbers are ink; amber is kept for the one row that is a link. */
 .masthead__stats {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1px;
-  background: rgba(14, 30, 60, 0.14);
-  border: 1px solid rgba(14, 30, 60, 0.14);
+  display: flex;
+  flex-direction: column;
   margin: 0;
+  border-top: 1px solid rgba(14, 30, 60, 0.14);
 }
 
 .masthead__stats > div {
-  background: rgba(252, 251, 247, 0.72);
-  padding: 12px 14px;
   display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.masthead__stats-wide {
-  /* still 1 cell in 2-col grid */
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s3);
+  min-width: 0;
+  padding: var(--s2) 0;
+  border-bottom: 1px solid rgba(14, 30, 60, 0.14);
 }
 
 .masthead__stats dt {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--ink-3);
+  font-family: var(--font-text);
+  font-size: var(--fs-body);
+  line-height: 1.35;
+  color: #5c5a54;
 }
 
 .masthead__stats dd {
   margin: 0;
   font-family: var(--font-mono);
-  font-size: 24px;
+  font-size: 20px;
   font-weight: 600;
-  color: var(--mango);
+  font-variant-numeric: tabular-nums;
+  color: #0e1e3c;
   line-height: 1.1;
-}
-
-.masthead__stat--link {
-  cursor: pointer;
+  text-align: right;
 }
 
 .masthead__stat-link {
-  display: block;
+  display: flex;
+  flex: 1;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s3);
+  min-height: 44px; /* a tap target, though the row itself stays a ledger line */
+  align-items: center;
+  margin-block: calc(-1 * var(--s2));
   text-decoration: none;
   color: inherit;
-  padding: 0.4rem 0.55rem;
-  margin: -0.4rem -0.55rem;
-  border: 1px solid transparent;
-  transition: border-color 0.15s ease, background 0.15s ease;
 }
 
-.masthead__stat-link:hover,
-.masthead__stat-link:focus-visible {
-  border-color: var(--mango);
-  background: rgba(245, 158, 11, 0.08);
-  outline: none;
+.masthead__stat-link dt,
+.masthead__stat-link dd {
+  color: var(--accent-ink);
 }
 
-.masthead__stat-link dt {
-  color: var(--mango) !important;
+.masthead__stat-link:hover dt,
+.masthead__stat-link:focus-visible dt {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .masthead__cta-row {
@@ -135,11 +132,9 @@
   padding: 0.65rem 1rem;
   border: 1px solid var(--mango);
   background: transparent;
-  color: var(--mango);
+  color: var(--accent-ink);
   font-family: var(--font-mono);
   font-size: 13px;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
   text-decoration: none;
   transition: background 0.15s ease, color 0.15s ease;
 }
@@ -157,9 +152,7 @@
 }
 
 .masthead__sync {
-  font-size: var(--fs-body) !important;
-  color: var(--navy, var(--ink)) !important;
-  font-weight: 500 !important;
+  font-size: var(--fs-body);
 }
 
 @media (max-width: 860px) {
@@ -171,41 +164,6 @@
   .masthead__title {
     font-size: clamp(2.1rem, 11vw, 2.8rem);
   }
-}
-
-/* iPad portrait + large foldable (≤1024px) — three-column stats grid is
-   denser than 2-col at 7" widths without going full desktop. The hero
-   stays in 2-col at this width because the 4-quadrant stat grid is the
-   feature that benefits most from one extra column. */
-@media (max-width: 1024px) and (min-width: 681px) {
-  .masthead__stats {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
-  /* The 'CHANNELS' / 'SYNCED' pair was 1fr 1fr — keep them side-by-side
-     inside a 2-col mini-grid even when the outer grid is 3-col. */
-  .masthead__stats > div:nth-child(7),
-  .masthead__stats > div:nth-child(8) {
-    grid-column: span 1;
-  }
-
-  /* Re-flow the bottom row so the two wide cells still sit in a 2-col
-     sub-grid rather than two full-width rows. */
-  .masthead__stats {
-    grid-template-areas:
-      'a b c'
-      'd e f'
-      'g h h';
-  }
-
-  .masthead__stats > div:nth-child(1) { grid-area: a; }
-  .masthead__stats > div:nth-child(2) { grid-area: b; }
-  .masthead__stats > div:nth-child(3) { grid-area: c; }
-  .masthead__stats > div:nth-child(4) { grid-area: d; }
-  .masthead__stats > div:nth-child(5) { grid-area: e; }
-  .masthead__stats > div:nth-child(6) { grid-area: f; }
-  .masthead__stats > div:nth-child(7) { grid-area: g; }
-  .masthead__stats > div:nth-child(8) { grid-area: h; }
 }
 
 /* Foldable phone closed (≤360px) — 2-col stays, but tighten padding and
@@ -220,9 +178,6 @@
     max-width: 100%;
   }
 
-  .masthead__stats > div {
-    padding: 10px 10px;
-  }
 
   .masthead__cta {
     padding: 0.6rem 0.85rem;

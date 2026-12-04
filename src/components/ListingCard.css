@@ -5,7 +5,11 @@
 .cv4 { background: #1a1812; }
 .cv5 { background: #221f18; }
 .cv6 { background: #2a2418; }
-.cv1 .photo__glyph { color: var(--mango); }
+/* --mango-dim is light paper in the light theme and dark brown in dark and
+   high-contrast, so the initial needs ink on one and the accent on the other. */
+.cv1 .photo__glyph { color: #a04a05; }
+[data-theme='dark'] .cv1 .photo__glyph,
+[data-theme='high-contrast'] .cv1 .photo__glyph { color: var(--mango); }
 
 .lcard__photo-count {
   position: absolute;
@@ -14,7 +18,7 @@
   z-index: 2;
   padding: 1px 3px;
   background: rgba(0, 0, 0, 0.85);
-  color: #f59e0b;
+  color: var(--accent-ink);
   border: 1px solid rgba(245, 158, 11, 0.4);
   border-radius: 0;
   font-family: var(--font-mono);
@@ -38,7 +42,8 @@
   font-family: var(--font-display);
   font-weight: 600;
   font-size: var(--fs-body);
-  line-height: 1.2;
+  /* 1.35, not 1.2: Thai tone marks above and vowels below need the room. */
+  line-height: 1.35;
   letter-spacing: 0.01em;
   color: var(--ink);
   overflow: hidden;
@@ -53,8 +58,6 @@
   font-family: var(--font-mono);
   font-size: var(--fs-xs);
   color: var(--ink-3);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
   min-width: 0;
 }
 
@@ -82,12 +85,10 @@
   color: var(--ink-3);
 }
 
-.lcard__ads.is-hot { color: var(--mango); }
+.lcard__ads.is-hot { color: var(--accent-ink); }
 .lcard__ads .mono { font-size: 18px; font-weight: 700; }
 .lcard__ads-unit {
   font-size: var(--fs-xs);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   opacity: 0.75;
 }
 
@@ -125,20 +126,18 @@
   font-family: var(--font-mono);
   font-size: var(--fs-xs);
   font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   text-decoration: none;
   transition: color 0.14s var(--ease), border-color 0.14s var(--ease), background 0.14s var(--ease);
 }
 
 .lcard__action:hover,
 .lcard__save:hover {
-  color: var(--mango);
+  color: var(--accent-ink);
   border-color: var(--mango);
 }
 
 .lcard__save.is-saved {
-  color: var(--mango);
+  color: var(--accent-ink);
   border-color: var(--mango);
 }
 
@@ -150,4 +149,18 @@
   .lcard__fresh { display: none; }
   .lcard__actions { grid-column: 3; grid-row: 2; }
   .lcard__meta { display: none; }
+  /* The venue name is the row's reason to exist. On a phone it had 55px
+     ("Rel…") beside a badge; it now wraps to two lines and the badge
+     drops under it. */
+  .lcard__name-row { flex-wrap: wrap; gap: 2px 8px; }
+  .lcard__name {
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    /* 1.6: at 1.35 the tone marks of a clipped third Thai line showed under
+       line two as stray fragments. */
+    line-height: 1.6;
+  }
 }

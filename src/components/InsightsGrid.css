@@ -38,7 +38,6 @@
   font-size: var(--text-micro);
   font-weight: 700;
   letter-spacing: 0.02em;
-  text-transform: uppercase;
   color: var(--color-cream);
   margin: 0;
 }
