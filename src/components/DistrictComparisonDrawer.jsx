@@ -104,7 +104,6 @@ export default function DistrictComparisonDrawer({ listings, isOpen, onClose, on
       >
         <header className="district-drawer-header">
           <div>
-            <span className="district-drawer-kicker">{ddt.kicker}</span>
             <h2 className="district-drawer-title" id="district-drawer-title">
               {ddt.title}
             </h2>

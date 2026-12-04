@@ -57,7 +57,6 @@ function Health({ listings = [] }) {
   return (
     <div className="health-page">
       <PageBanner image="/heroes/health.jpg" tone="dark" compact ariaLabelledBy="health-title">
-        <p className="health-eyebrow">{page.kicker || '01 — Concurrent research'}</p>
         <h1 id="health-title">{page.title || 'HIV, STI & legitimacy beside the inventory'}</h1>
         <p className="health-lead">
           {page.lead || 'Open government case data, BE 2568 service-delivery returns, certified-provider registries, and excise tax on licensed bath & massage — read next to parlour broadcast density from our Telegram pipeline. Five lenses. One map. No stigma theatre — geography for harm reduction.'}

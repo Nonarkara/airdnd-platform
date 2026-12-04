@@ -11,9 +11,6 @@ function Methodology() {
   const resources = Array.isArray(health.resources) ? health.resources : [];
   return (
     <article className="methodology">
-      <header className="meth-header">
-        <span className="meth-label">{pc.researchPaper || 'Research Paper'}</span>
-      </header>
       {language !== 'en' && (
         <p className="meth-lang-note">
           {page.languageNote || pc.languageNote || 'Working-paper body is English. Health resources and page chrome follow your language.'}

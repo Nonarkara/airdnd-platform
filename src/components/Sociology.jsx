@@ -81,7 +81,6 @@ export default function Sociology() {
         <span className="meth-label">{pc.fieldNotes || 'Field Notes'}</span>
       </header>
       <PageBanner image="/heroes/sociology.jpg" tone="light" compact ariaLabelledBy="soc-title">
-        <p className="eyebrow">{pc.fieldNotes || 'Field Notes'}</p>
         <h1 id="soc-title">The Anxiety <span>Economy</span></h1>
         <p>Working notes, 2026 — waiting for the archive to load.</p>
       </PageBanner>
@@ -113,7 +112,6 @@ export default function Sociology() {
       </header>
 
       <PageBanner image="/heroes/sociology.jpg" tone="light" compact ariaLabelledBy="soc-title">
-        <p className="eyebrow">{pc.fieldNotes || 'Field Notes'}</p>
         <h1 id="soc-title">
           The Anxiety<br />
           <span>Economy</span>

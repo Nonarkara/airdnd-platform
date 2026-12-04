@@ -117,14 +117,13 @@ export default function MatchingPaper() {
     <article className="paper">
       <header className="meth-header">
         <a href="/sociology" className="meth-back">{pc.backToFieldNotes || '← Field Notes'}</a>
-        <span className="meth-label">Research Paper II</span>
       </header>
 
       {/* Masthead */}
       <div className="paper-masthead">
-        <span className="eyebrow">Working Paper · 2026 · Platform Economics &amp; Informal Markets</span>
         <h1 className="paper-title">The Invisible Handshake</h1>
         <p className="paper-subtitle">How an Informal Economy Solved Algorithmic Matching Without an Algorithm</p>
+        <p className="paper-meta">{pc.workingPaper || 'Working paper'} · 2026 · Platform Economics &amp; Informal Markets</p>
         <p className="paper-byline">
           <strong>Non Arkaraprasertkul</strong> — PhD Anthropologist (Harvard); Architect (MIT);
           Senior Expert, depa (Digital Economy Promotion Agency, Thailand).

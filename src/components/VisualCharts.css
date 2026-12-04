@@ -91,19 +91,6 @@
   transform: scale(1.05);
 }
 
-.heat-tag {
-  font-size: var(--fs-xs);
-  font-weight: 600;
-  line-height: 1.2;
-}
-
-.heat-count {
-  font-size: var(--fs-sm);
-  font-weight: 700;
-  margin-top: var(--s1);
-  opacity: 0.8;
-}
-
 /* Engagement Heatmap Hour */
 .heatmap-hour-grid {
   display: grid;

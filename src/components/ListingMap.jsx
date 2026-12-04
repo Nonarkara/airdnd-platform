@@ -134,6 +134,9 @@ function getListingCoordinates(listing) {
   const latitude = Number.parseFloat(listing?.latitude);
   const longitude = Number.parseFloat(listing?.longitude);
   if (!Number.isFinite(latitude) || !Number.isFinite(longitude)) return null;
+  // A point outside Thailand is a bad geocode, not a place (two listings were
+  // stored at Osaka and pulled the whole map out to sea). Listed, never drawn.
+  if (latitude < 5 || latitude > 21 || longitude < 97 || longitude > 106) return null;
   const level = listing?.geoPrecision;
   if (level === undefined || level === 'exact') return { coords: [latitude, longitude], precision: 'exact' };
   if (level === 'tambon' || level === 'district') return { coords: [latitude, longitude], precision: 'approx' };
@@ -157,7 +160,7 @@ function escapeHtml(value) {
 function buildPopupHtml(listing, precision, availability) {
   const lines = [];
   lines.push(`<strong style="font-size:14px">${escapeHtml(listing.name || 'Unknown')}</strong>`);
-  if (listing.location) lines.push(`<div style="font-size:11px;color:#888;margin-top:2px">${escapeHtml(listing.location)}</div>`);
+  if (listing.location) lines.push(`<div class="popup-location">${escapeHtml(listing.location)}</div>`);
   if (precision === 'approx') {
     const unit = unitName(listing);
     const radius = Number(listing.geoRadiusKm);
@@ -1144,7 +1147,6 @@ export default function ListingMap({
   return (
     <section className="listing-map-section" id="map">
       <div className="listing-map-header">
-        <span className="section-kicker">{t.map?.kicker || 'LIVE MAP'}</span>
         {/* The page's own heading: the map is the main content wherever it is shown. */}
         <h1>{t.map?.title || 'Massage & Spa Locations'}</h1>
         <p className="listing-map-count">

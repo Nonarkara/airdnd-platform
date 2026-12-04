@@ -34,30 +34,6 @@
 
 /* ── Masthead ────────────────────────────────────────────────────────────── */
 
-.ins-mast {
-  border-bottom: 1px solid var(--line-2);
-  padding-bottom: var(--s7);
-  margin-bottom: var(--s7);
-}
-
-.ins-eyebrow {
-  font-family: var(--font-mono);
-  font-size: var(--fs-xs);
-  color: var(--ink-3);
-  margin-bottom: var(--s4);
-}
-
-.ins-mast h1 {
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: var(--fs-hero);
-  letter-spacing: 0.02em;
-  max-width: 18ch;
-  line-height: 1.1;
-  color: var(--navy, var(--ink));
-  margin: 0;
-}
-
 .ins-lead {
   margin-top: var(--s5);
   max-width: 62ch;
@@ -116,7 +92,7 @@
 }
 
 .ins-lenses__num {
-  font-size: 10px;
+  font-size: 12px;
   color: var(--mango-2, var(--mango));
   font-weight: 700;
 }
@@ -271,7 +247,7 @@
 
 .ins-clock__tick {
   font-family: var(--font-mono);
-  font-size: 8px;
+  font-size: 12px;
   color: var(--ink-4);
 }
 
@@ -302,7 +278,7 @@
 
 .ins-funnel__l {
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 12px;
   color: var(--ink-3);
 }
 
@@ -335,7 +311,7 @@
 .ins-log__tag {
   display: block;
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   color: var(--berry, #a51931);
   margin-bottom: 2px;
@@ -352,7 +328,7 @@
 
 .ins-src {
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.6;
   letter-spacing: 0.02em;
   color: var(--ink-4);

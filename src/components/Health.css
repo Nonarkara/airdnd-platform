@@ -22,29 +22,6 @@
   padding-right: var(--gutter);
 }
 
-.health-mast {
-  border-bottom: 1px solid var(--line-2);
-  padding-bottom: var(--s7);
-  margin-bottom: var(--s7);
-}
-
-.health-eyebrow {
-  font-family: var(--font-mono);
-  font-size: var(--fs-xs);
-  color: var(--ink-3);
-  margin-bottom: var(--s4);
-}
-
-.health-mast h1 {
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: var(--fs-hero);
-  letter-spacing: 0.02em;
-  max-width: 18ch;
-  line-height: 1.1;
-  color: var(--navy, var(--ink));
-}
-
 .health-lead {
   margin-top: var(--s5);
   max-width: 62ch;
@@ -145,7 +122,7 @@
 .health-copy h3 {
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: var(--fs-micro);
+  font-size: var(--fs-xs);
   /* Amber carries the rule, not the glyphs: #f59e0b on this cream surface
      measures 2.04:1, well under the 4.5:1 floor (CLAUDE.md §11.10). Ink for
      the text keeps it readable while the accent still marks the section. */
@@ -196,28 +173,6 @@
 }
 
 .health-bullets li { margin-bottom: 8px; }
-
-.health-bkk {
-  margin-top: var(--s6);
-  border: 1px solid var(--line-2);
-  padding: var(--s5);
-}
-
-.health-bkk h3 {
-  font-family: var(--font-mono);
-  font-size: var(--fs-xs);
-  margin-bottom: var(--s4);
-}
-
-.health-bkk ul { list-style: none; }
-.health-bkk li {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 8px 0;
-  border-bottom: 1px solid var(--line);
-  font-size: var(--fs-body);
-}
 
 .health-foot {
   margin-top: var(--s9);

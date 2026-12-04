@@ -118,7 +118,6 @@ export default function Insights() {
   return (
     <div className="ins-page">
       <PageBanner image="/heroes/insights.jpg" tone="light" compact ariaLabelledBy="insights-title">
-        <p className="ins-eyebrow">{page.kicker || '02 — Reading room'}</p>
         <h1 id="insights-title">{page.title || 'One archive, four professions'}</h1>
         <p className="ins-lead">
           {(page.lead || '{messages} Telegram messages, distilled to {posts} listings from {businesses} real businesses. The same data answers different questions depending on who is asking. Choose your profession — every figure below states its source and what it cannot claim.')

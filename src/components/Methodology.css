@@ -29,7 +29,7 @@
 .meth-num,
 .meth-footer-link {
   font-family: var(--font-mono);
-  font-size: 0.64rem;
+  font-size: 0.75rem;
   font-weight: 700;
 }
 
@@ -93,8 +93,10 @@
   text-transform: none;
 }
 
+/* One accent-coloured phrase in a headline is a giveaway: the title is one
+   ink, and the phrase keeps its own line break. */
 .meth-title-accent {
-  color: var(--accent-ink);
+  color: inherit;
 }
 
 .meth-hero .meth-line {
@@ -107,7 +109,7 @@
   align-self: end;
   color: var(--ink-3);
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   text-align: right;
 }
 
@@ -217,7 +219,7 @@
 .meth-tier__risk {
   margin-left: auto;
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 12px;
   padding: 2px 6px;
   border: 1px solid var(--line-2);
   color: var(--ink-3);
@@ -394,7 +396,7 @@
   margin-top: 0.25rem;
   color: var(--ink-3) !important;
   font-family: var(--font-mono) !important;
-  font-size: 0.72rem !important;
+  font-size: 0.75rem !important;
   font-weight: 500 !important;
 }
 
@@ -431,7 +433,7 @@
 
 .meth-lang-note {
   grid-column: 1 / -1;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--accent-ink);
   padding: 0.35rem 0;
   margin: 0 0 2rem;
@@ -458,7 +460,7 @@
 .meth-principle__label {
   display: block;
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 12px;
   color: var(--meth-amber);
   margin-bottom: 0.4rem;
 }
@@ -514,7 +516,7 @@
 
 .meth-resource__tag {
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size: 12px;
   color: var(--meth-amber);
   border: 1px solid var(--mango-dim, rgba(245, 158, 11, 0.35));
   padding: 2px 6px;
@@ -523,7 +525,7 @@
 
 .meth-resource__url {
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 12px;
   color: var(--meth-ink-3);
   text-decoration: none;
   border-bottom: 1px solid currentColor;
@@ -548,7 +550,7 @@
 }
 
 .meth-row-head {
-  font-size: 10px;
+  font-size: 12px;
   font-family: var(--font-mono, monospace);
   color: var(--ink-3, #888);
   border-bottom: 1px solid var(--line, #2a2a3a);

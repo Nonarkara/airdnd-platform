@@ -193,7 +193,7 @@ function PolicyTable() {
         <thead>
           <tr>
             {['Model', 'Example', 'Worker safety', 'Trafficking rate', 'Health access'].map(h => (
-              <th key={h} style={{ textAlign: 'left', padding: '8px 10px', borderBottom: '1px solid var(--line)', fontFamily: 'var(--font-mono)', fontSize: '10px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--accent-ink)', fontWeight: 600 }}>{h}</th>
+              <th key={h} style={{ textAlign: 'left', padding: '8px 10px', borderBottom: '1px solid var(--line)', fontFamily: 'var(--font-mono)', fontSize: '12px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--accent-ink)', fontWeight: 600 }}>{h}</th>
             ))}
           </tr>
         </thead>
@@ -201,7 +201,7 @@ function PolicyTable() {
           {rows.map((r, i) => (
             <tr key={i} style={{ borderBottom: '1px solid var(--line)' }}>
               <td style={{ padding: '8px 10px', fontWeight: 600, color: 'var(--ink)', whiteSpace: 'nowrap' }}>{r.model}</td>
-              <td style={{ padding: '8px 10px', color: 'var(--ink-3)', fontSize: '11px' }}>{r.example}</td>
+              <td style={{ padding: '8px 10px', color: 'var(--ink-3)', fontSize: '12px' }}>{r.example}</td>
               <td style={{ padding: '8px 10px' }}>{r.safety}</td>
               <td style={{ padding: '8px 10px' }}>{r.trafficking}</td>
               <td style={{ padding: '8px 10px', color: i === 3 ? 'var(--mango)' : i === 4 ? 'var(--sky)' : 'inherit' }}>{r.health}</td>
@@ -216,7 +216,7 @@ function PolicyTable() {
 
 // ── Live case callout ─────────────────────────────────────────────────────────
 // variant: 'red' (criminal / trafficking) | 'sky' (contrast / legitimate) | 'amber' (folk taxonomy)
-function LiveCaseCallout({ date, source, headline, children, variant = 'red', kicker = 'LIVE CASE' }) {
+function LiveCaseCallout({ date, source, headline, children, variant = 'red', kicker = 'Live case' }) {
   return (
     <div className={`paper-live-case${variant !== 'red' ? ` ${variant}` : ''}`}>
       <div className="paper-live-case-header">
@@ -413,7 +413,6 @@ export default function Paper() {
   const head = (
     <header className="meth-header">
       <a href="/sociology" className="meth-back">{pc.backToFieldNotes || '← Field Notes'}</a>
-      <span className="meth-label">{pc.workingPaper || 'Working Paper'}</span>
     </header>
   );
 
@@ -456,9 +455,9 @@ export default function Paper() {
 
       {/* Masthead */}
       <div className="paper-masthead">
-        <span className="eyebrow">Working Paper · Draft 0.4 · Computational Ethnography</span>
         <h1 className="paper-title">The Anxiety Economy</h1>
         <p className="paper-subtitle">Coded Intimacy, Displaced Labour, and the Repressive Hypothesis in Bangkok's Massage-Channel Market</p>
+        <p className="paper-meta">{pc.workingPaper || 'Working paper'} · Draft 0.4 · Computational Ethnography</p>
         <p className="paper-byline"><strong>Peter Carl Riesck</strong> — independent; in informal association with Axiom (Thailand) and several small think tanks that have chosen, deliberately, not to incorporate.</p>
         <p className="paper-namenote">
           <em>A note on the name.</em> The author publishes under a name that is not, in the registrar's sense, his — a practice he shares with almost every subject below. A name, in this economy, is not an identity; it is a firewall. The reader is asked to extend the author the courtesy he extends his subjects: take the analysis on its evidence, and leave the name alone.
@@ -518,7 +517,7 @@ export default function Paper() {
 
           <LiveCaseCallout
             variant="amber"
-            kicker="FOLK TAXONOMY"
+            kicker="Folk taxonomy"
             date="24 May 2026"
             source="ไทยรัฐบันเทิง / นวดไหนดี"
             headline='"ต้นหอม ศกุนตลา" opens a massage and spa — immediately clarifies: "สายขาว" (white line) — no hidden services'
@@ -536,7 +535,7 @@ export default function Paper() {
 
           <LiveCaseCallout
             variant="sky"
-            kicker="CONTRAST CASE"
+            kicker="Contrast case"
             date="25 May 2026"
             source="หม่อนไหม สุราษฎร์ / โหนกระแส / นวดไหนดี"
             headline="Surat Thani restaurateur files police report after being threatened at a shopping-mall health massage parlour — for asking a fellow client to silence his phone"

@@ -14,7 +14,7 @@
 .meth-back,
 .meth-label {
   font-family: var(--font-mono);
-  font-size: 0.64rem;
+  font-size: 0.75rem;
   font-weight: 700;
   color: var(--color-cream-muted);
   text-decoration: none;

@@ -20,6 +20,11 @@ const BAD_TICKER_NAMES = [
 // age it says "latest" and stops scrolling.
 const STALE_AFTER_MS = 3 * 60 * 60 * 1000;
 
+// Items older than this are not "intake" any more; the label above still says
+// when the latest one arrived. A strip of six-week-old names read as news.
+const ITEM_MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;
+const MAX_ITEMS = 12;
+
 function formatTickerName(listing, t) {
   const name = String(listing?.name || '').trim();
   if (!name || BAD_TICKER_NAMES.some((pattern) => pattern.test(name))) {
@@ -34,9 +39,13 @@ function LiveIntakeStrip({ t, listings, intakeSummary, lastLoadedAt }) {
   const [now] = useState(() => Date.now());
   const sourceMs = sourceTimestamp ? new Date(sourceTimestamp).getTime() : NaN;
   const isStale = Number.isFinite(sourceMs) && now - sourceMs > STALE_AFTER_MS;
-  const tickerItems = intake.newestListings.length > 0
-    ? [...intake.newestListings, ...intake.newestListings]
-    : [];
+  const tickerItems = (intake.newestListings || [])
+    .filter((listing) => {
+      const at = getListingTimestamp(listing) || getIngestTimestamp(listing);
+      const ms = at ? new Date(at).getTime() : NaN;
+      return Number.isFinite(ms) && now - ms <= ITEM_MAX_AGE_MS;
+    })
+    .slice(0, MAX_ITEMS);
 
   return (
     <section className={`live-intake-strip${isStale ? ' is-stale' : ''}`} aria-label={t.intake.tickerLabel} aria-live="polite">

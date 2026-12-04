@@ -29,7 +29,6 @@ export default function FAQ() {
       </header>
 
       <PageBanner image="/heroes/faq.jpg" tone="light" compact ariaLabelledBy="faq-title">
-        <p className="faq-kicker eyebrow">{tf.kicker || 'Frequently Asked Questions'}</p>
         <h1 id="faq-title" className="faq-title">{tf.title || 'How does Sabai Sabai work?'}</h1>
         <p className="faq-subtitle">{tf.subtitle || 'Everything you wanted to know about the system, the data, and the research behind it.'}</p>
       </PageBanner>

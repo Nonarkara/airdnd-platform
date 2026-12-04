@@ -11,6 +11,13 @@
 [data-theme='dark'] .cv1 .photo__glyph,
 [data-theme='high-contrast'] .cv1 .photo__glyph { color: var(--mango); }
 
+/* cv4–cv6 fills are fixed near-black in every theme; --ink is near-black
+   in light (1.01–1.09:1). Cream clears 12:1 on all three. */
+.cv4 .photo__glyph,
+.cv5 .photo__glyph,
+.cv6 .photo__glyph { color: #ebe6dc; }
+
+
 .lcard__photo-count {
   position: absolute;
   bottom: 2px;
@@ -22,7 +29,7 @@
   border: 1px solid rgba(245, 158, 11, 0.4);
   border-radius: 0;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   line-height: 1;
   letter-spacing: 0.04em;
@@ -53,7 +60,8 @@
 
 .lcard__meta {
   display: flex;
-  gap: 10px;
+  gap: 0 10px;
+  flex-wrap: wrap;
   margin-top: 4px;
   font-family: var(--font-mono);
   font-size: var(--fs-xs);
@@ -62,6 +70,7 @@
 }
 
 .lcard__meta > span {
+  max-width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;

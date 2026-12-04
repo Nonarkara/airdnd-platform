@@ -27,7 +27,7 @@
 }
 
 /* Monospace data values — numbers should read as instrument panel */
-.an-stat-val, .heat-count, .bar-value, .kpi__v {
+.an-stat-val, .bar-value {
   font-family: var(--font-mono);
   font-weight: 700;
   letter-spacing: -0.02em;

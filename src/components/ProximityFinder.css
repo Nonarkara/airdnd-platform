@@ -148,7 +148,7 @@
   justify-content: space-between;
   align-items: center;
   margin-bottom: 8px;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--ink-3);
 }
 
@@ -176,7 +176,7 @@
 
 .finder__transit-pill {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   color: var(--data);
 }
 
@@ -195,7 +195,7 @@
 }
 
 .finder__card-hours {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--ink-3);
 }
 
@@ -209,7 +209,7 @@
 .finder__action-btn {
   padding: 10px 8px;
   text-align: center;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   font-family: var(--font-mono);
   color: var(--ink-2);
@@ -260,7 +260,7 @@
 }
 
 .finder__copied-badge {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--ink-2);
   font-weight: 600;
   font-family: var(--font-mono);
@@ -293,7 +293,7 @@
 }
 
 .finder__script-lang {
-  font-size: 11px;
+  font-size: 12px;
   font-family: var(--font-mono);
   color: var(--accent-ink);
   font-weight: 700;
@@ -306,7 +306,7 @@
 }
 
 .finder__script-action {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--ink-3);
   margin-top: 4px;
   font-family: var(--font-mono);
