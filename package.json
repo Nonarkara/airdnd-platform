@@ -68,7 +68,9 @@
     "otop:softpower": "node scripts/otop/softpower.js",
     "otop:softpower:fetch": "node scripts/otop/softpower.js --fetch",
     "otop:measure": "node scripts/otop-measure.mjs"
-  },
+  ,
+  "check:slop": "node .non-slop/bin/non-slop.mjs scan . --baseline non-slop-baseline.json --fail-on=P1",
+  "check": "npm run check:slop"},
   "dependencies": {
     "@google/genai": "^1.43.0",
     "@supabase/supabase-js": "^2.108.1",

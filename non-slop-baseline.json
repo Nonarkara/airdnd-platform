@@ -1,0 +1,1085 @@
+{
+  "note": "These findings existed when the design law was adopted in this repository. They are a WORK QUEUE, not a clearance and not a naming. A naming has an owner, a reason, an anchor and an expiry; this file has none of those. Every entry stays here until it is fixed, or until STYLE.md names the choice on purpose (owner, reason, anchor, expiry). The gate does not fail on these, and it does fail on anything new. The key is the rule and the file, not the line: a line moves when the file is edited, and a queue that empties itself when the code shifts is not a queue.",
+  "created": "2026-12-04",
+  "tool": "non-slop",
+  "entries": [
+    {
+      "key": "accent-border-card@otop/src/index.css",
+      "rule": "accent-border-card",
+      "file": "otop/src/index.css",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "accent-border-card@src/components/InsightsGrid.css",
+      "rule": "accent-border-card",
+      "file": "src/components/InsightsGrid.css",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "accent-border-card@src/components/Paper.css",
+      "rule": "accent-border-card",
+      "file": "src/components/Paper.css",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "default-font@scripts/spatial/spatial-probe-selftest.mjs",
+      "rule": "default-font",
+      "file": "scripts/spatial/spatial-probe-selftest.mjs",
+      "severity": "P1",
+      "scope": "file"
+    },
+    {
+      "key": "default-font@src/components/DistrictComparisonDrawer.css",
+      "rule": "default-font",
+      "file": "src/components/DistrictComparisonDrawer.css",
+      "severity": "P1",
+      "scope": "file"
+    },
+    {
+      "key": "default-font@stitch_sabai_sabai_airdnd_redesign/directory_discover_sanctuaries/code.html",
+      "rule": "default-font",
+      "file": "stitch_sabai_sabai_airdnd_redesign/directory_discover_sanctuaries/code.html",
+      "severity": "P1",
+      "scope": "file"
+    },
+    {
+      "key": "default-font@stitch_sabai_sabai_airdnd_redesign/homepage_sabai_sabai/code.html",
+      "rule": "default-font",
+      "file": "stitch_sabai_sabai_airdnd_redesign/homepage_sabai_sabai/code.html",
+      "severity": "P1",
+      "scope": "file"
+    },
+    {
+      "key": "default-font@stitch_sabai_sabai_airdnd_redesign/interactive_discovery_map/code.html",
+      "rule": "default-font",
+      "file": "stitch_sabai_sabai_airdnd_redesign/interactive_discovery_map/code.html",
+      "severity": "P1",
+      "scope": "file"
+    },
+    {
+      "key": "default-font@stitch_sabai_sabai_airdnd_redesign/spa_detail_serene_retreat/code.html",
+      "rule": "default-font",
+      "file": "stitch_sabai_sabai_airdnd_redesign/spa_detail_serene_retreat/code.html",
+      "severity": "P1",
+      "scope": "file"
+    },
+    {
+      "key": "eyebrow-caps@otop/src/index.css",
+      "rule": "eyebrow-caps",
+      "file": "otop/src/index.css",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "eyebrow-caps@src/App.css",
+      "rule": "eyebrow-caps",
+      "file": "src/App.css",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "eyebrow-caps@src/components/DistrictComparisonDrawer.css",
+      "rule": "eyebrow-caps",
+      "file": "src/components/DistrictComparisonDrawer.css",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "eyebrow-caps@src/components/Health.css",
+      "rule": "eyebrow-caps",
+      "file": "src/components/Health.css",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "eyebrow-caps@src/components/Insights.css",
+      "rule": "eyebrow-caps",
+      "file": "src/components/Insights.css",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "eyebrow-caps@src/components/InsightsOverlay.css",
+      "rule": "eyebrow-caps",
+      "file": "src/components/InsightsOverlay.css",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "eyebrow-caps@src/components/ListingGrid.css",
+      "rule": "eyebrow-caps",
+      "file": "src/components/ListingGrid.css",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "eyebrow-caps@src/components/ListingMap.css",
+      "rule": "eyebrow-caps",
+      "file": "src/components/ListingMap.css",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "eyebrow-caps@src/components/MatchingPaper.css",
+      "rule": "eyebrow-caps",
+      "file": "src/components/MatchingPaper.css",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "eyebrow-caps@src/components/Methodology.css",
+      "rule": "eyebrow-caps",
+      "file": "src/components/Methodology.css",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "eyebrow-caps@src/components/Paper.css",
+      "rule": "eyebrow-caps",
+      "file": "src/components/Paper.css",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "eyebrow-caps@src/components/PlaceGallery.css",
+      "rule": "eyebrow-caps",
+      "file": "src/components/PlaceGallery.css",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "eyebrow-caps@src/components/Sociology.css",
+      "rule": "eyebrow-caps",
+      "file": "src/components/Sociology.css",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "eyebrow-caps@src/index.css",
+      "rule": "eyebrow-caps",
+      "file": "src/index.css",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "eyebrow-caps@stitch_sabai_sabai_airdnd_redesign/directory_discover_sanctuaries/code.html",
+      "rule": "eyebrow-caps",
+      "file": "stitch_sabai_sabai_airdnd_redesign/directory_discover_sanctuaries/code.html",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "eyebrow-caps@stitch_sabai_sabai_airdnd_redesign/homepage_sabai_sabai/code.html",
+      "rule": "eyebrow-caps",
+      "file": "stitch_sabai_sabai_airdnd_redesign/homepage_sabai_sabai/code.html",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "eyebrow-caps@stitch_sabai_sabai_airdnd_redesign/interactive_discovery_map/code.html",
+      "rule": "eyebrow-caps",
+      "file": "stitch_sabai_sabai_airdnd_redesign/interactive_discovery_map/code.html",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "eyebrow-caps@stitch_sabai_sabai_airdnd_redesign/spa_detail_serene_retreat/code.html",
+      "rule": "eyebrow-caps",
+      "file": "stitch_sabai_sabai_airdnd_redesign/spa_detail_serene_retreat/code.html",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "fake-proof@src/components/Methodology.jsx",
+      "rule": "fake-proof",
+      "file": "src/components/Methodology.jsx",
+      "severity": "P1",
+      "scope": "file"
+    },
+    {
+      "key": "font-not-loaded",
+      "rule": "font-not-loaded",
+      "file": "src/components/ListingMap.jsx",
+      "severity": "P1",
+      "scope": "project"
+    },
+    {
+      "key": "glass@src/App.css",
+      "rule": "glass",
+      "file": "src/App.css",
+      "severity": "P1",
+      "scope": "file"
+    },
+    {
+      "key": "glass@src/components/DistrictComparisonDrawer.css",
+      "rule": "glass",
+      "file": "src/components/DistrictComparisonDrawer.css",
+      "severity": "P1",
+      "scope": "file"
+    },
+    {
+      "key": "glass@src/components/InquiryOverlay.css",
+      "rule": "glass",
+      "file": "src/components/InquiryOverlay.css",
+      "severity": "P1",
+      "scope": "file"
+    },
+    {
+      "key": "glass@src/components/InsightsOverlay.css",
+      "rule": "glass",
+      "file": "src/components/InsightsOverlay.css",
+      "severity": "P1",
+      "scope": "file"
+    },
+    {
+      "key": "glass@src/components/ListingMap.css",
+      "rule": "glass",
+      "file": "src/components/ListingMap.css",
+      "severity": "P1",
+      "scope": "file"
+    },
+    {
+      "key": "glass@src/components/ListingModal.css",
+      "rule": "glass",
+      "file": "src/components/ListingModal.css",
+      "severity": "P1",
+      "scope": "file"
+    },
+    {
+      "key": "glass@src/components/MapActivityRail.css",
+      "rule": "glass",
+      "file": "src/components/MapActivityRail.css",
+      "severity": "P1",
+      "scope": "file"
+    },
+    {
+      "key": "glass@src/components/MapTimeStrip.css",
+      "rule": "glass",
+      "file": "src/components/MapTimeStrip.css",
+      "severity": "P1",
+      "scope": "file"
+    },
+    {
+      "key": "glass@src/components/PageBanner.css",
+      "rule": "glass",
+      "file": "src/components/PageBanner.css",
+      "severity": "P1",
+      "scope": "file"
+    },
+    {
+      "key": "glass@src/components/SpatialAnalyticsPanel.css",
+      "rule": "glass",
+      "file": "src/components/SpatialAnalyticsPanel.css",
+      "severity": "P1",
+      "scope": "file"
+    },
+    {
+      "key": "glass@stitch_sabai_sabai_airdnd_redesign/directory_discover_sanctuaries/code.html",
+      "rule": "glass",
+      "file": "stitch_sabai_sabai_airdnd_redesign/directory_discover_sanctuaries/code.html",
+      "severity": "P1",
+      "scope": "file"
+    },
+    {
+      "key": "glass@stitch_sabai_sabai_airdnd_redesign/homepage_sabai_sabai/code.html",
+      "rule": "glass",
+      "file": "stitch_sabai_sabai_airdnd_redesign/homepage_sabai_sabai/code.html",
+      "severity": "P1",
+      "scope": "file"
+    },
+    {
+      "key": "glass@stitch_sabai_sabai_airdnd_redesign/interactive_discovery_map/code.html",
+      "rule": "glass",
+      "file": "stitch_sabai_sabai_airdnd_redesign/interactive_discovery_map/code.html",
+      "severity": "P1",
+      "scope": "file"
+    },
+    {
+      "key": "glass@stitch_sabai_sabai_airdnd_redesign/spa_detail_serene_retreat/code.html",
+      "rule": "glass",
+      "file": "stitch_sabai_sabai_airdnd_redesign/spa_detail_serene_retreat/code.html",
+      "severity": "P1",
+      "scope": "file"
+    },
+    {
+      "key": "heavy-image@design/msh-evidence/after/atlas-1440.png",
+      "rule": "heavy-image",
+      "file": "design/msh-evidence/after/atlas-1440.png",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "heavy-image@design/msh-evidence/before-2026-11-29/atlas-1440.png",
+      "rule": "heavy-image",
+      "file": "design/msh-evidence/before-2026-11-29/atlas-1440.png",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "heavy-image@design/msh-evidence/live/find-1440.png",
+      "rule": "heavy-image",
+      "file": "design/msh-evidence/live/find-1440.png",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "heavy-image@design/msh-evidence/live/find-390.png",
+      "rule": "heavy-image",
+      "file": "design/msh-evidence/live/find-390.png",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "heavy-image@design/msh-evidence/live/province-1440.png",
+      "rule": "heavy-image",
+      "file": "design/msh-evidence/live/province-1440.png",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "heavy-image@design/msh-evidence/live/softpower-1440.png",
+      "rule": "heavy-image",
+      "file": "design/msh-evidence/live/softpower-1440.png",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "heavy-image@design/msh-evidence/live/softpower-390.png",
+      "rule": "heavy-image",
+      "file": "design/msh-evidence/live/softpower-390.png",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "heavy-image@design/msh-evidence/pass2/atlas-1440.png",
+      "rule": "heavy-image",
+      "file": "design/msh-evidence/pass2/atlas-1440.png",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "heavy-image@design/msh-evidence/pass3/atlas-1440.png",
+      "rule": "heavy-image",
+      "file": "design/msh-evidence/pass3/atlas-1440.png",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "heavy-image@design/msh-evidence/pass4/atlas-1440.png",
+      "rule": "heavy-image",
+      "file": "design/msh-evidence/pass4/atlas-1440.png",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "heavy-image@design/msh-evidence/sabai/after/analytics-1440.png",
+      "rule": "heavy-image",
+      "file": "design/msh-evidence/sabai/after/analytics-1440.png",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "heavy-image@design/msh-evidence/sabai/after/health-1024.png",
+      "rule": "heavy-image",
+      "file": "design/msh-evidence/sabai/after/health-1024.png",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "heavy-image@design/msh-evidence/sabai/after/health-1440.png",
+      "rule": "heavy-image",
+      "file": "design/msh-evidence/sabai/after/health-1440.png",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "heavy-image@design/msh-evidence/sabai/after/inventory-1024.png",
+      "rule": "heavy-image",
+      "file": "design/msh-evidence/sabai/after/inventory-1024.png",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "heavy-image@design/msh-evidence/sabai/after/inventory-1440.png",
+      "rule": "heavy-image",
+      "file": "design/msh-evidence/sabai/after/inventory-1440.png",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "heavy-image@otop/public/heroes/festival-market-real.jpg",
+      "rule": "heavy-image",
+      "file": "otop/public/heroes/festival-market-real.jpg",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "heavy-image@otop/public/heroes/market-food-real.jpg",
+      "rule": "heavy-image",
+      "file": "otop/public/heroes/market-food-real.jpg",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "heavy-image@public/images/relaxsociety2020_1956132_photo6154383893029655199.jpg",
+      "rule": "heavy-image",
+      "file": "public/images/relaxsociety2020_1956132_photo6154383893029655199.jpg",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "heavy-image@public/images/relaxsociety2020_1958274_photo6156608213642580046.jpg",
+      "rule": "heavy-image",
+      "file": "public/images/relaxsociety2020_1958274_photo6156608213642580046.jpg",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "heavy-image@public/images/relaxsocietymassage_1677690_photo6154383893029655199.jpg",
+      "rule": "heavy-image",
+      "file": "public/images/relaxsocietymassage_1677690_photo6154383893029655199.jpg",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "heavy-image@public/og/listing-snapshot-1778744515015-2.png",
+      "rule": "heavy-image",
+      "file": "public/og/listing-snapshot-1778744515015-2.png",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "heavy-image@public/og/listing-snapshot-1778744515016-4.png",
+      "rule": "heavy-image",
+      "file": "public/og/listing-snapshot-1778744515016-4.png",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "heavy-image@public/og/listing-snapshot-1778902095722-1.png",
+      "rule": "heavy-image",
+      "file": "public/og/listing-snapshot-1778902095722-1.png",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "heavy-image@public/og/listing-snapshot-1779150585780-1.png",
+      "rule": "heavy-image",
+      "file": "public/og/listing-snapshot-1779150585780-1.png",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "heavy-image@public/og/listing-snapshot-1779256734778-1.png",
+      "rule": "heavy-image",
+      "file": "public/og/listing-snapshot-1779256734778-1.png",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "heavy-image@public/og/listing-snapshot-1779419501808-1.png",
+      "rule": "heavy-image",
+      "file": "public/og/listing-snapshot-1779419501808-1.png",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "heavy-image@public/og/listing-snapshot-1779693637777-1.png",
+      "rule": "heavy-image",
+      "file": "public/og/listing-snapshot-1779693637777-1.png",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "heavy-image@public/og/listing-snapshot-1779703046662-1.png",
+      "rule": "heavy-image",
+      "file": "public/og/listing-snapshot-1779703046662-1.png",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "heavy-image@public/og/listing-snapshot-1779716350394-1.png",
+      "rule": "heavy-image",
+      "file": "public/og/listing-snapshot-1779716350394-1.png",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "heavy-image@public/og/listing-snapshot-1779727553842-1.png",
+      "rule": "heavy-image",
+      "file": "public/og/listing-snapshot-1779727553842-1.png",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "heavy-image@public/og/listing-snapshot-1779770204715-1.png",
+      "rule": "heavy-image",
+      "file": "public/og/listing-snapshot-1779770204715-1.png",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "heavy-image@public/og/listing-snapshot-1779891416733-2.png",
+      "rule": "heavy-image",
+      "file": "public/og/listing-snapshot-1779891416733-2.png",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "heavy-image@public/og/listing-snapshot-1779938145516-1.png",
+      "rule": "heavy-image",
+      "file": "public/og/listing-snapshot-1779938145516-1.png",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "heavy-image@public/og/listing-snapshot-1780045762027-1.png",
+      "rule": "heavy-image",
+      "file": "public/og/listing-snapshot-1780045762027-1.png",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "heavy-image@public/og/listing-snapshot-1780117665414-1.png",
+      "rule": "heavy-image",
+      "file": "public/og/listing-snapshot-1780117665414-1.png",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "heavy-image@public/og/listing-snapshot-1780121891104-1.png",
+      "rule": "heavy-image",
+      "file": "public/og/listing-snapshot-1780121891104-1.png",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "heavy-image@public/og/listing-snapshot-1780127592692-1.png",
+      "rule": "heavy-image",
+      "file": "public/og/listing-snapshot-1780127592692-1.png",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "heavy-image@public/og/listing-snapshot-1780200202128-1.png",
+      "rule": "heavy-image",
+      "file": "public/og/listing-snapshot-1780200202128-1.png",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "heavy-image@public/og/listing-snapshot-1788859402116-1.png",
+      "rule": "heavy-image",
+      "file": "public/og/listing-snapshot-1788859402116-1.png",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "heavy-image@stitch_sabai_sabai_airdnd_redesign/directory_discover_sanctuaries/screen.png",
+      "rule": "heavy-image",
+      "file": "stitch_sabai_sabai_airdnd_redesign/directory_discover_sanctuaries/screen.png",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "heavy-image@stitch_sabai_sabai_airdnd_redesign/homepage_sabai_sabai/screen.png",
+      "rule": "heavy-image",
+      "file": "stitch_sabai_sabai_airdnd_redesign/homepage_sabai_sabai/screen.png",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "heavy-image@stitch_sabai_sabai_airdnd_redesign/interactive_discovery_map/screen.png",
+      "rule": "heavy-image",
+      "file": "stitch_sabai_sabai_airdnd_redesign/interactive_discovery_map/screen.png",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "heavy-image@stitch_sabai_sabai_airdnd_redesign/spa_detail_serene_retreat/screen.png",
+      "rule": "heavy-image",
+      "file": "stitch_sabai_sabai_airdnd_redesign/spa_detail_serene_retreat/screen.png",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "html-lang@src/App.jsx",
+      "rule": "html-lang",
+      "file": "src/App.jsx",
+      "severity": "P1",
+      "scope": "file"
+    },
+    {
+      "key": "hype-copy@src/translations.js",
+      "rule": "hype-copy",
+      "file": "src/translations.js",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "index-key@otop/src/components/atlas/Universe.jsx",
+      "rule": "index-key",
+      "file": "otop/src/components/atlas/Universe.jsx",
+      "severity": "P1",
+      "scope": "file"
+    },
+    {
+      "key": "index-key@otop/src/components/Briefs.jsx",
+      "rule": "index-key",
+      "file": "otop/src/components/Briefs.jsx",
+      "severity": "P1",
+      "scope": "file"
+    },
+    {
+      "key": "index-key@otop/src/components/Champions.jsx",
+      "rule": "index-key",
+      "file": "otop/src/components/Champions.jsx",
+      "severity": "P1",
+      "scope": "file"
+    },
+    {
+      "key": "index-key@otop/src/components/charts/Sparkline.jsx",
+      "rule": "index-key",
+      "file": "otop/src/components/charts/Sparkline.jsx",
+      "severity": "P1",
+      "scope": "file"
+    },
+    {
+      "key": "index-key@otop/src/components/DataBank.jsx",
+      "rule": "index-key",
+      "file": "otop/src/components/DataBank.jsx",
+      "severity": "P1",
+      "scope": "file"
+    },
+    {
+      "key": "index-key@otop/src/components/Find.jsx",
+      "rule": "index-key",
+      "file": "otop/src/components/Find.jsx",
+      "severity": "P1",
+      "scope": "file"
+    },
+    {
+      "key": "index-key@otop/src/components/History.jsx",
+      "rule": "index-key",
+      "file": "otop/src/components/History.jsx",
+      "severity": "P1",
+      "scope": "file"
+    },
+    {
+      "key": "index-key@src/components/Analytics.jsx",
+      "rule": "index-key",
+      "file": "src/components/Analytics.jsx",
+      "severity": "P1",
+      "scope": "file"
+    },
+    {
+      "key": "index-key@src/components/ControlPanel.jsx",
+      "rule": "index-key",
+      "file": "src/components/ControlPanel.jsx",
+      "severity": "P1",
+      "scope": "file"
+    },
+    {
+      "key": "index-key@src/components/FunFacts.jsx",
+      "rule": "index-key",
+      "file": "src/components/FunFacts.jsx",
+      "severity": "P1",
+      "scope": "file"
+    },
+    {
+      "key": "index-key@src/components/InsightsGrid.jsx",
+      "rule": "index-key",
+      "file": "src/components/InsightsGrid.jsx",
+      "severity": "P1",
+      "scope": "file"
+    },
+    {
+      "key": "index-key@src/components/InsightsOverlay.jsx",
+      "rule": "index-key",
+      "file": "src/components/InsightsOverlay.jsx",
+      "severity": "P1",
+      "scope": "file"
+    },
+    {
+      "key": "index-key@src/components/ListingGrid.jsx",
+      "rule": "index-key",
+      "file": "src/components/ListingGrid.jsx",
+      "severity": "P1",
+      "scope": "file"
+    },
+    {
+      "key": "index-key@src/components/ListingModal.jsx",
+      "rule": "index-key",
+      "file": "src/components/ListingModal.jsx",
+      "severity": "P1",
+      "scope": "file"
+    },
+    {
+      "key": "index-key@src/components/MarketSnapshot.jsx",
+      "rule": "index-key",
+      "file": "src/components/MarketSnapshot.jsx",
+      "severity": "P1",
+      "scope": "file"
+    },
+    {
+      "key": "index-key@src/components/Paper.jsx",
+      "rule": "index-key",
+      "file": "src/components/Paper.jsx",
+      "severity": "P1",
+      "scope": "file"
+    },
+    {
+      "key": "index-key@src/components/Sociology.jsx",
+      "rule": "index-key",
+      "file": "src/components/Sociology.jsx",
+      "severity": "P1",
+      "scope": "file"
+    },
+    {
+      "key": "index-key@src/components/TrendInsights.jsx",
+      "rule": "index-key",
+      "file": "src/components/TrendInsights.jsx",
+      "severity": "P1",
+      "scope": "file"
+    },
+    {
+      "key": "index-key@src/components/VisualCharts.jsx",
+      "rule": "index-key",
+      "file": "src/components/VisualCharts.jsx",
+      "severity": "P1",
+      "scope": "file"
+    },
+    {
+      "key": "lang-th@otop/index.html",
+      "rule": "lang-th",
+      "file": "otop/index.html",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "lang-th@otop/src/components/Atlas.jsx",
+      "rule": "lang-th",
+      "file": "otop/src/components/Atlas.jsx",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "lang-th@otop/src/components/atlas/Domain.jsx",
+      "rule": "lang-th",
+      "file": "otop/src/components/atlas/Domain.jsx",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "lang-th@otop/src/components/atlas/Gaps.jsx",
+      "rule": "lang-th",
+      "file": "otop/src/components/atlas/Gaps.jsx",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "lang-th@otop/src/components/atlas/Money.jsx",
+      "rule": "lang-th",
+      "file": "otop/src/components/atlas/Money.jsx",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "lang-th@otop/src/components/atlas/Record.jsx",
+      "rule": "lang-th",
+      "file": "otop/src/components/atlas/Record.jsx",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "lang-th@otop/src/components/atlas/Universe.jsx",
+      "rule": "lang-th",
+      "file": "otop/src/components/atlas/Universe.jsx",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "lang-th@otop/src/components/Champions.jsx",
+      "rule": "lang-th",
+      "file": "otop/src/components/Champions.jsx",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "lang-th@otop/src/components/Critic.jsx",
+      "rule": "lang-th",
+      "file": "otop/src/components/Critic.jsx",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "lang-th@otop/src/components/CrossReferences.jsx",
+      "rule": "lang-th",
+      "file": "otop/src/components/CrossReferences.jsx",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "lang-th@otop/src/components/DemandTides.jsx",
+      "rule": "lang-th",
+      "file": "otop/src/components/DemandTides.jsx",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "lang-th@otop/src/components/Matchmaker.jsx",
+      "rule": "lang-th",
+      "file": "otop/src/components/Matchmaker.jsx",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "lang-th@otop/src/components/MatchRows.jsx",
+      "rule": "lang-th",
+      "file": "otop/src/components/MatchRows.jsx",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "lang-th@otop/src/components/Meters.jsx",
+      "rule": "lang-th",
+      "file": "otop/src/components/Meters.jsx",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "lang-th@otop/src/components/ProvinceDossier.jsx",
+      "rule": "lang-th",
+      "file": "otop/src/components/ProvinceDossier.jsx",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "lang-th@otop/src/components/ProvinceMap.jsx",
+      "rule": "lang-th",
+      "file": "otop/src/components/ProvinceMap.jsx",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "lang-th@otop/src/components/RequirementPanel.jsx",
+      "rule": "lang-th",
+      "file": "otop/src/components/RequirementPanel.jsx",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "lang-th@src/App.jsx",
+      "rule": "lang-th",
+      "file": "src/App.jsx",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "lang-th@src/components/Analytics.jsx",
+      "rule": "lang-th",
+      "file": "src/components/Analytics.jsx",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "lang-th@src/components/ControlPanel.jsx",
+      "rule": "lang-th",
+      "file": "src/components/ControlPanel.jsx",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "lang-th@src/components/FeedGrid.jsx",
+      "rule": "lang-th",
+      "file": "src/components/FeedGrid.jsx",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "lang-th@src/components/FieldIntelligence.jsx",
+      "rule": "lang-th",
+      "file": "src/components/FieldIntelligence.jsx",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "lang-th@src/components/Health.jsx",
+      "rule": "lang-th",
+      "file": "src/components/Health.jsx",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "lang-th@src/components/Insights.jsx",
+      "rule": "lang-th",
+      "file": "src/components/Insights.jsx",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "lang-th@src/components/ListingCard.jsx",
+      "rule": "lang-th",
+      "file": "src/components/ListingCard.jsx",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "lang-th@src/components/ListingMap.jsx",
+      "rule": "lang-th",
+      "file": "src/components/ListingMap.jsx",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "lang-th@src/components/ListingModal.jsx",
+      "rule": "lang-th",
+      "file": "src/components/ListingModal.jsx",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "lang-th@src/components/LiveIntakeStrip.jsx",
+      "rule": "lang-th",
+      "file": "src/components/LiveIntakeStrip.jsx",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "lang-th@src/components/Login.jsx",
+      "rule": "lang-th",
+      "file": "src/components/Login.jsx",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "lang-th@src/components/MapActivityRail.jsx",
+      "rule": "lang-th",
+      "file": "src/components/MapActivityRail.jsx",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "lang-th@src/components/MarketSnapshot.jsx",
+      "rule": "lang-th",
+      "file": "src/components/MarketSnapshot.jsx",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "lang-th@src/components/MatchingPaper.jsx",
+      "rule": "lang-th",
+      "file": "src/components/MatchingPaper.jsx",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "lang-th@src/components/Methodology.jsx",
+      "rule": "lang-th",
+      "file": "src/components/Methodology.jsx",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "lang-th@src/components/Paper.jsx",
+      "rule": "lang-th",
+      "file": "src/components/Paper.jsx",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "lang-th@src/components/ProximityFinder.jsx",
+      "rule": "lang-th",
+      "file": "src/components/ProximityFinder.jsx",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "lang-th@src/components/Sociology.jsx",
+      "rule": "lang-th",
+      "file": "src/components/Sociology.jsx",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "lang-th@src/components/VibeMap.jsx",
+      "rule": "lang-th",
+      "file": "src/components/VibeMap.jsx",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "rounded-card-kit@stitch_sabai_sabai_airdnd_redesign/interactive_discovery_map/code.html",
+      "rule": "rounded-card-kit",
+      "file": "stitch_sabai_sabai_airdnd_redesign/interactive_discovery_map/code.html",
+      "severity": "P1",
+      "scope": "file"
+    },
+    {
+      "key": "shadow-everything@stitch_sabai_sabai_airdnd_redesign/interactive_discovery_map/code.html",
+      "rule": "shadow-everything",
+      "file": "stitch_sabai_sabai_airdnd_redesign/interactive_discovery_map/code.html",
+      "severity": "P1",
+      "scope": "file"
+    },
+    {
+      "key": "type-scale@otop/public/legal/legal.css",
+      "rule": "type-scale",
+      "file": "otop/public/legal/legal.css",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "type-scale@otop/src/index.css",
+      "rule": "type-scale",
+      "file": "otop/src/index.css",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "type-scale@src/components/ListingMap.css",
+      "rule": "type-scale",
+      "file": "src/components/ListingMap.css",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "type-scale@src/components/ListingModal.css",
+      "rule": "type-scale",
+      "file": "src/components/ListingModal.css",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "unnamed-button@otop/src/components/Find.jsx",
+      "rule": "unnamed-button",
+      "file": "otop/src/components/Find.jsx",
+      "severity": "P1",
+      "scope": "file"
+    },
+    {
+      "key": "z-index-guess@scripts/spatial/spatial-falsify.mjs",
+      "rule": "z-index-guess",
+      "file": "scripts/spatial/spatial-falsify.mjs",
+      "severity": "P1",
+      "scope": "file"
+    },
+    {
+      "key": "z-index-guess@src/components/InsightsOverlay.css",
+      "rule": "z-index-guess",
+      "file": "src/components/InsightsOverlay.css",
+      "severity": "P1",
+      "scope": "file"
+    },
+    {
+      "key": "z-index-guess@src/index.css",
+      "rule": "z-index-guess",
+      "file": "src/index.css",
+      "severity": "P1",
+      "scope": "file"
+    }
+  ]
+}
