@@ -122,6 +122,13 @@ else
   fail "the MSH audit FAILED"
 fi
 
+head_ "6b. The ban list — capitals, italics, rails, eyebrows, dots, squeezed text, at most 8 sizes"
+if node scripts/msh/tells.mjs "$BASE" --max --json design/msh-evidence/latest-tells.json; then
+  say "no banned tell on any view"
+else
+  fail "a banned tell came back — see design/msh-evidence/latest-tells.json"
+fi
+
 head_ "7. The spatial law — the gate against the recorded baseline"
 if node scripts/spatial/spatial-check.mjs --dir design/spatial-snapshots --baseline design/spatial-baseline.json; then
   say "the spatial law holds"

@@ -12,7 +12,7 @@
  *   dots      status dots
  *   narrow    a sentence (>30 chars) squeezed into a box under 120px wide
  *
- *   node scripts/msh/tells.mjs <base> [--json out.json] [--max]
+ *   node scripts/msh/tells.mjs <base> [--json out.json] [--max] [--only find,atlas]
  * --max exits non-zero if caps, italic, rails, eyebrows, dots or narrow are
  * above zero, or sizes above 8.
  */
@@ -24,6 +24,8 @@ const BASE = (process.argv[2] || 'http://localhost:4401').replace(/\/+$/, '');
 const jsonAt = process.argv.indexOf('--json');
 const OUT = jsonAt > 0 ? process.argv[jsonAt + 1] : null;
 const STRICT = process.argv.includes('--max');
+const onlyAt = process.argv.indexOf('--only');
+const ONLY = onlyAt > 0 ? process.argv[onlyAt + 1].split(',') : null;
 const VIEWPORTS = [{ width: 390, height: 844 }, { width: 1440, height: 900 }];
 
 function measure() {
@@ -68,7 +70,7 @@ function measure() {
 
 const browser = await chromium.launch();
 const rows = [];
-for (const route of ROUTES) {
+for (const route of ROUTES.filter((r) => !ONLY || ONLY.includes(r.name))) {
   const path = route.name === 'province' ? '/province/46/' : route.path;
   for (const vp of VIEWPORTS) {
     const page = await browser.newPage({ viewport: vp });
