@@ -204,3 +204,21 @@ Read at the start of every session. The same mistake never happens twice.
 - **The trap it avoids, twice:** (1) cert fields must never enter `identitySignals()` — two products from one certified holder share a certificate but are different records; a test pins that a shared cert number alone merges nothing. (2) A standing without a date rots — `certStatus(certs, asOf)` takes the date as a parameter so same inputs always build the same output; an unreadable expiry is `unknown`, never `valid`.
 - **The free fix inside it:** the same alias pass moved one industry list off the standard title as producer name onto the site-name column, and 47 bogus records were correctly rejected instead of filed under "น้ำพริก". A count that drops after a mapping change is evidence the old mapping was filing fiction — check `rejectReasons.no_name` before reverting.
 - **How to recognise:** a clean source whose best fields sit in `unmappedColumns` in `otop_meta.json`; a "certified" claim anywhere with no date next to it.
+
+## 2026-12-10 · A rendered-page counter that measures the loading shell reports a clean site
+
+- **What went wrong:** the first ban-list counter waited 800ms after load and reported 7 font sizes and 1 capitalised label per page. The same Atlas page, measured by hand after its data arrived, carried 23 sizes and 37 capitalised labels. It was counting the loading state.
+- **Correct behaviour:** wait for the view's `main h1` and for the document height to stop changing (and no "Loading" text) before measuring anything. Then prove the gate can fail: append the banned rule to the built CSS, confirm red, restore, confirm green (`scripts/msh/tells.mjs`, gates.sh step 6b).
+- **How to recognise:** a detector's numbers that disagree with what a person counts on the screen by an order of magnitude. Check one page by hand before trusting the table.
+
+## 2026-12-10 · Collapsing a type scale to tokens shrinks every relative size inside a heading
+
+- **What went wrong:** converting ~300 font sizes to four tokens mapped `.bi-th` sizes written in `em` (relative to a 40px heading) to the 12px label token. The Thai half of every title — "กาฬสินธุ์" under "Kalasin" — dropped from ~25px to 12px. The tell counter stayed green: the page had four sizes, all legal.
+- **Correct behaviour:** after a scale collapse, look at every element whose old size was relative (`em`, `%`, `max(…em…)`) inside a larger parent, and at every bilingual pair. Thai is first-class: its title half is one step under the English, never three.
+- **How to recognise:** a size migration done by a script, plus a bilingual surface. Screenshot the titles at 390 before committing.
+
+## 2026-12-10 · Two classes on one element, two rules, and source order decides
+
+- **What went wrong:** Find's idle row carried `find-row find-row-idle`. `.find-row-idle {display:block}` came first in the file, `.find-row {display:grid}` later with the same specificity, so the grid won and the sentence sat in the 68px grade column at every width.
+- **Correct behaviour:** a modifier that changes layout is written as the two-class selector (`.find-row.find-row-idle`), so it outranks the base regardless of where either sits.
+- **How to recognise:** a sentence wrapping one word per line inside a row that has fixed first columns.

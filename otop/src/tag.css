@@ -616,3 +616,11 @@
   .atlas-tab { padding: var(--tag-space-2) var(--tag-space-3); min-height: 54px; }
   .atlas-tab-th { font-size: var(--fs-s); }
 }
+
+/* Chrome budget (L4): with the header, the sticky chapter strip cost 117px
+   at 1440 — over the 108px desktop limit — because each tab stacked its
+   English over its Thai inside a 64px minimum. Where seven chapters fit
+   on one line, each tab is its words on one line plus padding. */
+@media (min-width: 1100px) {
+  .atlas-tab { flex-direction: row; align-items: baseline; gap: .4rem; min-height: 44px; padding-block: var(--tag-space-2); }
+}

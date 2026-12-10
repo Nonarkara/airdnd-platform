@@ -86,3 +86,30 @@ zero; 4.7% median table gap); certification (5 buyer-ready); geography
   `cursor/public-works-economy-map` belong to other branches — do not touch.
 - Live deploy: `otop.pages.dev` via `npm run otop:ship` (site → wrangler →
   verify). Done = on the live URL, not in `dist-otop/`.
+
+## Design system after the ban-list pass (2026-12-10)
+
+Source: Dr Non's "Ban these before AI designs your site" list, applied to all
+15 views at once. Measured on rendered pages by `scripts/msh/tells.mjs`
+(`npm run otop:tells`, gates.sh step 6b, mutation-proven).
+
+- **Four type sizes, nothing between them:** `--fs-s` 12px (labels, meta,
+  the reading floor) · `--fs-m` 14px (body) · `--fs-l` 21px (section heads,
+  data numerals, the Thai half of a title) · `--fs-xl` the page title and
+  one hero number. Every `font-size` in `index.css`/`tag.css` points at one.
+- **Banned and at zero:** capitals or tracking for looks, italics (emphasis
+  is weight), colour rails down one side (`.t-rail` takes no column), eyebrows
+  above titles, status dots, sentences squeezed under 120px.
+- **Subtitles:** a view's stake stays only if it carries a fact or a reading
+  key (Match, Matchmaker, Tides, Champions, Cross-references, Critic, Method).
+- **One accent:** gold. Silk, river and navy resolve to ink. Crimson only
+  for the degraded/error state.
+- **Kept on purpose:** the Atlas chapter photographs and credits, the
+  reversed blank zones and the quadrant's black cell (the absence is the
+  finding), the brief SVG's brand line (it travels as an image), the
+  luggage-tag frame on the province face, Champions buttons that fill their
+  row (the spatial gate measures a stranded last chip as a defect).
+- **Open, for the owner:** Champions repeats the same illustrative photo
+  across cards (photo-reuse rule) and runs 31 screens on a phone; Find's
+  form is seven fields deep on a phone; `STYLE.md` is still the blank
+  template, so none of the choices above are protected in writing yet.

@@ -74,7 +74,11 @@ for (const route of ROUTES.filter((r) => !ONLY || ONLY.includes(r.name))) {
   const path = route.name === 'province' ? '/province/46/' : route.path;
   for (const vp of VIEWPORTS) {
     const page = await browser.newPage({ viewport: vp });
-    await page.goto(`${BASE}${path}${route.query ? (path.includes('?') ? '&' : '?') + route.query : ''}`, { waitUntil: 'networkidle', timeout: 60000 }).catch(() => {});
+    // A page that did not load is not a clean page. Chrome's own error page
+    // carries no capitals and no rails, so an unreachable server used to
+    // score zero on every count; it is recorded as unrendered and fails.
+    let loadError = null;
+    await page.goto(`${BASE}${path}${route.query ? (path.includes('?') ? '&' : '?') + route.query : ''}`, { waitUntil: 'networkidle', timeout: 60000 }).catch((e) => { loadError = e.message.split('\n')[0]; });
     // Measure the page the reader gets, not the shell before the data lands.
     // The first version of this counter waited 800ms and reported 7 sizes on
     // a page that renders 23: it was reading the loading state. Wait for the
@@ -88,8 +92,10 @@ for (const route of ROUTES.filter((r) => !ONLY || ONLY.includes(r.name))) {
       last = h;
       await page.waitForTimeout(500);
     }
-    const m = await page.evaluate(measure);
-    rows.push({ route: route.name, w: vp.width, ...m });
+    const rendered = !loadError && await page.$('main h1') !== null;
+    const m = rendered ? await page.evaluate(measure)
+      : { sizes: 0, caps: 0, capsSample: [], italic: 0, rails: 0, eyebrows: 0, dots: 0, narrow: 0, narrowSample: [], screens: 0 };
+    rows.push({ route: route.name, w: vp.width, rendered, loadError, ...m });
     await page.close();
   }
 }
@@ -102,7 +108,7 @@ const sum = (k) => rows.reduce((s, r) => s + r[k], 0);
 console.log(`\ntotal  caps ${sum('caps')} · italic ${sum('italic')} · rails ${sum('rails')} · eyebrows ${sum('eyebrows')} · dots ${sum('dots')} · narrow ${sum('narrow')} · max sizes ${Math.max(...rows.map((r) => r.sizes))}`);
 if (OUT) fs.writeFileSync(OUT, JSON.stringify(rows, null, 2));
 if (STRICT) {
-  const bad = rows.filter((r) => r.caps || r.italic || r.rails || r.eyebrows || r.dots || r.narrow || r.sizes > 8);
-  if (bad.length) { console.error(`\n${bad.length} route-viewports carry a banned tell`); for (const b of bad.slice(0, 8)) console.error(' ', b.route, b.w, JSON.stringify({ caps: b.capsSample, narrow: b.narrowSample })); process.exit(1); }
+  const bad = rows.filter((r) => !r.rendered || r.caps || r.italic || r.rails || r.eyebrows || r.dots || r.narrow || r.sizes > 8);
+  if (bad.length) { console.error(`\n${bad.length} route-viewports carry a banned tell`); for (const b of bad.slice(0, 8)) console.error(' ', b.route, b.w, b.rendered ? JSON.stringify({ caps: b.capsSample, narrow: b.narrowSample }) : `DID NOT RENDER: ${b.loadError ?? 'no main h1'}`); process.exit(1); }
   console.log('\nno banned tell on any route');
 }
