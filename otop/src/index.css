@@ -864,7 +864,9 @@ a { color: inherit; }
   .row.match-row .c-contact { grid-column: 1 / -1; }
   .row.match-row .c-cat { grid-column: 1; }
   .row.match-row .c-stars { grid-column: 2; justify-self: end; }
-  .basins { grid-template-columns: 1fr 1fr; }
+  /* 1fr will not shrink below its content, so the second basin ran 20px
+     past a 390px screen. minmax(0, 1fr) lets the column be the half it is. */
+  .basins { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 }
 
 /* ── map ──────────────────────────────────────────────────────────────────── */
@@ -2821,9 +2823,15 @@ em, i, cite { font-style: normal; font-weight: 600; }
 
 /* The masthead lost its eyebrow row: the title is the first line. A view
    whose title needs no stake gets the full width rather than a reserved,
-   empty right-hand column. */
-.vhero-h { grid-row: 1; }
-.vhero-stake { grid-row: 1; }
+   empty right-hand column.
+   Scoped to the two-column width on purpose. Unscoped, these two rules came
+   after the phone block's grid-row:auto and put the title and the stake in
+   the same cell: on Match, Champions and Method at 390px the h1 was drawn
+   on top of the paragraph under it (independent audit, 2026-12-10). */
+@media (min-width: 901px) {
+  .vhero-h { grid-row: 1; }
+  .vhero-stake { grid-row: 1; }
+}
 .vhero.vhero-solo { grid-template-columns: minmax(0, 1fr); }
 
 /* Too many cards: the suggested searches are words, so they are set as a
@@ -2904,3 +2912,25 @@ em, i, cite { font-style: normal; font-weight: 600; }
   .dossier .t-national .t-stubs:not(.dossier-face-cats) .t-stub:nth-child(odd) { border-right: 1px solid var(--line-2); }
   .dossier .t-national .t-stubs:not(.dossier-face-cats) .t-stub:nth-child(even) { border-right: 0; }
 }
+
+
+/* Champions: the 6px rail down each card's left edge coloured 4★ and 5★
+   in two golds. The stars printed in the card already say which; the rail
+   was colour down one side, and its 4★ orange was a second accent. */
+.ch-card { grid-template-columns: minmax(0, 1fr) auto; }
+.ch-card-rail { display: none; }
+
+/* Filter chips are words: each sized to its label, in a wrapping row. As a
+   grid they were full-width bars on a phone (358px around one word) and
+   up to 262px at 1440. 32px tall is the dense-control floor. */
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+.chip { display: inline-flex; align-items: center; min-height: 32px; width: auto; }
+
+/* Compact first: each view's section opened with up to 64px of padding
+   above the masthead rule, under a 51px header. The rule now sits a line
+   below the header. */
+.sec { padding-block: clamp(1.25rem, 3vw, 2rem); }
+
+/* At 320px a basin is 144px and its two fact columns ran 16px past the
+   screen. Under 400px the basins are one list. */
+@media (max-width: 400px) { .basins { grid-template-columns: minmax(0, 1fr); } }
