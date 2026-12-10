@@ -2934,3 +2934,10 @@ em, i, cite { font-style: normal; font-weight: 600; }
 /* At 320px a basin is 144px and its two fact columns ran 16px past the
    screen. Under 400px the basins are one list. */
 @media (max-width: 400px) { .basins { grid-template-columns: minmax(0, 1fr); } }
+
+/* On a phone "Save card" had a column of its own beside every card, about a
+   third of the width for one link. It sits under the card it saves. */
+@media (max-width: 600px) {
+  .ch-card { grid-template-columns: minmax(0, 1fr); }
+  .ch-card-actions { padding: 0 .85rem .5rem; }
+}
