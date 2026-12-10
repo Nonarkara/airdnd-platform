@@ -2858,3 +2858,49 @@ em, i, cite { font-style: normal; font-weight: 600; }
   .hs-photo figcaption { grid-template-columns: auto minmax(0, 1fr); }
   .hs-photo figcaption > :last-child { grid-column: 1 / -1; }
 }
+
+/* Thai is first-class. The Thai half of a bilingual title had its size set
+   relative to the heading; when the scale went to four tokens it fell to the
+   label size, and "กาฬสินธุ์" read as a caption under "Kalasin". It is the
+   section-head size: one step under the English title, never three. */
+.vhero-h .bi-th, .find-h .bi-th { font-size: var(--fs-l); line-height: 1.4; }
+
+/* Too many boxes: the search form was a panel holding four boxed fields.
+   The panel goes — the fields are already boxes, and the panel added only a
+   frame and 14px of padding around them. On a phone, province, stars and
+   sort share a row of two, so the form costs two rows less of the first
+   screen; search keeps the full width because it is the primary action. */
+.find-controls { padding: 0; background: none; border: 0; gap: .5rem .75rem; }
+.find-controls .bi { display: inline-flex; gap: .35rem; align-items: baseline; }
+
+/* The province figures are a ledger: the label and its rank on the left,
+   the number on a shared right edge, one hairline per row. */
+.dossier .t-stub {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "key num" "ctx num";
+  align-items: baseline;
+  column-gap: 1rem;
+}
+.dossier .t-stub > .t-key { grid-area: key; }
+.dossier .t-stub > .t-stub-n { grid-area: num; text-align: right; align-self: center; }
+.dossier .t-stub > .t-ctx { grid-area: ctx; color: var(--ink-2); font-size: var(--fs-s); }
+
+/* A field's label is one line: the English and its Thai side by side. Set
+   as a column, every field paid an extra line before its box. (Pairing
+   stars with sort on a phone was tried and dropped: the sort option
+   "Callable first · โทรหาได้ก่อน" was cut mid-word at half width.) */
+.find-controls .find-lbl .bi { display: inline-flex; flex-direction: row; flex-wrap: wrap; gap: .35rem; align-items: baseline; }
+
+/* The ledger: the rank belongs under its label, not beside the number. On
+   a wide screen the eight figures run as two columns of four, so a label
+   and its number are a column apart, not the width of the page. */
+.dossier .t-stub > .t-ctx { text-align: left; }
+.dossier .t-national .t-stubs:not(.dossier-face-cats) .t-stub { padding: .5rem var(--tag-space-3, .75rem); }
+@media (min-width: 900px) {
+  .dossier .t-national .t-stubs:not(.dossier-face-cats) {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 0;
+  }
+  .dossier .t-national .t-stubs:not(.dossier-face-cats) .t-stub:nth-child(odd) { border-right: 1px solid var(--line-2); }
+  .dossier .t-national .t-stubs:not(.dossier-face-cats) .t-stub:nth-child(even) { border-right: 0; }
+}

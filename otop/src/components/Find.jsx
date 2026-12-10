@@ -679,7 +679,10 @@ export default function Find({ onOpenProvince }) {
         })}
       </ul>
 
-      {!loading && results.length === 0 && (
+      {/* "No matches" is a verdict on a search. Before the first search the
+          register has not been read, and the idle line above already says so;
+          printing both told the reader the register was empty. */}
+      {!loading && !idle && results.length === 0 && (
         <p className="find-empty">
           <Bi en="No matches. Try a broader search, remove the province filter, or uncheck phone-only." th="ไม่พบ ลองค้นหาแบบกว้างขึ้น เอาตัวกรองจังหวัดออก หรือยกเลิกตัวกรองเฉพาะเบอร์" />
         </p>
