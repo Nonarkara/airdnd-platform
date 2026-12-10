@@ -73,7 +73,6 @@ function CardShell({ id, q, title, th, big, sub, lines, source, builtAt, cardPar
   const stamp = (builtAt ?? '').slice(0, 10);
   return (
     <article className="bf-card" data-card={id} id={`brief-${id}`}>
-      <p className="bf-q">{q}</p>
       <h3 className="bf-t">{title} <span className="bf-th" lang="th">{th}</span></h3>
       <p className="bf-big">{big}</p>
       {sub && <p className="bf-sub">{sub}</p>}

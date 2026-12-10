@@ -32,7 +32,10 @@ function measure() {
     const cs = getComputedStyle(el);
     return r.width > 0 && r.height > 0 && cs.visibility !== 'hidden' && cs.display !== 'none' && r.left > -1000;
   };
-  const textEls = [...document.querySelectorAll('body *')].filter((el) =>
+  // Leaflet's own controls carry their own type and frame; they are the map's
+  // instrument, not the page's design, and are judged with the map.
+  const ours = (el) => !el.closest('.leaflet-container');
+  const textEls = [...document.querySelectorAll('body *')].filter(ours).filter((el) =>
     [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim().length > 0) && visible(el));
   const sizes = new Set(), caps = [], italic = [], narrow = [];
   for (const el of textEls) {
@@ -44,10 +47,12 @@ function measure() {
     const w = el.getBoundingClientRect().width;
     if (own.length > 30 && w < 120 && cs.display !== 'inline') narrow.push(`${Math.round(w)}px: ${own.slice(0, 30)}`);
   }
-  const rails = [...document.querySelectorAll('body *')].filter((el) => {
+  // A rail is colour down ONE side: a thick left edge with no matching right
+  // edge. A box ruled on all four sides is a frame, not a rail.
+  const rails = [...document.querySelectorAll('body *')].filter(ours).filter((el) => {
     if (!visible(el)) return false;
     const cs = getComputedStyle(el);
-    return parseFloat(cs.borderLeftWidth) >= 2 && cs.borderLeftStyle !== 'none';
+    return parseFloat(cs.borderLeftWidth) >= 2 && cs.borderLeftStyle !== 'none' && parseFloat(cs.borderRightWidth) < 1;
   }).length + [...document.querySelectorAll('.t-rail')].filter(visible).length;
   return {
     sizes: sizes.size,

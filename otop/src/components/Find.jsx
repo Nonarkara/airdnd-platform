@@ -335,18 +335,9 @@ export default function Find({ onOpenProvince }) {
     <section className="find" aria-label="Find a producer">
       <header className="find-head">
         <div className="find-head-main">
-          <p className="eyebrow">
-            <Bi en="Find" th="ค้นหา" />
-          </p>
           <h1 className="find-h">
             <Bi en="Who can you call today?" th="วันนี้คุณโทรหาใครได้บ้าง" />
           </h1>
-          <p className="find-summary">
-            <Bi
-              en="Type a thing. Pick a place. Get a list of names and phone numbers you can call right now."
-              th="พิมพ์สิ่งที่ต้องการ เลือกจังหวัด รับรายชื่อและเบอร์โทรที่โทรหาได้วันนี้"
-            />
-          </p>
         </div>
         {/* The right column carries what the reader needs to judge the
             list before they read it: how big the registry is, how much of
@@ -481,9 +472,6 @@ export default function Find({ onOpenProvince }) {
           knowing. The contactability gap is the reason this site exists. */}
       {totals.producers > 0 && (
         <p className="find-callout">
-          <span className="callout-key">
-            <Bi en="Today's number" th="ตัวเลขวันนี้" />
-          </span>
           <span className="callout-body">
             <Bi
               en={`${pct(totalWithPhone, totalLoaded)}% of registered producers carry a phone number. ${(totalLoaded - totalWithPhone).toLocaleString()} cannot be reached from this page.`}

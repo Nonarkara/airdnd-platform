@@ -10,10 +10,9 @@
  * it is the largest type on the page — everything below it is smaller.
  */
 
-export default function ViewHero({ eyebrow, headline, stake }) {
+export default function ViewHero({ headline, stake }) {
   return (
-    <div className="vhero">
-      {eyebrow && <p className="eyebrow">{eyebrow}</p>}
+    <div className={stake ? 'vhero' : 'vhero vhero-solo'}>
       <h1 className="vhero-h">{headline}</h1>
       {stake && <p className="vhero-stake">{stake}</p>}
     </div>

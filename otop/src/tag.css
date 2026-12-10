@@ -38,23 +38,22 @@
 .t-dest {
   font-family: var(--tag-font-dest);
   font-weight: var(--tag-weight-dest);
-  letter-spacing: var(--tag-track-dest);
+  
   line-height: var(--tag-lh-dest);
-  text-transform: uppercase;
   font-variant-numeric: var(--tag-tabular);
   margin: 0;
 }
 .t-id {
   font-family: var(--font-mono);
-  font-size: var(--tag-size-lpn);
-  letter-spacing: var(--tag-track-lpn);
+  font-size: var(--fs-l);
+  
   font-variant-numeric: var(--tag-tabular);
 }
-.t-ctx { font-size: var(--tag-size-context); letter-spacing: var(--tag-track-context); }
+.t-ctx { font-size: var(--fs-m);  }
 .t-key {
   display: block;
-  font-size: var(--tag-size-meta); font-weight: 700;
-  letter-spacing: var(--tag-track-meta); text-transform: uppercase;
+  font-size: var(--fs-s); font-weight: 700;
+  
   color: var(--ink-2);
 }
 
@@ -99,7 +98,7 @@
      title 30.9px, a ratio of 1.03. The code is now on the house's rank-2
      scale (1.75rem) and the title has its own step above it, so the title
      wins at every width by more than a tenth. */
-  font-size: clamp(1.5rem, 2.5vw, 1.75rem);
+  font-size: var(--fs-l);
   display: flex;
   align-items: center;
   border-right: 2px solid var(--tag-ink);
@@ -144,7 +143,7 @@
   border-bottom: 1px solid var(--tag-ink);
 }
 .t-stub:last-child { border-bottom: 0; }
-.t-stub-n { grid-column: 2; font-family: var(--font-mono); font-size: var(--t-rank2-md); font-variant-numeric: var(--tag-tabular); }
+.t-stub-n { grid-column: 2; font-family: var(--font-mono); font-size: var(--fs-l); font-variant-numeric: var(--tag-tabular); }
 .t-stub .t-ctx { grid-column: 3; text-align: right; }
 /* The face's own categories: five of them, so five columns at every width
    that can hold them, and one column on a phone. Five divides by five and
@@ -186,7 +185,7 @@
 /* ── printed-vs-blank: the zones this registry did not fill ──────────────── */
 .t-zones { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 1px; background: var(--tag-ink); border: 1px solid var(--tag-ink); }
 .t-zone { background: var(--tag-ground-strict); padding: var(--tag-space-3); display: grid; gap: var(--tag-space-2); align-content: start; }
-.t-zone-n { font-family: var(--font-mono); font-size: var(--t-rank2-lg); font-variant-numeric: var(--tag-tabular); line-height: 1; }
+.t-zone-n { font-family: var(--font-mono); font-size: var(--fs-l); font-variant-numeric: var(--tag-tabular); line-height: 1; }
 /* A zone under 5% filled is printed as blank: the ink is the ABSENCE, so the
    eye counts holes rather than reading six near-identical percentages. */
 .t-zone[data-fill='blank'] { background: var(--tag-reverse-ground); color: var(--tag-reverse-ink); }
@@ -225,8 +224,8 @@
 .t-bar { display: flex; height: 2.25rem; border: 1px solid var(--tag-ink); background: var(--tag-ground-strict); overflow: hidden; }
 .t-bar > span {
   display: grid; place-items: center;
-  font-family: var(--font-mono); font-size: var(--tag-size-meta);
-  letter-spacing: .06em; overflow: hidden; min-width: 0;
+  font-family: var(--font-mono); font-size: var(--fs-s);
+   overflow: hidden; min-width: 0;
   border-right: 1px solid var(--tag-ink);
 }
 .t-bar > span:last-child { border-right: 0; }
@@ -245,8 +244,7 @@
      register is not a label, it is a sentence set too small to read. The
      legend carries the reading floor now, like everything else that holds
      words rather than a value. */
-  font-size: max(var(--tag-size-meta), 12px); letter-spacing: var(--tag-track-meta);
-  text-transform: uppercase; color: var(--ink-2);
+  font-size: var(--fs-s);  color: var(--ink-2);
 }
 @media (max-width: 900px) { .t-legend { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .t-legend { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -255,7 +253,7 @@
 .t-rows { border-top: 1px solid var(--tag-ink); }
 .t-row {
   display: grid;
-  grid-template-columns: var(--tag-rail-width) 5rem minmax(10rem, 1.5fr) minmax(7rem, 1fr) 6rem 5rem 5.5rem;
+  grid-template-columns: 5rem minmax(10rem, 1.5fr) minmax(7rem, 1fr) 6rem 5rem 5.5rem;
   gap: 0 var(--tag-space-4);
   align-items: center;
   border-bottom: 1px solid var(--line-2);
@@ -265,31 +263,34 @@
   border-left: 0; border-right: 0; border-top: 0; cursor: pointer;
 }
 .t-row:hover, .t-row:focus-visible { background: var(--bg-2); }
-.t-row-hd { background: var(--bg-2); cursor: default; font-size: var(--tag-size-meta); font-weight: 700; letter-spacing: var(--tag-track-meta); text-transform: uppercase; color: var(--ink-2); padding-block: var(--tag-space-2); }
+.t-row-hd { background: var(--bg-2); cursor: default; font-size: var(--fs-s); font-weight: 700;  color: var(--ink-2); padding-block: var(--tag-space-2); }
 .t-row-hd:hover { background: var(--bg-2); }
 /* Full-bleed rail, not a 1px accent border — it resolves at a distance where
    the province code has not yet resolved. */
-.t-rail { align-self: stretch; background: var(--tag-rail, var(--tag-ink)); }
+/* Colour down one side is a giveaway, and the rail repeated what the row's
+   own columns already say. The element stays in the markup for now; it
+   takes no column and paints nothing. */
+.t-rail { display: none; }
 .t-row-hd .t-rail { background: transparent; }
 /* Rank 1 — what a buyer planning a trip actually sorts on. Arial Narrow carries
    no Thai, so this rank uses the project's Thai face at the rank-1 size rather
    than the upstream condensed stack. */
 .t-row-th {
-  font-family: var(--font-text); font-size: var(--t-rank1-row);
+  font-family: var(--font-text); font-size: var(--fs-l);
   font-weight: 600; letter-spacing: -.01em; line-height: 1.1;
 }
-.t-row-en { color: var(--ink-2); font-size: var(--tag-size-stub); letter-spacing: .08em; text-transform: uppercase; }
+.t-row-en { color: var(--ink-2); font-size: var(--fs-s);  }
 /* Rank 2 — the machine key. Mono, tracked, copyable, deliberately quieter. */
 .t-row .t-dest {
-  font-family: var(--font-mono); font-size: var(--tag-size-lpn);
-  font-weight: 500; letter-spacing: var(--tag-track-lpn);
+  font-family: var(--font-mono); font-size: var(--fs-l);
+  font-weight: 500; 
   padding-block: var(--tag-space-3); text-transform: none;
 }
-.t-row-num { font-family: var(--font-mono); font-size: var(--tag-size-context); font-variant-numeric: var(--tag-tabular); text-align: right; }
+.t-row-num { font-family: var(--font-mono); font-size: var(--fs-m); font-variant-numeric: var(--tag-tabular); text-align: right; }
 .t-row-meter { height: 4px; background: var(--bg-2); margin-top: 4px; }
 .t-row-meter > i { display: block; height: 100%; background: var(--tag-ink); }
 @media (max-width: 860px) {
-  .t-row { grid-template-columns: var(--tag-rail-width) 4.5rem 1fr 4.5rem; }
+  .t-row { grid-template-columns: 4.5rem 1fr 4.5rem; }
   .t-row > .t-hide-sm { display: none; }
 }
 
@@ -301,13 +302,13 @@
 
 /* ── vintage rule: one axis, tick per year the registry actually holds ────── */
 .t-vintage { border-top: 2px solid var(--tag-ink); display: flex; margin-top: var(--tag-space-4); }
-.t-vintage > span { flex: 1; padding-top: var(--tag-space-2); font-family: var(--font-mono); font-size: var(--tag-size-meta); color: var(--ink-2); border-right: 1px solid var(--line-2); text-align: center; }
+.t-vintage > span { flex: 1; padding-top: var(--tag-space-2); font-family: var(--font-mono); font-size: var(--fs-s); color: var(--ink-2); border-right: 1px solid var(--line-2); text-align: center; }
 .t-vintage > span:last-child { border-right: 0; }
 .t-vintage > span[data-median='true'] { background: var(--accent); color: var(--tag-ink); font-weight: 700; }
 
 #atlas .sub-h { margin-top: clamp(2rem, 5vw, 3rem); }
-.t-note { font-size: max(var(--tag-size-context), 12px); color: var(--ink-2); max-width: var(--read); margin: var(--tag-space-3) 0 0; }
-.t-note code { font-family: var(--font-mono); font-size: var(--tag-size-context); }
+.t-note { font-size: var(--fs-m); color: var(--ink-2); max-width: var(--read); margin: var(--tag-space-3) 0 0; }
+.t-note code { font-family: var(--font-mono); font-size: var(--fs-m); }
 
 /* §11.8 — every interactive target ≥ 44×44 on a phone, with 8px between. */
 .t-legend button {
@@ -324,10 +325,10 @@
 /* ── corroboration quadrant: 2×2 grid ───────────────────────────────────── */
 .t-quadrant { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--tag-ink); border: 1px solid var(--tag-ink); }
 .t-quad-cell { background: var(--tag-ground-strict); padding: var(--tag-space-3); display: grid; gap: var(--tag-space-2); align-content: start; }
-.t-quad-h { font-size: var(--tag-size-context); font-weight: 700; letter-spacing: var(--tag-track-meta); text-transform: uppercase; display: flex; align-items: center; gap: var(--tag-space-2); }
-.t-quad-icon { font-size: 1.25rem; }
-.t-quad-count { font-family: var(--font-mono); font-size: var(--t-rank2-lg); font-variant-numeric: var(--tag-tabular); line-height: 1; }
-.t-quad-desc { font-size: var(--tag-size-context); color: var(--ink-2); }
+.t-quad-h { font-size: var(--fs-m); font-weight: 700;  display: flex; align-items: center; gap: var(--tag-space-2); }
+.t-quad-icon { font-size: var(--fs-l); }
+.t-quad-count { font-family: var(--font-mono); font-size: var(--fs-l); font-variant-numeric: var(--tag-tabular); line-height: 1; }
+.t-quad-desc { font-size: var(--fs-m); color: var(--ink-2); }
 .t-quad-row { display: flex; justify-content: space-between; align-items: baseline; padding: var(--tag-space-1) 0; border-bottom: 1px solid var(--line-2); background: transparent; width: 100%; text-align: left; font: inherit; color: inherit; border-left: 0; border-right: 0; border-top: 0; cursor: pointer; min-height: 44px; }
 .t-quad-row:hover { background: var(--bg-2); }
 [data-quad='ready'] { border-top: 3px solid var(--accent); }
@@ -342,15 +343,15 @@
 .t-region-id { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1px; background: var(--tag-ink); border: 1px solid var(--tag-ink); }
 .t-region-card { background: var(--tag-ground-strict); padding: var(--tag-space-3); display: grid; gap: var(--tag-space-2); }
 .t-region-card-h { display: flex; flex-direction: column; }
-.t-region-card-h .t-row-th { font-family: var(--font-text); font-size: var(--t-rank1-row); font-weight: 600; line-height: 1.1; }
+.t-region-card-h .t-row-th { font-family: var(--font-text); font-size: var(--fs-l); font-weight: 600; line-height: 1.1; }
 .t-region-card-body { display: grid; grid-template-columns: auto 1fr; gap: var(--tag-space-1) var(--tag-space-3); align-items: baseline; }
 .t-region-card-body .t-key { grid-column: 1 / -1; }
-.t-region-card-share { font-family: var(--font-mono); font-size: var(--t-rank2-lg); font-variant-numeric: var(--tag-tabular); line-height: 1; }
+.t-region-card-share { font-family: var(--font-mono); font-size: var(--fs-l); font-variant-numeric: var(--tag-tabular); line-height: 1; }
 .t-region-card-body .t-ctx { grid-column: 1 / -1; }
 
 /* ── atlas findings ─────────────────────────────────────────────────────── */
 .atlas-findings { margin-block: clamp(1.5rem, 4vw, 2.5rem); }
-.atlas-lede-eyebrow { font-size: var(--tag-size-meta); font-weight: 700; letter-spacing: var(--tag-track-meta); text-transform: uppercase; color: var(--ink-3); margin-bottom: var(--tag-space-3); }
+.atlas-lede-eyebrow { font-size: var(--fs-s); font-weight: 700;  color: var(--ink-3); margin-bottom: var(--tag-space-3); }
 
 /* The findings are a reference list of twelve, and the list is a reading
    column: one prose at a time. Laid out as a single column across the
@@ -377,7 +378,7 @@
   width: 14rem;
   margin: .3rem var(--tag-space-3) 0 0;
   font-family: var(--font-text);
-  font-size: var(--tag-size-context);
+  font-size: var(--fs-m);
   color: var(--ink-2);
   overflow-wrap: anywhere;
 }
@@ -390,7 +391,7 @@
      whole length: the margin holds the note, the column holds the prose. */
   margin-left: calc(14rem + var(--tag-space-3));
   max-width: var(--read);
-  font-size: var(--tag-size-context);
+  font-size: var(--fs-m);
 }
 /* The action is a button, not a band. As a block it stretched to the
    full width of the prose column — a 1,090px gold slab for the words
@@ -422,9 +423,9 @@
 .t-spec-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1px; background: var(--tag-ink); border: 1px solid var(--tag-ink); }
 .t-spec { background: var(--tag-ground-strict); padding: var(--tag-space-3); display: grid; gap: var(--tag-space-2); }
 .t-spec-h { display: flex; flex-direction: column; margin-bottom: var(--tag-space-2); }
-.t-spec-th { font-size: var(--tag-size-context); color: var(--ink-2); }
+.t-spec-th { font-size: var(--fs-m); color: var(--ink-2); }
 .t-spec-row { display: grid; grid-template-columns: 1.5rem 1fr auto; gap: var(--tag-space-2); align-items: baseline; }
-.t-spec-rank { font-family: var(--font-mono); font-size: var(--tag-size-context); color: var(--ink-2); text-align: right; }
+.t-spec-rank { font-family: var(--font-mono); font-size: var(--fs-m); color: var(--ink-2); text-align: right; }
 .t-spec-name { text-decoration: none; color: inherit; display: flex; flex-direction: column; min-height: 44px; align-items: flex-start; justify-content: center; }
 .t-spec-name:hover { color: var(--accent); }
 
@@ -432,12 +433,12 @@
 .t-matrix-wrap { overflow-x: auto; margin-block: var(--tag-space-2); }
 .t-matrix { display: grid; grid-auto-rows: minmax(2.4rem, auto); min-width: 100%; border: 1px solid var(--tag-ink); }
 .t-matrix-row { display: grid; grid-template-columns: 12rem 4rem repeat(5, minmax(4rem, 1fr)); align-items: stretch; border-top: 1px solid var(--line-2); }
-.t-matrix-row.t-matrix-hd { border-top: 0; background: var(--bg-2); font-size: var(--tag-size-meta); font-weight: 700; letter-spacing: var(--tag-track-meta); text-transform: uppercase; }
+.t-matrix-row.t-matrix-hd { border-top: 0; background: var(--bg-2); font-size: var(--fs-s); font-weight: 700;  }
 .t-matrix-th-province, .t-matrix-th-total, .t-matrix-th-cat { padding: var(--tag-space-2); }
 .t-matrix-th-cat { text-align: center; }
 .t-matrix-province { padding: var(--tag-space-2); text-decoration: none; color: inherit; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; min-height: 44px; }
 .t-matrix-province:hover { color: var(--accent); }
-.t-matrix-province .t-row-en { font-size: var(--tag-size-meta); color: var(--ink-2); }
+.t-matrix-province .t-row-en { font-size: var(--fs-s); color: var(--ink-2); }
 .t-matrix-total { padding: var(--tag-space-2); font-family: var(--font-mono); font-variant-numeric: var(--tag-tabular); text-align: right; border-left: 1px solid var(--line-2); }
 .t-matrix-cell { padding: var(--tag-space-2); text-align: center; font-family: var(--font-mono); font-variant-numeric: var(--tag-tabular); border-left: 1px solid var(--line-2); display: flex; align-items: center; justify-content: center; min-height: 2.4rem; }
 
@@ -446,9 +447,9 @@
 .t-ts-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: var(--tag-space-1); min-width: 0; }
 .t-ts-stack { display: flex; flex-direction: column-reverse; width: 100%; min-height: 1px; overflow: hidden; }
 .t-ts-seg { width: 100%; min-height: 0; }
-.t-ts-year { font-family: var(--font-mono); font-size: var(--tag-size-meta); color: var(--ink-2); }
-.t-ts-num { font-family: var(--font-mono); font-size: var(--tag-size-meta); font-variant-numeric: var(--tag-tabular); color: var(--ink-2); }
-.t-ts-legend { display: flex; flex-wrap: wrap; gap: var(--tag-space-3); align-items: center; font-size: var(--tag-size-meta); }
+.t-ts-year { font-family: var(--font-mono); font-size: var(--fs-s); color: var(--ink-2); }
+.t-ts-num { font-family: var(--font-mono); font-size: var(--fs-s); font-variant-numeric: var(--tag-tabular); color: var(--ink-2); }
+.t-ts-legend { display: flex; flex-wrap: wrap; gap: var(--tag-space-3); align-items: center; font-size: var(--fs-s); }
 .t-ts-legend-item { display: inline-flex; align-items: center; color: var(--ink-2); }
 
 /* ── charts: sparkline, stacked bar, ink steps ───────────────────────────── */
@@ -458,7 +459,7 @@
 .t-spark-median { stroke: var(--ink-4); stroke-width: 1; stroke-dasharray: 2 3; }
 .t-spark-gap { fill: var(--line-2); }
 .t-spark-last { fill: var(--accent); stroke: var(--tag-ink); stroke-width: 1; }
-.t-spark-cap { display: flex; justify-content: space-between; gap: var(--tag-space-3); flex-wrap: wrap; margin-top: var(--tag-space-2); font-size: var(--tag-size-meta); letter-spacing: var(--tag-track-meta); text-transform: uppercase; color: var(--ink-2); }
+.t-spark-cap { display: flex; justify-content: space-between; gap: var(--tag-space-3); flex-wrap: wrap; margin-top: var(--tag-space-2); font-size: var(--fs-s);  color: var(--ink-2); }
 .t-stackset { display: grid; gap: var(--tag-space-3); }
 .t-bar.t-bar-thin { height: 1.5rem; }
 .t-bar > .is-ink-80 { background: var(--tag-ink-soft); color: var(--tag-reverse-ink); }
@@ -499,9 +500,9 @@
 .t-grid-cert .t-grid-hd { column-span: all; }
 .t-grid-cert .t-grid-row { break-inside: avoid; }
 .t-grid-cert .t-grid-hd { text-align: left; }
-.t-cert-cell { display: block; text-align: left; font-size: var(--tag-size-context); color: var(--ink-2); line-height: 1.45; overflow-wrap: anywhere; }
+.t-cert-cell { display: block; text-align: left; font-size: var(--fs-m); color: var(--ink-2); line-height: 1.45; overflow-wrap: anywhere; }
 .t-cert-std { color: var(--ink); }
-.t-cert-num { font-family: var(--font-mono); font-size: var(--tag-size-context); }
+.t-cert-num { font-family: var(--font-mono); font-size: var(--fs-m); }
 .t-cert-state { color: var(--ink-2); }
 @media (max-width: 1000px) {
   .t-grid-cert { columns: 1; }
@@ -509,9 +510,9 @@
 @media (max-width: 720px) {
   .t-grid-cert .t-grid-row { grid-template-columns: minmax(0, 1fr); }
 }
-.t-grid-hd { background: var(--bg-2); font-size: var(--tag-size-meta); font-weight: 700; letter-spacing: var(--tag-track-meta); text-transform: uppercase; color: var(--ink-3); min-height: 0; padding: var(--tag-space-2) 0; }
+.t-grid-hd { background: var(--bg-2); font-size: var(--fs-s); font-weight: 700;  color: var(--ink-3); min-height: 0; padding: var(--tag-space-2) 0; }
 .t-more { margin-top: var(--tag-space-2); }
-.t-more > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-size: var(--tag-size-context); letter-spacing: var(--tag-track-context); text-transform: uppercase; color: var(--ink-2); }
+.t-more > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-size: var(--fs-m);  color: var(--ink-2); }
 
 /* ── province dossier ───────────────────────────────────────────────────── */
 .dossier-name { display: block; }
@@ -527,13 +528,13 @@
 
 /* ── atlas chapters ─────────────────────────────────────────────────────── */
 .chapters { position: sticky; top: var(--hdr-h, 49px); z-index: 2; background: var(--bg); border-bottom: 1px solid var(--tag-ink); display: flex; gap: 0; overflow-x: auto; margin-block: var(--tag-space-3); }
-.chapters a { flex: 1 0 auto; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; padding-inline: var(--tag-space-3); text-decoration: none; font-size: var(--tag-size-meta); font-weight: 700; letter-spacing: var(--tag-track-meta); text-transform: uppercase; color: var(--ink-2); border-right: 1px solid var(--line-2); }
+.chapters a { flex: 1 0 auto; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; padding-inline: var(--tag-space-3); text-decoration: none; font-size: var(--fs-s); font-weight: 700;  color: var(--ink-2); border-right: 1px solid var(--line-2); }
 .chapters a:last-child { border-right: 0; }
 .chapters a:hover, .chapters a:focus-visible { background: var(--tag-reverse-ground); color: var(--tag-reverse-ink); }
 .chapter { scroll-margin-top: 3.5rem; }
 .chapter-h { margin-top: clamp(2.5rem, 6vw, 4rem); border-top: 2px solid var(--tag-ink); padding-top: var(--tag-space-3); }
 .chapter-h .t-key { display: block; }
-.chapter-h h2 { font-family: var(--font-display); font-size: clamp(1.375rem, 2.8vw, 1.75rem); font-weight: 600; margin: 0; }
+.chapter-h h2 { font-family: var(--font-display); font-size: var(--fs-l); font-weight: 600; margin: 0; }
 /* The chapter heading was --t-rank2-lg: 1.75rem — the SAME size as the
    masthead's floor, clamp(1.75rem, 3.6vw, 2.6rem). So on a phone the
    chapter heading and the page's h1 were both 28px, and the title won
@@ -605,13 +606,13 @@
 }
 .atlas-tab::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: transparent; }
 .atlas-tab[data-active='1']::after { background: var(--accent); }
-.atlas-tab-label { font-family: var(--font-text); font-size: var(--tag-size-context); font-weight: 700; letter-spacing: var(--tag-track-meta); text-transform: uppercase; }
-.atlas-tab-th { font-size: var(--tag-size-meta); color: var(--ink-3); }
+.atlas-tab-label { font-family: var(--font-text); font-size: var(--fs-m); font-weight: 700;  }
+.atlas-tab-th { font-size: var(--fs-s); color: var(--ink-3); }
 .atlas-tab[data-active='1'] .atlas-tab-th { color: var(--ink-2); }
 /* On a phone the seven chapters cannot stand side by side, so the band
    scrolls instead of stacking. The strip stays one band: a chapter list
    that breaks into a column is a wall, and a wall is not navigation. */
 @media (max-width: 720px) {
   .atlas-tab { padding: var(--tag-space-2) var(--tag-space-3); min-height: 54px; }
-  .atlas-tab-th { font-size: 0.78em; }
+  .atlas-tab-th { font-size: var(--fs-s); }
 }

@@ -295,7 +295,6 @@ export default function App() {
             </NavLink>
           </nav>
           <div className="hdr-status">
-            <span className={`dot${meta.degraded ? ' warn' : ''}`} />
             <Bi en={meta.degraded ? 'Fixture' : 'data.go.th'} th={meta.degraded ? 'ข้อมูลทดสอบ' : 'แหล่งข้อมูล'} />
           </div>
         </div>
@@ -319,7 +318,6 @@ export default function App() {
         <section className="sec" id="match">
           <div className="wrap">
             <ViewHero
-              eyebrow={<Bi en="Match" th="จับคู่" />}
               headline={PROFILES[lens].label}
               stake={lens === 'b2b' ? (
                 <Bi
@@ -509,12 +507,7 @@ export default function App() {
           <section className="sec" id="atlas">
             <div className="wrap">
               <ViewHero
-                eyebrow={<Bi en="Atlas" th="แผนที่ข้อมูล" />}
                 headline="The whole registry as one package."
-                stake={<Bi
-                  en="Seven chapters, one question each — start with Findings: what the data says. Then the zones it left blank."
-                  th="เจ็ดบท บทละหนึ่งคำถาม — เริ่มที่ Findings แล้วดูช่องว่างที่ข้อมูลไม่ครอบคลุม"
-                />}
               />
               {insightsError && (
                 <p className="empty">The national rollup could not be loaded — {insightsError}. Nothing is shown rather than something substituted.</p>
@@ -533,12 +526,7 @@ export default function App() {
           <section className="sec" id="province">
             <div className="wrap">
               <ViewHero
-                eyebrow={<Bi en="Province" th="จังหวัด" />}
                 headline={province ? <Bi en={province.en} th={province.th} /> : 'Province'}
-                stake={<Bi
-                  en="One province, every layer — a link you can hand across a table."
-                  th="หนึ่งจังหวัด ทุกชั้นข้อมูล — ลิงก์ที่ส่งต่อกันข้ามโต๊ะได้"
-                />}
               />
               {insightsError && <p className="empty">The national rollup could not be loaded — {insightsError}.</p>}
               {!insights && !insightsError && <p className="empty">Loading the national rollup…</p>}
@@ -556,7 +544,6 @@ export default function App() {
           <section className="sec" id="matchmaker">
             <div className="wrap">
               <ViewHero
-                eyebrow={<Bi en="The Matchmaker" th="จับคู่" />}
                 headline="Where the supply is, where the money already is."
                 stake={<Bi
                   en="Provinces ranked by supply × demand × routability — pick a category and read the triangle."
@@ -572,12 +559,7 @@ export default function App() {
           <section className="sec" id="briefs">
             <div className="wrap">
               <ViewHero
-                eyebrow={<Bi en="Briefs" th="สรุป" />}
                 headline="Six forwardable cards."
-                stake={<Bi
-                  en="One number, one chart, what it means, what to do — copy the link or export the image."
-                  th="หนึ่งตัวเลข หนึ่งแผนภูมิ ความหมายและทางออก — ส่งลิงก์หรือบันทึกภาพได้"
-                />}
               />
               <Suspense fallback={<p className="empty">Loading the briefs…</p>}>
                 <Briefs insights={insights} onSelectProvince={openProvince} />
@@ -590,7 +572,6 @@ export default function App() {
           <section className="sec" id="tides">
             <div className="wrap">
               <ViewHero
-                eyebrow={<Bi en="Demand Tides" th="กระแสความต้องการ" />}
                 headline="Where is your category moving — and where is it stalling?"
                 stake={<Bi
                   en="385 cells, each a 3-year revenue trajectory. Green up, red down, grey flat — a province beating the national row is doing real work."
@@ -610,7 +591,6 @@ export default function App() {
           <section className="sec" id="champions">
             <div className="wrap">
               <ViewHero
-                eyebrow={<Bi en="Reachable Champions" th="แชมป์ที่ติดต่อได้" />}
                 headline="The buyer's starting list."
                 stake={<Bi
                   en={`4–5★ producers the registry says CAN be reached — out of ${recordCount.toLocaleString()} records, only the few carrying both a grade and a contact.`}
@@ -626,12 +606,7 @@ export default function App() {
           <section className="sec" id="story">
             <div className="wrap">
               <ViewHero
-                eyebrow={<Bi en="Story" th="เรื่องเล่า" />}
                 headline="The map, the money, and the names no one can route to."
-                stake={<Bi
-                  en="Five chapters plus what the public says — every number a row in the source."
-                  th="ห้าบทพร้อมเสียงของประชาชน — ทุกตัวเลขมาจากข้อมูลจริง"
-                />}
               />
               <NationalStory />
             </div>
@@ -642,12 +617,7 @@ export default function App() {
           <section className="sec" id="history">
             <div className="wrap">
               <ViewHero
-                eyebrow={<Bi en="OTOP: 25 Years" th="25 ปี" />}
                 headline="The seed, the boom, the silence, the platform."
-                stake={<Bi
-                  en="Where OTOP came from — and what the 5★ grade actually scores."
-                  th="ที่มาของ OTOP — และความหมายจริงของคะแนน 5 ดาว"
-                />}
               />
               <History meta={meta} />
             </div>
@@ -658,7 +628,6 @@ export default function App() {
           <section className="sec" id="crossrefs">
             <div className="wrap">
               <ViewHero
-                eyebrow={<Bi en="Cross-references" th="เชื่อมโยงข้อมูล" />}
                 headline="OTOP against the country it sits in."
                 stake={<Bi
                   en="Per-capita supply, tourist money vs reachable records, broadband vs reachability — Phuket's 14.1M tourists against near-zero reachable records."
@@ -674,7 +643,6 @@ export default function App() {
           <section className="sec" id="critic">
             <div className="wrap">
               <ViewHero
-                eyebrow={<Bi en="Criticism" th="ข้อวิจารณ์" />}
                 headline="What the record says about OTOP."
                 stake={<Bi
                   en="Seven criticisms of the programme, each attributed, each answered by the register — or left unanswered, where the register cannot answer it."
@@ -694,12 +662,7 @@ export default function App() {
           <section className="sec" id="bank">
             <div className="wrap">
               <ViewHero
-                eyebrow={<Bi en="Data Bank" th="คลังข้อมูล" />}
                 headline="Every dataset the portal returned."
-                stake={<Bi
-                  en="Every list the portal returned, shelved by kind. Pick a shelf: the pulled rows show what the build actually read."
-                  th="ทุกรายการที่พอร์ทัลส่งมา จัดเป็นหมวดหมู่ — แถวที่ดึงมาแสดงสิ่งที่ระบบอ่านจริง"
-                />}
               />
               <DataBank />
             </div>
@@ -710,12 +673,7 @@ export default function App() {
           <section className="sec" id="softpower">
             <div className="wrap">
               <ViewHero
-                eyebrow={<Bi en="Soft Power" th="พลังอ่อน" />}
                 headline="Thailand's soft power, measured on the supply side."
-                stake={<Bi
-                  en="Seven instruments, six registers, one portal. OTOP is the deepest of them; the rest measure the craft, the food, the film, the trade and the people who carry it."
-                  th="เครื่องมือเจ็ด ทะเบียนหก พอร์ทัลเดียว OTOP คือเครื่องมือที่ละเอียดที่สุด ที่เหลือวัดหัตถกรรม อาหาร ภาพยนตร์ การค้า และคนที่พามันไป"
-                />}
               />
               <SoftPower />
             </div>
@@ -726,7 +684,6 @@ export default function App() {
           <section className="sec" id="method">
             <div className="wrap">
               <ViewHero
-                eyebrow={<Bi en="Method" th="วิธีการ" />}
                 headline="What these numbers are, and are not."
                 stake={<Bi
                   en="How 154,050 filing records became one registry — and the limits that travel with the count."

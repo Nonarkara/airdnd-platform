@@ -94,10 +94,8 @@ export default function Atlas({ insights, onSelectProvince }) {
       {(() => {
         const index = Math.max(0, CHAPTERS.findIndex((c) => c.id === tab));
         const current = CHAPTERS[index] ?? CHAPTERS[0];
-        const n = index + 1;
         return (
           <div className="atlas-tab-banner" data-tab={current.id}>
-            <p className="atlas-tab-q">Chapter {n} · บทที่ {n}</p>
             <h2 className="atlas-tab-h">{current.q}</h2>
             <p className="atlas-tab-th">{current.qth}</p>
             <span className="atlas-tab-credit">{current.credit}</span>
