@@ -1,0 +1,580 @@
+[
+  {
+    "route": "find",
+    "w": 390,
+    "sizes": 29,
+    "caps": 16,
+    "capsSample": [
+      "Find",
+      "Match",
+      "Atlas",
+      "Data Bank"
+    ],
+    "italic": 2,
+    "rails": 1,
+    "eyebrows": 1,
+    "dots": 0,
+    "narrow": 2,
+    "narrowSample": [
+      "68px: The register loads when you se",
+      "68px: ทะเบียนจะโหลดเมื่อคุณค้นหา — 7"
+    ],
+    "screens": 3.7
+  },
+  {
+    "route": "find",
+    "w": 1440,
+    "sizes": 30,
+    "caps": 16,
+    "capsSample": [
+      "Find",
+      "Match",
+      "Atlas",
+      "Data Bank"
+    ],
+    "italic": 2,
+    "rails": 1,
+    "eyebrows": 1,
+    "dots": 1,
+    "narrow": 2,
+    "narrowSample": [
+      "68px: The register loads when you se",
+      "68px: ทะเบียนจะโหลดเมื่อคุณค้นหา — 7"
+    ],
+    "screens": 2
+  },
+  {
+    "route": "match",
+    "w": 390,
+    "sizes": 28,
+    "caps": 30,
+    "capsSample": [
+      "Find",
+      "Match",
+      "Atlas",
+      "Data Bank"
+    ],
+    "italic": 10,
+    "rails": 2,
+    "eyebrows": 1,
+    "dots": 0,
+    "narrow": 0,
+    "narrowSample": [],
+    "screens": 23
+  },
+  {
+    "route": "match",
+    "w": 1440,
+    "sizes": 28,
+    "caps": 37,
+    "capsSample": [
+      "Find",
+      "Match",
+      "Atlas",
+      "Data Bank"
+    ],
+    "italic": 10,
+    "rails": 2,
+    "eyebrows": 1,
+    "dots": 1,
+    "narrow": 0,
+    "narrowSample": [],
+    "screens": 8.8
+  },
+  {
+    "route": "atlas",
+    "w": 390,
+    "sizes": 23,
+    "caps": 18,
+    "capsSample": [
+      "Find",
+      "Match",
+      "Atlas",
+      "Data Bank"
+    ],
+    "italic": 0,
+    "rails": 0,
+    "eyebrows": 1,
+    "dots": 0,
+    "narrow": 0,
+    "narrowSample": [],
+    "screens": 3.7
+  },
+  {
+    "route": "atlas",
+    "w": 1440,
+    "sizes": 23,
+    "caps": 18,
+    "capsSample": [
+      "Find",
+      "Match",
+      "Atlas",
+      "Data Bank"
+    ],
+    "italic": 0,
+    "rails": 0,
+    "eyebrows": 1,
+    "dots": 1,
+    "narrow": 0,
+    "narrowSample": [],
+    "screens": 2.1
+  },
+  {
+    "route": "province",
+    "w": 390,
+    "sizes": 26,
+    "caps": 56,
+    "capsSample": [
+      "Find",
+      "Match",
+      "Atlas",
+      "Data Bank"
+    ],
+    "italic": 0,
+    "rails": 1,
+    "eyebrows": 1,
+    "dots": 0,
+    "narrow": 0,
+    "narrowSample": [],
+    "screens": 12.6
+  },
+  {
+    "route": "province",
+    "w": 1440,
+    "sizes": 26,
+    "caps": 56,
+    "capsSample": [
+      "Find",
+      "Match",
+      "Atlas",
+      "Data Bank"
+    ],
+    "italic": 0,
+    "rails": 1,
+    "eyebrows": 1,
+    "dots": 1,
+    "narrow": 0,
+    "narrowSample": [],
+    "screens": 9.3
+  },
+  {
+    "route": "matchmaker",
+    "w": 390,
+    "sizes": 25,
+    "caps": 33,
+    "capsSample": [
+      "Find",
+      "Match",
+      "Atlas",
+      "Data Bank"
+    ],
+    "italic": 0,
+    "rails": 0,
+    "eyebrows": 1,
+    "dots": 0,
+    "narrow": 0,
+    "narrowSample": [],
+    "screens": 8.2
+  },
+  {
+    "route": "matchmaker",
+    "w": 1440,
+    "sizes": 25,
+    "caps": 33,
+    "capsSample": [
+      "Find",
+      "Match",
+      "Atlas",
+      "Data Bank"
+    ],
+    "italic": 0,
+    "rails": 0,
+    "eyebrows": 1,
+    "dots": 1,
+    "narrow": 0,
+    "narrowSample": [],
+    "screens": 3.7
+  },
+  {
+    "route": "briefs",
+    "w": 390,
+    "sizes": 23,
+    "caps": 54,
+    "capsSample": [
+      "Find",
+      "Match",
+      "Atlas",
+      "Data Bank"
+    ],
+    "italic": 0,
+    "rails": 4,
+    "eyebrows": 1,
+    "dots": 0,
+    "narrow": 0,
+    "narrowSample": [],
+    "screens": 6.8
+  },
+  {
+    "route": "briefs",
+    "w": 1440,
+    "sizes": 24,
+    "caps": 54,
+    "capsSample": [
+      "Find",
+      "Match",
+      "Atlas",
+      "Data Bank"
+    ],
+    "italic": 0,
+    "rails": 4,
+    "eyebrows": 1,
+    "dots": 1,
+    "narrow": 1,
+    "narrowSample": [
+      "90px: Household, Decorative & Souven"
+    ],
+    "screens": 3.5
+  },
+  {
+    "route": "tides",
+    "w": 390,
+    "sizes": 18,
+    "caps": 10,
+    "capsSample": [
+      "Find",
+      "Match",
+      "Atlas",
+      "Data Bank"
+    ],
+    "italic": 0,
+    "rails": 0,
+    "eyebrows": 1,
+    "dots": 0,
+    "narrow": 0,
+    "narrowSample": [],
+    "screens": 2
+  },
+  {
+    "route": "tides",
+    "w": 1440,
+    "sizes": 18,
+    "caps": 10,
+    "capsSample": [
+      "Find",
+      "Match",
+      "Atlas",
+      "Data Bank"
+    ],
+    "italic": 0,
+    "rails": 0,
+    "eyebrows": 1,
+    "dots": 1,
+    "narrow": 0,
+    "narrowSample": [],
+    "screens": 1.2
+  },
+  {
+    "route": "champions",
+    "w": 390,
+    "sizes": 26,
+    "caps": 21,
+    "capsSample": [
+      "Find",
+      "Match",
+      "Atlas",
+      "Data Bank"
+    ],
+    "italic": 0,
+    "rails": 0,
+    "eyebrows": 1,
+    "dots": 0,
+    "narrow": 0,
+    "narrowSample": [],
+    "screens": 32.1
+  },
+  {
+    "route": "champions",
+    "w": 1440,
+    "sizes": 26,
+    "caps": 21,
+    "capsSample": [
+      "Find",
+      "Match",
+      "Atlas",
+      "Data Bank"
+    ],
+    "italic": 0,
+    "rails": 0,
+    "eyebrows": 1,
+    "dots": 1,
+    "narrow": 0,
+    "narrowSample": [],
+    "screens": 9.5
+  },
+  {
+    "route": "story",
+    "w": 390,
+    "sizes": 24,
+    "caps": 30,
+    "capsSample": [
+      "Find",
+      "Match",
+      "Atlas",
+      "Data Bank"
+    ],
+    "italic": 0,
+    "rails": 6,
+    "eyebrows": 1,
+    "dots": 0,
+    "narrow": 0,
+    "narrowSample": [],
+    "screens": 10.4
+  },
+  {
+    "route": "story",
+    "w": 1440,
+    "sizes": 24,
+    "caps": 30,
+    "capsSample": [
+      "Find",
+      "Match",
+      "Atlas",
+      "Data Bank"
+    ],
+    "italic": 0,
+    "rails": 6,
+    "eyebrows": 1,
+    "dots": 1,
+    "narrow": 0,
+    "narrowSample": [],
+    "screens": 5.1
+  },
+  {
+    "route": "history",
+    "w": 390,
+    "sizes": 29,
+    "caps": 20,
+    "capsSample": [
+      "Find",
+      "Match",
+      "Atlas",
+      "Data Bank"
+    ],
+    "italic": 20,
+    "rails": 7,
+    "eyebrows": 1,
+    "dots": 0,
+    "narrow": 0,
+    "narrowSample": [],
+    "screens": 15.2
+  },
+  {
+    "route": "history",
+    "w": 1440,
+    "sizes": 29,
+    "caps": 20,
+    "capsSample": [
+      "Find",
+      "Match",
+      "Atlas",
+      "Data Bank"
+    ],
+    "italic": 20,
+    "rails": 7,
+    "eyebrows": 1,
+    "dots": 1,
+    "narrow": 0,
+    "narrowSample": [],
+    "screens": 9.3
+  },
+  {
+    "route": "critic",
+    "w": 390,
+    "sizes": 22,
+    "caps": 10,
+    "capsSample": [
+      "Find",
+      "Match",
+      "Atlas",
+      "Data Bank"
+    ],
+    "italic": 1,
+    "rails": 0,
+    "eyebrows": 1,
+    "dots": 0,
+    "narrow": 0,
+    "narrowSample": [],
+    "screens": 6.9
+  },
+  {
+    "route": "critic",
+    "w": 1440,
+    "sizes": 23,
+    "caps": 13,
+    "capsSample": [
+      "Find",
+      "Match",
+      "Atlas",
+      "Data Bank"
+    ],
+    "italic": 1,
+    "rails": 0,
+    "eyebrows": 1,
+    "dots": 1,
+    "narrow": 0,
+    "narrowSample": [],
+    "screens": 3.6
+  },
+  {
+    "route": "crossrefs",
+    "w": 390,
+    "sizes": 20,
+    "caps": 10,
+    "capsSample": [
+      "Find",
+      "Match",
+      "Atlas",
+      "Data Bank"
+    ],
+    "italic": 0,
+    "rails": 0,
+    "eyebrows": 1,
+    "dots": 0,
+    "narrow": 0,
+    "narrowSample": [],
+    "screens": 6.1
+  },
+  {
+    "route": "crossrefs",
+    "w": 1440,
+    "sizes": 20,
+    "caps": 10,
+    "capsSample": [
+      "Find",
+      "Match",
+      "Atlas",
+      "Data Bank"
+    ],
+    "italic": 0,
+    "rails": 0,
+    "eyebrows": 1,
+    "dots": 1,
+    "narrow": 0,
+    "narrowSample": [],
+    "screens": 3.3
+  },
+  {
+    "route": "bank",
+    "w": 390,
+    "sizes": 22,
+    "caps": 10,
+    "capsSample": [
+      "Find",
+      "Match",
+      "Atlas",
+      "Data Bank"
+    ],
+    "italic": 0,
+    "rails": 0,
+    "eyebrows": 1,
+    "dots": 0,
+    "narrow": 0,
+    "narrowSample": [],
+    "screens": 20.7
+  },
+  {
+    "route": "bank",
+    "w": 1440,
+    "sizes": 22,
+    "caps": 10,
+    "capsSample": [
+      "Find",
+      "Match",
+      "Atlas",
+      "Data Bank"
+    ],
+    "italic": 0,
+    "rails": 0,
+    "eyebrows": 1,
+    "dots": 1,
+    "narrow": 0,
+    "narrowSample": [],
+    "screens": 10.5
+  },
+  {
+    "route": "method",
+    "w": 390,
+    "sizes": 24,
+    "caps": 11,
+    "capsSample": [
+      "Find",
+      "Match",
+      "Atlas",
+      "Data Bank"
+    ],
+    "italic": 0,
+    "rails": 1,
+    "eyebrows": 1,
+    "dots": 0,
+    "narrow": 0,
+    "narrowSample": [],
+    "screens": 3.8
+  },
+  {
+    "route": "method",
+    "w": 1440,
+    "sizes": 24,
+    "caps": 11,
+    "capsSample": [
+      "Find",
+      "Match",
+      "Atlas",
+      "Data Bank"
+    ],
+    "italic": 0,
+    "rails": 1,
+    "eyebrows": 1,
+    "dots": 1,
+    "narrow": 0,
+    "narrowSample": [],
+    "screens": 1.9
+  },
+  {
+    "route": "softpower",
+    "w": 390,
+    "sizes": 28,
+    "caps": 60,
+    "capsSample": [
+      "Find",
+      "Match",
+      "Atlas",
+      "Data Bank"
+    ],
+    "italic": 0,
+    "rails": 0,
+    "eyebrows": 1,
+    "dots": 0,
+    "narrow": 0,
+    "narrowSample": [],
+    "screens": 10.7
+  },
+  {
+    "route": "softpower",
+    "w": 1440,
+    "sizes": 28,
+    "caps": 60,
+    "capsSample": [
+      "Find",
+      "Match",
+      "Atlas",
+      "Data Bank"
+    ],
+    "italic": 0,
+    "rails": 0,
+    "eyebrows": 1,
+    "dots": 1,
+    "narrow": 0,
+    "narrowSample": [],
+    "screens": 6
+  }
+]

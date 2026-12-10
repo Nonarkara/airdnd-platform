@@ -1,0 +1,101 @@
+/**
+ * The ban-list tells, measured on rendered pages rather than grepped from
+ * source. Source counts lie in both directions: a rule can exist and never
+ * match, and a style can arrive from a token three files away.
+ *
+ * Per route and viewport it counts what a reader actually sees:
+ *   sizes     distinct computed font sizes on visible text (cap: 8)
+ *   caps      visible text runs set in text-transform: uppercase
+ *   italic    visible text runs set in italic
+ *   rails     boxes with a coloured left edge >= 2px ("colour down one side")
+ *   eyebrows  .eyebrow / kicker labels above a heading
+ *   dots      status dots
+ *   narrow    a sentence (>30 chars) squeezed into a box under 120px wide
+ *
+ *   node scripts/msh/tells.mjs <base> [--json out.json] [--max]
+ * --max exits non-zero if caps, italic, rails, eyebrows, dots or narrow are
+ * above zero, or sizes above 8.
+ */
+import fs from 'node:fs';
+import { chromium } from 'playwright';
+import { ROUTES } from '../otop/routes.mjs';
+
+const BASE = (process.argv[2] || 'http://localhost:4401').replace(/\/+$/, '');
+const jsonAt = process.argv.indexOf('--json');
+const OUT = jsonAt > 0 ? process.argv[jsonAt + 1] : null;
+const STRICT = process.argv.includes('--max');
+const VIEWPORTS = [{ width: 390, height: 844 }, { width: 1440, height: 900 }];
+
+function measure() {
+  const visible = (el) => {
+    const r = el.getBoundingClientRect();
+    const cs = getComputedStyle(el);
+    return r.width > 0 && r.height > 0 && cs.visibility !== 'hidden' && cs.display !== 'none' && r.left > -1000;
+  };
+  const textEls = [...document.querySelectorAll('body *')].filter((el) =>
+    [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim().length > 0) && visible(el));
+  const sizes = new Set(), caps = [], italic = [], narrow = [];
+  for (const el of textEls) {
+    const cs = getComputedStyle(el);
+    sizes.add(cs.fontSize);
+    const own = [...el.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent.trim()).join(' ');
+    if (cs.textTransform === 'uppercase' && /[a-z]/i.test(own) && own !== own.toUpperCase()) caps.push(own.slice(0, 30));
+    if (cs.fontStyle === 'italic') italic.push(own.slice(0, 30));
+    const w = el.getBoundingClientRect().width;
+    if (own.length > 30 && w < 120 && cs.display !== 'inline') narrow.push(`${Math.round(w)}px: ${own.slice(0, 30)}`);
+  }
+  const rails = [...document.querySelectorAll('body *')].filter((el) => {
+    if (!visible(el)) return false;
+    const cs = getComputedStyle(el);
+    return parseFloat(cs.borderLeftWidth) >= 2 && cs.borderLeftStyle !== 'none';
+  }).length + [...document.querySelectorAll('.t-rail')].filter(visible).length;
+  return {
+    sizes: sizes.size,
+    caps: caps.length, capsSample: caps.slice(0, 4),
+    italic: italic.length,
+    rails,
+    eyebrows: [...document.querySelectorAll('.eyebrow, .chapter-kicker')].filter(visible).length,
+    dots: [...document.querySelectorAll('.dot')].filter(visible).length,
+    narrow: narrow.length, narrowSample: narrow.slice(0, 3),
+    screens: +(document.scrollingElement.scrollHeight / innerHeight).toFixed(1),
+  };
+}
+
+const browser = await chromium.launch();
+const rows = [];
+for (const route of ROUTES) {
+  const path = route.name === 'province' ? '/province/46/' : route.path;
+  for (const vp of VIEWPORTS) {
+    const page = await browser.newPage({ viewport: vp });
+    await page.goto(`${BASE}${path}${route.query ? (path.includes('?') ? '&' : '?') + route.query : ''}`, { waitUntil: 'networkidle', timeout: 60000 }).catch(() => {});
+    // Measure the page the reader gets, not the shell before the data lands.
+    // The first version of this counter waited 800ms and reported 7 sizes on
+    // a page that renders 23: it was reading the loading state. Wait for the
+    // h1, then for the document height to stop moving.
+    await page.waitForSelector('main h1', { timeout: 20000 }).catch(() => {});
+    let last = -1;
+    for (let i = 0; i < 30; i++) {
+      const h = await page.evaluate(() => document.scrollingElement.scrollHeight);
+      const loading = await page.evaluate(() => /Loading|กำลังโหลด/.test(document.querySelector('main')?.innerText ?? ''));
+      if (h === last && !loading) break;
+      last = h;
+      await page.waitForTimeout(500);
+    }
+    const m = await page.evaluate(measure);
+    rows.push({ route: route.name, w: vp.width, ...m });
+    await page.close();
+  }
+}
+await browser.close();
+
+const pad = (s, n) => String(s).padEnd(n);
+console.log(pad('route', 12) + pad('w', 6) + pad('sizes', 7) + pad('caps', 6) + pad('ital', 6) + pad('rails', 7) + pad('brow', 6) + pad('dots', 6) + pad('narrow', 8) + 'screens');
+for (const r of rows) console.log(pad(r.route, 12) + pad(r.w, 6) + pad(r.sizes, 7) + pad(r.caps, 6) + pad(r.italic, 6) + pad(r.rails, 7) + pad(r.eyebrows, 6) + pad(r.dots, 6) + pad(r.narrow, 8) + r.screens);
+const sum = (k) => rows.reduce((s, r) => s + r[k], 0);
+console.log(`\ntotal  caps ${sum('caps')} · italic ${sum('italic')} · rails ${sum('rails')} · eyebrows ${sum('eyebrows')} · dots ${sum('dots')} · narrow ${sum('narrow')} · max sizes ${Math.max(...rows.map((r) => r.sizes))}`);
+if (OUT) fs.writeFileSync(OUT, JSON.stringify(rows, null, 2));
+if (STRICT) {
+  const bad = rows.filter((r) => r.caps || r.italic || r.rails || r.eyebrows || r.dots || r.narrow || r.sizes > 8);
+  if (bad.length) { console.error(`\n${bad.length} route-viewports carry a banned tell`); for (const b of bad.slice(0, 8)) console.error(' ', b.route, b.w, JSON.stringify({ caps: b.capsSample, narrow: b.narrowSample })); process.exit(1); }
+  console.log('\nno banned tell on any route');
+}

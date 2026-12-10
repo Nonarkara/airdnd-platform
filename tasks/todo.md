@@ -58,3 +58,21 @@ The user designed a warm-dark "intelligence terminal" in Claude Design and hande
 - [x] Geocoding hardened — Gemini retry logic, geocoder cache, isGoogleMapsUrl validation (`a521b59`)
 - [x] Security: 3 critical + 5 high Vite CVEs patched; 2 critical form-data CVEs patched via overrides (`a190977`)
 - [x] `tasks/` created — this file + `lessons.md` (`this commit`)
+
+## 2026-11-29 · one³ — system overhaul against the ban list (MSH continued)
+
+Source: Dr Non's screenshot "Ban these before AI designs your site" + DESIGN-PRINCIPLES L1–L20.
+Fix in the shared system so all 15 views move at once.
+
+- [ ] Baseline: `otop:msh` against local build → design/msh-evidence/before-2026-11-29
+- [ ] Eyebrows: ViewHero eyebrow gone (nav already names the view); Find's own eyebrow gone; Atlas chapter kickers gone
+- [ ] All caps for looks: every `text-transform: uppercase` + positive tracking removed
+- [ ] Colour down one side: `.t-rail` columns + 2–3px left rails removed; rail legend becomes a sentence
+- [ ] One italic word: italics off site-wide; emphasis by weight
+- [ ] Too many cards: zone / quadrant / region / spec / stub grids become ruled lists; Find "try" cards become a line of links
+- [ ] Blurb under every title: cut the 7 subtitles that restate; keep the 7 that carry a fact or a reading key
+- [ ] Status dot in the header removed
+- [ ] Palette: river / navy / silk / leaf collapse to ink; gold is the one accent, crimson only for error
+- [ ] Type: ~40 sizes collapse to 4 tokens (12 / 14 / 22 / display)
+- [ ] Bug: Find's empty-state sentence squeezed into a 68px column
+- [ ] Verify: build, tests, gates, `otop:msh` after; independent auditor; CDPT
