@@ -78,3 +78,6 @@ data/
 
 # The spatial-law gate renders these; they are inputs, not artefacts.
 design/spatial-snapshots/
+
+# non-slop render screenshots
+non-slop-shots/
