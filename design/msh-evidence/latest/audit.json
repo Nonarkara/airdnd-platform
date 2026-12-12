@@ -1,0 +1,1538 @@
+[
+  {
+    "view": "find",
+    "task": "search a producer and call them",
+    "w": 390,
+    "h": 844,
+    "chromeH": 51,
+    "chromePct": 6,
+    "chromeBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "scrolledChromeH": 51,
+    "scrolledChromePct": 6,
+    "scrolledBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "occluded": [],
+    "firstAction": {
+      "y": 0,
+      "sel": "a.brand",
+      "text": "one³"
+    },
+    "firstActionVisible": true,
+    "h1": {
+      "text": "Who can you call today?วันนี้คุณโทรหาใครได้บ้า",
+      "fs": 32
+    },
+    "largest": {
+      "fs": 32,
+      "text": "Who can you call today?"
+    },
+    "peers": 1,
+    "sideways": false,
+    "docH": 2306
+  },
+  {
+    "view": "find",
+    "task": "search a producer and call them",
+    "w": 1024,
+    "h": 900,
+    "chromeH": 51,
+    "chromePct": 6,
+    "chromeBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "scrolledChromeH": 51,
+    "scrolledChromePct": 6,
+    "scrolledBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "occluded": [],
+    "firstAction": {
+      "y": 0,
+      "sel": "a.brand",
+      "text": "one³"
+    },
+    "firstActionVisible": true,
+    "h1": {
+      "text": "Who can you call today?วันนี้คุณโทรหาใครได้บ้า",
+      "fs": 36.864
+    },
+    "largest": {
+      "fs": 36.864,
+      "text": "Who can you call today?"
+    },
+    "peers": 1,
+    "sideways": false,
+    "docH": 1576
+  },
+  {
+    "view": "find",
+    "task": "search a producer and call them",
+    "w": 1440,
+    "h": 900,
+    "chromeH": 51,
+    "chromePct": 6,
+    "chromeBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "scrolledChromeH": 51,
+    "scrolledChromePct": 6,
+    "scrolledBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "occluded": [],
+    "firstAction": {
+      "y": 0,
+      "sel": "a.brand",
+      "text": "one³"
+    },
+    "firstActionVisible": true,
+    "h1": {
+      "text": "Who can you call today?วันนี้คุณโทรหาใครได้บ้า",
+      "fs": 41.6
+    },
+    "largest": {
+      "fs": 41.6,
+      "text": "Who can you call today?"
+    },
+    "peers": 1,
+    "sideways": false,
+    "docH": 1329
+  },
+  {
+    "view": "match",
+    "task": "filter a shortlist of producers",
+    "w": 390,
+    "h": 844,
+    "chromeH": 51,
+    "chromePct": 6,
+    "chromeBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "scrolledChromeH": 51,
+    "scrolledChromePct": 6,
+    "scrolledBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "occluded": [],
+    "firstAction": {
+      "y": 0,
+      "sel": "a.brand",
+      "text": "one³"
+    },
+    "firstActionVisible": true,
+    "h1": {
+      "text": "Discover · B2C",
+      "fs": 32
+    },
+    "largest": {
+      "fs": 32,
+      "text": "Discover · B2C"
+    },
+    "peers": 1,
+    "sideways": false,
+    "docH": 17390
+  },
+  {
+    "view": "match",
+    "task": "filter a shortlist of producers",
+    "w": 1024,
+    "h": 900,
+    "chromeH": 51,
+    "chromePct": 6,
+    "chromeBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "scrolledChromeH": 51,
+    "scrolledChromePct": 6,
+    "scrolledBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "occluded": [],
+    "firstAction": {
+      "y": 0,
+      "sel": "a.brand",
+      "text": "one³"
+    },
+    "firstActionVisible": true,
+    "h1": {
+      "text": "Discover · B2C",
+      "fs": 36.864
+    },
+    "largest": {
+      "fs": 36.864,
+      "text": "Discover · B2C"
+    },
+    "peers": 1,
+    "sideways": false,
+    "docH": 6834
+  },
+  {
+    "view": "match",
+    "task": "filter a shortlist of producers",
+    "w": 1440,
+    "h": 900,
+    "chromeH": 51,
+    "chromePct": 6,
+    "chromeBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "scrolledChromeH": 51,
+    "scrolledChromePct": 6,
+    "scrolledBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "occluded": [],
+    "firstAction": {
+      "y": 0,
+      "sel": "a.brand",
+      "text": "one³"
+    },
+    "firstActionVisible": true,
+    "h1": {
+      "text": "Discover · B2C",
+      "fs": 41.6
+    },
+    "largest": {
+      "fs": 41.6,
+      "text": "Discover · B2C"
+    },
+    "peers": 1,
+    "sideways": false,
+    "docH": 6471
+  },
+  {
+    "view": "atlas",
+    "task": "read what the data says",
+    "w": 390,
+    "h": 844,
+    "chromeH": 51,
+    "chromePct": 6,
+    "chromeBands": [
+      "header.hdr 51px @0 z20",
+      "nav.atlas-tabs 58px @186 z5"
+    ],
+    "scrolledChromeH": 51,
+    "scrolledChromePct": 6,
+    "scrolledBands": [
+      "header.hdr 51px @0 z20",
+      "nav.atlas-tabs 58px @51 z5"
+    ],
+    "occluded": [],
+    "firstAction": {
+      "y": 0,
+      "sel": "a.brand",
+      "text": "one³"
+    },
+    "firstActionVisible": true,
+    "h1": {
+      "text": "The whole registry as one package.",
+      "fs": 32
+    },
+    "largest": {
+      "fs": 32,
+      "text": "The whole registry as one pack"
+    },
+    "peers": 2,
+    "sideways": false,
+    "docH": 3084
+  },
+  {
+    "view": "atlas",
+    "task": "read what the data says",
+    "w": 1024,
+    "h": 900,
+    "chromeH": 51,
+    "chromePct": 6,
+    "chromeBands": [
+      "header.hdr 51px @0 z20",
+      "nav.atlas-tabs 66px @168 z5"
+    ],
+    "scrolledChromeH": 51,
+    "scrolledChromePct": 6,
+    "scrolledBands": [
+      "header.hdr 51px @0 z20",
+      "nav.atlas-tabs 66px @51 z5"
+    ],
+    "occluded": [],
+    "firstAction": {
+      "y": 0,
+      "sel": "a.brand",
+      "text": "one³"
+    },
+    "firstActionVisible": true,
+    "h1": {
+      "text": "The whole registry as one package.",
+      "fs": 36.864
+    },
+    "largest": {
+      "fs": 36.864,
+      "text": "The whole registry as one pack"
+    },
+    "peers": 2,
+    "sideways": false,
+    "docH": 2030
+  },
+  {
+    "view": "atlas",
+    "task": "read what the data says",
+    "w": 1440,
+    "h": 900,
+    "chromeH": 51,
+    "chromePct": 6,
+    "chromeBands": [
+      "header.hdr 51px @0 z20",
+      "nav.atlas-tabs 45px @174 z5"
+    ],
+    "scrolledChromeH": 51,
+    "scrolledChromePct": 6,
+    "scrolledBands": [
+      "header.hdr 51px @0 z20",
+      "nav.atlas-tabs 45px @51 z5"
+    ],
+    "occluded": [],
+    "firstAction": {
+      "y": 0,
+      "sel": "a.brand",
+      "text": "one³"
+    },
+    "firstActionVisible": true,
+    "h1": {
+      "text": "The whole registry as one package.",
+      "fs": 41.6
+    },
+    "largest": {
+      "fs": 41.6,
+      "text": "The whole registry as one pack"
+    },
+    "peers": 2,
+    "sideways": false,
+    "docH": 1810
+  },
+  {
+    "view": "province",
+    "task": "read one province whole",
+    "w": 390,
+    "h": 844,
+    "chromeH": 51,
+    "chromePct": 6,
+    "chromeBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "scrolledChromeH": 51,
+    "scrolledChromePct": 6,
+    "scrolledBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "occluded": [],
+    "firstAction": {
+      "y": 0,
+      "sel": "a.brand",
+      "text": "one³"
+    },
+    "firstActionVisible": true,
+    "h1": {
+      "text": "Chiang Maiเชียงใหม่",
+      "fs": 32
+    },
+    "largest": {
+      "fs": 32,
+      "text": "Chiang Mai"
+    },
+    "peers": 1,
+    "sideways": false,
+    "docH": 10440
+  },
+  {
+    "view": "province",
+    "task": "read one province whole",
+    "w": 1024,
+    "h": 900,
+    "chromeH": 51,
+    "chromePct": 6,
+    "chromeBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "scrolledChromeH": 51,
+    "scrolledChromePct": 6,
+    "scrolledBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "occluded": [],
+    "firstAction": {
+      "y": 0,
+      "sel": "a.brand",
+      "text": "one³"
+    },
+    "firstActionVisible": true,
+    "h1": {
+      "text": "Chiang Maiเชียงใหม่",
+      "fs": 36.864
+    },
+    "largest": {
+      "fs": 36.864,
+      "text": "Chiang Mai"
+    },
+    "peers": 1,
+    "sideways": false,
+    "docH": 8609
+  },
+  {
+    "view": "province",
+    "task": "read one province whole",
+    "w": 1440,
+    "h": 900,
+    "chromeH": 51,
+    "chromePct": 6,
+    "chromeBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "scrolledChromeH": 51,
+    "scrolledChromePct": 6,
+    "scrolledBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "occluded": [],
+    "firstAction": {
+      "y": 0,
+      "sel": "a.brand",
+      "text": "one³"
+    },
+    "firstActionVisible": true,
+    "h1": {
+      "text": "Chiang Maiเชียงใหม่",
+      "fs": 41.6
+    },
+    "largest": {
+      "fs": 41.6,
+      "text": "Chiang Mai"
+    },
+    "peers": 1,
+    "sideways": false,
+    "docH": 8237
+  },
+  {
+    "view": "matchmaker",
+    "task": "see where the supply is and where the money already is",
+    "w": 390,
+    "h": 844,
+    "chromeH": 51,
+    "chromePct": 6,
+    "chromeBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "scrolledChromeH": 51,
+    "scrolledChromePct": 6,
+    "scrolledBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "occluded": [],
+    "firstAction": {
+      "y": 0,
+      "sel": "a.brand",
+      "text": "one³"
+    },
+    "firstActionVisible": true,
+    "h1": {
+      "text": "Where the supply is, where the money already i",
+      "fs": 32
+    },
+    "largest": {
+      "fs": 32,
+      "text": "Where the supply is, where the"
+    },
+    "peers": 1,
+    "sideways": false,
+    "docH": 7091
+  },
+  {
+    "view": "matchmaker",
+    "task": "see where the supply is and where the money already is",
+    "w": 1024,
+    "h": 900,
+    "chromeH": 51,
+    "chromePct": 6,
+    "chromeBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "scrolledChromeH": 51,
+    "scrolledChromePct": 6,
+    "scrolledBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "occluded": [],
+    "firstAction": {
+      "y": 0,
+      "sel": "a.brand",
+      "text": "one³"
+    },
+    "firstActionVisible": true,
+    "h1": {
+      "text": "Where the supply is, where the money already i",
+      "fs": 36.864
+    },
+    "largest": {
+      "fs": 36.864,
+      "text": "Where the supply is, where the"
+    },
+    "peers": 1,
+    "sideways": false,
+    "docH": 3955
+  },
+  {
+    "view": "matchmaker",
+    "task": "see where the supply is and where the money already is",
+    "w": 1440,
+    "h": 900,
+    "chromeH": 51,
+    "chromePct": 6,
+    "chromeBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "scrolledChromeH": 51,
+    "scrolledChromePct": 6,
+    "scrolledBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "occluded": [],
+    "firstAction": {
+      "y": 0,
+      "sel": "a.brand",
+      "text": "one³"
+    },
+    "firstActionVisible": true,
+    "h1": {
+      "text": "Where the supply is, where the money already i",
+      "fs": 41.6
+    },
+    "largest": {
+      "fs": 41.6,
+      "text": "Where the supply is, where the"
+    },
+    "peers": 1,
+    "sideways": false,
+    "docH": 3360
+  },
+  {
+    "view": "briefs",
+    "task": "get a forwardable brief for one sector",
+    "w": 390,
+    "h": 844,
+    "chromeH": 51,
+    "chromePct": 6,
+    "chromeBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "scrolledChromeH": 51,
+    "scrolledChromePct": 6,
+    "scrolledBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "occluded": [],
+    "firstAction": {
+      "y": 0,
+      "sel": "a.brand",
+      "text": "one³"
+    },
+    "firstActionVisible": true,
+    "h1": {
+      "text": "Six forwardable cards.",
+      "fs": 32
+    },
+    "largest": {
+      "fs": 32,
+      "text": "Six forwardable cards."
+    },
+    "peers": 1,
+    "sideways": false,
+    "docH": 5548
+  },
+  {
+    "view": "briefs",
+    "task": "get a forwardable brief for one sector",
+    "w": 1024,
+    "h": 900,
+    "chromeH": 51,
+    "chromePct": 6,
+    "chromeBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "scrolledChromeH": 51,
+    "scrolledChromePct": 6,
+    "scrolledBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "occluded": [],
+    "firstAction": {
+      "y": 0,
+      "sel": "a.brand",
+      "text": "one³"
+    },
+    "firstActionVisible": true,
+    "h1": {
+      "text": "Six forwardable cards.",
+      "fs": 36.864
+    },
+    "largest": {
+      "fs": 36.864,
+      "text": "Six forwardable cards."
+    },
+    "peers": 1,
+    "sideways": false,
+    "docH": 3185
+  },
+  {
+    "view": "briefs",
+    "task": "get a forwardable brief for one sector",
+    "w": 1440,
+    "h": 900,
+    "chromeH": 51,
+    "chromePct": 6,
+    "chromeBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "scrolledChromeH": 51,
+    "scrolledChromePct": 6,
+    "scrolledBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "occluded": [],
+    "firstAction": {
+      "y": 0,
+      "sel": "a.brand",
+      "text": "one³"
+    },
+    "firstActionVisible": true,
+    "h1": {
+      "text": "Six forwardable cards.",
+      "fs": 41.6
+    },
+    "largest": {
+      "fs": 41.6,
+      "text": "Six forwardable cards."
+    },
+    "peers": 1,
+    "sideways": false,
+    "docH": 2981
+  },
+  {
+    "view": "tides",
+    "task": "see where a category is moving and where it is stalling",
+    "w": 390,
+    "h": 844,
+    "chromeH": 51,
+    "chromePct": 6,
+    "chromeBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "scrolledChromeH": 51,
+    "scrolledChromePct": 6,
+    "scrolledBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "occluded": [],
+    "firstAction": {
+      "y": 0,
+      "sel": "a.brand",
+      "text": "one³"
+    },
+    "firstActionVisible": true,
+    "h1": {
+      "text": "Where is your category moving — and where is i",
+      "fs": 32
+    },
+    "largest": {
+      "fs": 32,
+      "text": "Where is your category moving "
+    },
+    "peers": 1,
+    "sideways": false,
+    "docH": 1574
+  },
+  {
+    "view": "tides",
+    "task": "see where a category is moving and where it is stalling",
+    "w": 1024,
+    "h": 900,
+    "chromeH": 51,
+    "chromePct": 6,
+    "chromeBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "scrolledChromeH": 51,
+    "scrolledChromePct": 6,
+    "scrolledBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "occluded": [],
+    "firstAction": {
+      "y": 0,
+      "sel": "a.brand",
+      "text": "one³"
+    },
+    "firstActionVisible": true,
+    "h1": {
+      "text": "Where is your category moving — and where is i",
+      "fs": 36.864
+    },
+    "largest": {
+      "fs": 36.864,
+      "text": "Where is your category moving "
+    },
+    "peers": 1,
+    "sideways": false,
+    "docH": 1124
+  },
+  {
+    "view": "tides",
+    "task": "see where a category is moving and where it is stalling",
+    "w": 1440,
+    "h": 900,
+    "chromeH": 51,
+    "chromePct": 6,
+    "chromeBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "scrolledChromeH": 51,
+    "scrolledChromePct": 6,
+    "scrolledBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "occluded": [],
+    "firstAction": {
+      "y": 0,
+      "sel": "a.brand",
+      "text": "one³"
+    },
+    "firstActionVisible": true,
+    "h1": {
+      "text": "Where is your category moving — and where is i",
+      "fs": 41.6
+    },
+    "largest": {
+      "fs": 41.6,
+      "text": "Where is your category moving "
+    },
+    "peers": 1,
+    "sideways": false,
+    "docH": 985
+  },
+  {
+    "view": "champions",
+    "task": "start from the buyer's list",
+    "w": 390,
+    "h": 844,
+    "chromeH": 51,
+    "chromePct": 6,
+    "chromeBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "scrolledChromeH": 51,
+    "scrolledChromePct": 6,
+    "scrolledBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "occluded": [],
+    "firstAction": {
+      "y": 0,
+      "sel": "a.brand",
+      "text": "one³"
+    },
+    "firstActionVisible": true,
+    "h1": {
+      "text": "The buyer's starting list.",
+      "fs": 32
+    },
+    "largest": {
+      "fs": 32,
+      "text": "The buyer's starting list."
+    },
+    "peers": 1,
+    "sideways": false,
+    "docH": 26319
+  },
+  {
+    "view": "champions",
+    "task": "start from the buyer's list",
+    "w": 1024,
+    "h": 900,
+    "chromeH": 51,
+    "chromePct": 6,
+    "chromeBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "scrolledChromeH": 51,
+    "scrolledChromePct": 6,
+    "scrolledBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "occluded": [],
+    "firstAction": {
+      "y": 0,
+      "sel": "a.brand",
+      "text": "one³"
+    },
+    "firstActionVisible": true,
+    "h1": {
+      "text": "The buyer's starting list.",
+      "fs": 36.864
+    },
+    "largest": {
+      "fs": 36.864,
+      "text": "The buyer's starting list."
+    },
+    "peers": 1,
+    "sideways": false,
+    "docH": 12719
+  },
+  {
+    "view": "champions",
+    "task": "start from the buyer's list",
+    "w": 1440,
+    "h": 900,
+    "chromeH": 51,
+    "chromePct": 6,
+    "chromeBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "scrolledChromeH": 51,
+    "scrolledChromePct": 6,
+    "scrolledBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "occluded": [],
+    "firstAction": {
+      "y": 0,
+      "sel": "a.brand",
+      "text": "one³"
+    },
+    "firstActionVisible": true,
+    "h1": {
+      "text": "The buyer's starting list.",
+      "fs": 41.6
+    },
+    "largest": {
+      "fs": 41.6,
+      "text": "The buyer's starting list."
+    },
+    "peers": 1,
+    "sideways": false,
+    "docH": 8253
+  },
+  {
+    "view": "story",
+    "task": "read how the registry came to be",
+    "w": 390,
+    "h": 844,
+    "chromeH": 51,
+    "chromePct": 6,
+    "chromeBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "scrolledChromeH": 51,
+    "scrolledChromePct": 6,
+    "scrolledBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "occluded": [],
+    "firstAction": {
+      "y": 0,
+      "sel": "a.brand",
+      "text": "one³"
+    },
+    "firstActionVisible": true,
+    "h1": {
+      "text": "The map, the money, and the names no one can r",
+      "fs": 32
+    },
+    "largest": {
+      "fs": 32,
+      "text": "The map, the money, and the na"
+    },
+    "peers": 1,
+    "sideways": false,
+    "docH": 7988
+  },
+  {
+    "view": "story",
+    "task": "read how the registry came to be",
+    "w": 1024,
+    "h": 900,
+    "chromeH": 51,
+    "chromePct": 6,
+    "chromeBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "scrolledChromeH": 51,
+    "scrolledChromePct": 6,
+    "scrolledBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "occluded": [],
+    "firstAction": {
+      "y": 0,
+      "sel": "a.brand",
+      "text": "one³"
+    },
+    "firstActionVisible": true,
+    "h1": {
+      "text": "The map, the money, and the names no one can r",
+      "fs": 36.864
+    },
+    "largest": {
+      "fs": 36.864,
+      "text": "The map, the money, and the na"
+    },
+    "peers": 1,
+    "sideways": false,
+    "docH": 4569
+  },
+  {
+    "view": "story",
+    "task": "read how the registry came to be",
+    "w": 1440,
+    "h": 900,
+    "chromeH": 51,
+    "chromePct": 6,
+    "chromeBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "scrolledChromeH": 51,
+    "scrolledChromePct": 6,
+    "scrolledBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "occluded": [],
+    "firstAction": {
+      "y": 0,
+      "sel": "a.brand",
+      "text": "one³"
+    },
+    "firstActionVisible": true,
+    "h1": {
+      "text": "The map, the money, and the names no one can r",
+      "fs": 41.6
+    },
+    "largest": {
+      "fs": 41.6,
+      "text": "The map, the money, and the na"
+    },
+    "peers": 1,
+    "sideways": false,
+    "docH": 4223
+  },
+  {
+    "view": "history",
+    "task": "read the arc of the seed, the boom and the silence",
+    "w": 390,
+    "h": 844,
+    "chromeH": 51,
+    "chromePct": 6,
+    "chromeBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "scrolledChromeH": 51,
+    "scrolledChromePct": 6,
+    "scrolledBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "occluded": [],
+    "firstAction": {
+      "y": 0,
+      "sel": "a.brand",
+      "text": "one³"
+    },
+    "firstActionVisible": true,
+    "h1": {
+      "text": "The seed, the boom, the silence, the platform.",
+      "fs": 32
+    },
+    "largest": {
+      "fs": 32,
+      "text": "The seed, the boom, the silenc"
+    },
+    "peers": 1,
+    "sideways": false,
+    "docH": 11533
+  },
+  {
+    "view": "history",
+    "task": "read the arc of the seed, the boom and the silence",
+    "w": 1024,
+    "h": 900,
+    "chromeH": 51,
+    "chromePct": 6,
+    "chromeBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "scrolledChromeH": 51,
+    "scrolledChromePct": 6,
+    "scrolledBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "occluded": [],
+    "firstAction": {
+      "y": 0,
+      "sel": "a.brand",
+      "text": "one³"
+    },
+    "firstActionVisible": true,
+    "h1": {
+      "text": "The seed, the boom, the silence, the platform.",
+      "fs": 36.864
+    },
+    "largest": {
+      "fs": 36.864,
+      "text": "The seed, the boom, the silenc"
+    },
+    "peers": 1,
+    "sideways": false,
+    "docH": 7967
+  },
+  {
+    "view": "history",
+    "task": "read the arc of the seed, the boom and the silence",
+    "w": 1440,
+    "h": 900,
+    "chromeH": 51,
+    "chromePct": 6,
+    "chromeBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "scrolledChromeH": 51,
+    "scrolledChromePct": 6,
+    "scrolledBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "occluded": [],
+    "firstAction": {
+      "y": 0,
+      "sel": "a.brand",
+      "text": "one³"
+    },
+    "firstActionVisible": true,
+    "h1": {
+      "text": "The seed, the boom, the silence, the platform.",
+      "fs": 41.6
+    },
+    "largest": {
+      "fs": 41.6,
+      "text": "The seed, the boom, the silenc"
+    },
+    "peers": 1,
+    "sideways": false,
+    "docH": 7827
+  },
+  {
+    "view": "critic",
+    "task": "read the criticism of the programme, and what the record settles",
+    "w": 390,
+    "h": 844,
+    "chromeH": 51,
+    "chromePct": 6,
+    "chromeBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "scrolledChromeH": 51,
+    "scrolledChromePct": 6,
+    "scrolledBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "occluded": [],
+    "firstAction": {
+      "y": 0,
+      "sel": "a.brand",
+      "text": "one³"
+    },
+    "firstActionVisible": true,
+    "h1": {
+      "text": "What the record says about OTOP.",
+      "fs": 32
+    },
+    "largest": {
+      "fs": 32,
+      "text": "What the record says about OTO"
+    },
+    "peers": 1,
+    "sideways": false,
+    "docH": 5658
+  },
+  {
+    "view": "critic",
+    "task": "read the criticism of the programme, and what the record settles",
+    "w": 1024,
+    "h": 900,
+    "chromeH": 51,
+    "chromePct": 6,
+    "chromeBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "scrolledChromeH": 51,
+    "scrolledChromePct": 6,
+    "scrolledBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "occluded": [],
+    "firstAction": {
+      "y": 0,
+      "sel": "a.brand",
+      "text": "one³"
+    },
+    "firstActionVisible": true,
+    "h1": {
+      "text": "What the record says about OTOP.",
+      "fs": 36.864
+    },
+    "largest": {
+      "fs": 36.864,
+      "text": "What the record says about OTO"
+    },
+    "peers": 1,
+    "sideways": false,
+    "docH": 3347
+  },
+  {
+    "view": "critic",
+    "task": "read the criticism of the programme, and what the record settles",
+    "w": 1440,
+    "h": 900,
+    "chromeH": 51,
+    "chromePct": 6,
+    "chromeBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "scrolledChromeH": 51,
+    "scrolledChromePct": 6,
+    "scrolledBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "occluded": [],
+    "firstAction": {
+      "y": 0,
+      "sel": "a.brand",
+      "text": "one³"
+    },
+    "firstActionVisible": true,
+    "h1": {
+      "text": "What the record says about OTOP.",
+      "fs": 41.6
+    },
+    "largest": {
+      "fs": 41.6,
+      "text": "What the record says about OTO"
+    },
+    "peers": 1,
+    "sideways": false,
+    "docH": 3120
+  },
+  {
+    "view": "crossrefs",
+    "task": "see OTOP against the country it sits in",
+    "w": 390,
+    "h": 844,
+    "chromeH": 51,
+    "chromePct": 6,
+    "chromeBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "scrolledChromeH": 51,
+    "scrolledChromePct": 6,
+    "scrolledBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "occluded": [],
+    "firstAction": {
+      "y": 0,
+      "sel": "a.brand",
+      "text": "one³"
+    },
+    "firstActionVisible": true,
+    "h1": {
+      "text": "OTOP against the country it sits in.",
+      "fs": 32
+    },
+    "largest": {
+      "fs": 32,
+      "text": "OTOP against the country it si"
+    },
+    "peers": 1,
+    "sideways": false,
+    "docH": 4848
+  },
+  {
+    "view": "crossrefs",
+    "task": "see OTOP against the country it sits in",
+    "w": 1024,
+    "h": 900,
+    "chromeH": 51,
+    "chromePct": 6,
+    "chromeBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "scrolledChromeH": 51,
+    "scrolledChromePct": 6,
+    "scrolledBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "occluded": [],
+    "firstAction": {
+      "y": 0,
+      "sel": "a.brand",
+      "text": "one³"
+    },
+    "firstActionVisible": true,
+    "h1": {
+      "text": "OTOP against the country it sits in.",
+      "fs": 36.864
+    },
+    "largest": {
+      "fs": 36.864,
+      "text": "OTOP against the country it si"
+    },
+    "peers": 1,
+    "sideways": false,
+    "docH": 2975
+  },
+  {
+    "view": "crossrefs",
+    "task": "see OTOP against the country it sits in",
+    "w": 1440,
+    "h": 900,
+    "chromeH": 51,
+    "chromePct": 6,
+    "chromeBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "scrolledChromeH": 51,
+    "scrolledChromePct": 6,
+    "scrolledBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "occluded": [],
+    "firstAction": {
+      "y": 0,
+      "sel": "a.brand",
+      "text": "one³"
+    },
+    "firstActionVisible": true,
+    "h1": {
+      "text": "OTOP against the country it sits in.",
+      "fs": 41.6
+    },
+    "largest": {
+      "fs": 41.6,
+      "text": "OTOP against the country it si"
+    },
+    "peers": 1,
+    "sideways": false,
+    "docH": 2820
+  },
+  {
+    "view": "bank",
+    "task": "look up a dataset",
+    "w": 390,
+    "h": 844,
+    "chromeH": 51,
+    "chromePct": 6,
+    "chromeBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "scrolledChromeH": 51,
+    "scrolledChromePct": 6,
+    "scrolledBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "occluded": [],
+    "firstAction": {
+      "y": 0,
+      "sel": "a.brand",
+      "text": "one³"
+    },
+    "firstActionVisible": true,
+    "h1": {
+      "text": "Every dataset the portal returned.",
+      "fs": 32
+    },
+    "largest": {
+      "fs": 32,
+      "text": "Every dataset the portal retur"
+    },
+    "peers": 1,
+    "sideways": false,
+    "docH": 17354
+  },
+  {
+    "view": "bank",
+    "task": "look up a dataset",
+    "w": 1024,
+    "h": 900,
+    "chromeH": 51,
+    "chromePct": 6,
+    "chromeBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "scrolledChromeH": 51,
+    "scrolledChromePct": 6,
+    "scrolledBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "occluded": [],
+    "firstAction": {
+      "y": 0,
+      "sel": "a.brand",
+      "text": "one³"
+    },
+    "firstActionVisible": true,
+    "h1": {
+      "text": "Every dataset the portal returned.",
+      "fs": 36.864
+    },
+    "largest": {
+      "fs": 36.864,
+      "text": "Every dataset the portal retur"
+    },
+    "peers": 1,
+    "sideways": false,
+    "docH": 9750
+  },
+  {
+    "view": "bank",
+    "task": "look up a dataset",
+    "w": 1440,
+    "h": 900,
+    "chromeH": 51,
+    "chromePct": 6,
+    "chromeBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "scrolledChromeH": 51,
+    "scrolledChromePct": 6,
+    "scrolledBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "occluded": [],
+    "firstAction": {
+      "y": 0,
+      "sel": "a.brand",
+      "text": "one³"
+    },
+    "firstActionVisible": true,
+    "h1": {
+      "text": "Every dataset the portal returned.",
+      "fs": 41.6
+    },
+    "largest": {
+      "fs": 41.6,
+      "text": "Every dataset the portal retur"
+    },
+    "peers": 1,
+    "sideways": false,
+    "docH": 9357
+  },
+  {
+    "view": "method",
+    "task": "understand what the numbers mean",
+    "w": 390,
+    "h": 844,
+    "chromeH": 51,
+    "chromePct": 6,
+    "chromeBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "scrolledChromeH": 51,
+    "scrolledChromePct": 6,
+    "scrolledBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "occluded": [],
+    "firstAction": {
+      "y": 0,
+      "sel": "a.brand",
+      "text": "one³"
+    },
+    "firstActionVisible": true,
+    "h1": {
+      "text": "What these numbers are, and are not.",
+      "fs": 32
+    },
+    "largest": {
+      "fs": 32,
+      "text": "What these numbers are, and ar"
+    },
+    "peers": 1,
+    "sideways": false,
+    "docH": 3095
+  },
+  {
+    "view": "method",
+    "task": "understand what the numbers mean",
+    "w": 1024,
+    "h": 900,
+    "chromeH": 51,
+    "chromePct": 6,
+    "chromeBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "scrolledChromeH": 51,
+    "scrolledChromePct": 6,
+    "scrolledBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "occluded": [],
+    "firstAction": {
+      "y": 0,
+      "sel": "a.brand",
+      "text": "one³"
+    },
+    "firstActionVisible": true,
+    "h1": {
+      "text": "What these numbers are, and are not.",
+      "fs": 36.864
+    },
+    "largest": {
+      "fs": 36.864,
+      "text": "What these numbers are, and ar"
+    },
+    "peers": 1,
+    "sideways": false,
+    "docH": 1750
+  },
+  {
+    "view": "method",
+    "task": "understand what the numbers mean",
+    "w": 1440,
+    "h": 900,
+    "chromeH": 51,
+    "chromePct": 6,
+    "chromeBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "scrolledChromeH": 51,
+    "scrolledChromePct": 6,
+    "scrolledBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "occluded": [],
+    "firstAction": {
+      "y": 0,
+      "sel": "a.brand",
+      "text": "one³"
+    },
+    "firstActionVisible": true,
+    "h1": {
+      "text": "What these numbers are, and are not.",
+      "fs": 41.6
+    },
+    "largest": {
+      "fs": 41.6,
+      "text": "What these numbers are, and ar"
+    },
+    "peers": 1,
+    "sideways": false,
+    "docH": 1601
+  },
+  {
+    "view": "softpower",
+    "task": "measure Thailand's soft power on the supply side",
+    "w": 390,
+    "h": 844,
+    "chromeH": 51,
+    "chromePct": 6,
+    "chromeBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "scrolledChromeH": 51,
+    "scrolledChromePct": 6,
+    "scrolledBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "occluded": [],
+    "firstAction": {
+      "y": 0,
+      "sel": "a.brand",
+      "text": "one³"
+    },
+    "firstActionVisible": true,
+    "h1": {
+      "text": "Thailand's soft power, measured on the supply ",
+      "fs": 32
+    },
+    "largest": {
+      "fs": 32,
+      "text": "Thailand's soft power, measure"
+    },
+    "peers": 1,
+    "sideways": false,
+    "docH": 8830
+  },
+  {
+    "view": "softpower",
+    "task": "measure Thailand's soft power on the supply side",
+    "w": 1024,
+    "h": 900,
+    "chromeH": 51,
+    "chromePct": 6,
+    "chromeBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "scrolledChromeH": 51,
+    "scrolledChromePct": 6,
+    "scrolledBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "occluded": [],
+    "firstAction": {
+      "y": 0,
+      "sel": "a.brand",
+      "text": "one³"
+    },
+    "firstActionVisible": true,
+    "h1": {
+      "text": "Thailand's soft power, measured on the supply ",
+      "fs": 36.864
+    },
+    "largest": {
+      "fs": 36.864,
+      "text": "Thailand's soft power, measure"
+    },
+    "peers": 1,
+    "sideways": false,
+    "docH": 5674
+  },
+  {
+    "view": "softpower",
+    "task": "measure Thailand's soft power on the supply side",
+    "w": 1440,
+    "h": 900,
+    "chromeH": 51,
+    "chromePct": 6,
+    "chromeBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "scrolledChromeH": 51,
+    "scrolledChromePct": 6,
+    "scrolledBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "occluded": [],
+    "firstAction": {
+      "y": 0,
+      "sel": "a.brand",
+      "text": "one³"
+    },
+    "firstActionVisible": true,
+    "h1": {
+      "text": "Thailand's soft power, measured on the supply ",
+      "fs": 41.6
+    },
+    "largest": {
+      "fs": 41.6,
+      "text": "Thailand's soft power, measure"
+    },
+    "peers": 1,
+    "sideways": false,
+    "docH": 5291
+  }
+]

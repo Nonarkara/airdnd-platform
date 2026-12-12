@@ -1,7 +1,21 @@
+// The Supabase SECRET key bypasses the row-level security of the public API:
+// it is the service-role credential for the whole project. It is read from
+// the environment — it used to be written into this file, which meant it was
+// in every clone of a repository that is now public — and the script refuses
+// to run without it rather than quietly reading nothing.
+require('dotenv').config();
+
 
 const { createClient } = require('@supabase/supabase-js');
 const supabaseUrl = 'https://fehdtfncbutesgadjsxp.supabase.co';
-const supabaseKey = 'sb_secret_pRiy7j_zMJUtg9RT4UqhFA_SDYU4OuH';
+const supabaseKey = process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY;
+if (!supabaseKey) {
+  console.error(
+    'No Supabase secret key. Set SUPABASE_SECRET_KEY (or SUPABASE_SERVICE_ROLE_KEY)\n'
+      + 'in the environment or in .env — the script will not run without it.'
+  );
+  process.exit(1);
+}
 const supabase = createClient(supabaseUrl, supabaseKey);
 
 async function deepAnalyze() {
