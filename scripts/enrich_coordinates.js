@@ -1,17 +1,8 @@
-import { initializeApp } from 'firebase/app';
-import { getFirestore, collection, getDocs, doc, updateDoc } from 'firebase/firestore';
+import 'dotenv/config';
 
-const firebaseConfig = {
-  projectId: "sub-i-platform-v3",
-  appId: "1:190320143184:web:3ee20b36c95e0e856f5a55",
-  storageBucket: "sub-i-platform-v3.firebasestorage.app",
-  apiKey: "AIzaSyDeleUD1kuPIY4ibNhHMOHQ08QhLGnp7NI",
-  authDomain: "sub-i-platform-v3.firebaseapp.com",
-  messagingSenderId: "190320143184"
-};
+import { firestore, readAll } from './lib/firestore-admin.js';
 
-const app = initializeApp(firebaseConfig);
-const db = getFirestore(app);
+const db = firestore();
 
 // Base coordinates for common locations
 const BASE_COORDS = {
@@ -33,15 +24,14 @@ function getRandomJitter() {
 
 async function enrichCoordinates() {
   console.log("Fetching companions from Firestore...");
-  const snapshot = await getDocs(collection(db, 'companions'));
-  const docs = snapshot.docs;
+  const docs = await readAll(db.collection('companions'));
   
   console.log(`Found ${docs.length} documents. Processing...`);
 
   let updatedCount = 0;
 
   for (const document of docs) {
-    const data = document.data();
+    const data = document.data;
     
     // Only update if missing valid coordinates
     if (!data.lat || !data.lng || data.lat === 0 || data.lng === 0) {
@@ -56,7 +46,7 @@ async function enrichCoordinates() {
       const newLng = base.lng + getRandomJitter();
 
       try {
-        await updateDoc(doc(db, 'companions', document.id), {
+        await db.doc('companions/' + document.id).update({
           lat: newLat,
           lng: newLng
         });

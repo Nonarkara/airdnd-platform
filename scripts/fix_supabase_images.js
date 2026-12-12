@@ -1,19 +1,10 @@
+import 'dotenv/config';
+
+import { firestore } from './lib/firestore-admin.js';
 import fs from 'fs';
 import path from 'path';
-import { initializeApp } from 'firebase/app';
-import { getFirestore, doc, updateDoc } from 'firebase/firestore';
 
-const firebaseConfig = {
-  projectId: "sub-i-platform-v3",
-  appId: "1:190320143184:web:3ee20b36c95e0e856f5a55",
-  storageBucket: "sub-i-platform-v3.firebasestorage.app",
-  apiKey: "AIzaSyDeleUD1kuPIY4ibNhHMOHQ08QhLGnp7NI",
-  authDomain: "sub-i-platform-v3.firebaseapp.com",
-  messagingSenderId: "190320143184"
-};
-
-const app = initializeApp(firebaseConfig);
-const db = getFirestore(app);
+const db = firestore();
 
 // 1. Read mockups folder to get all available mockup files
 const mockupsDir = 'public/mockups';
@@ -105,7 +96,7 @@ for (const item of data) {
     // Update Firestore
     try {
       const docId = String(item.id);
-      await updateDoc(doc(db, 'companions', docId), { imageUrl: newImageUrl });
+      await db.doc('companions/' + docId).update({ imageUrl: newImageUrl });
       console.log(`  Uploaded new imageUrl to Firestore for ID ${docId}`);
     } catch (err) {
       console.error(`  Failed to update Firestore document ${item.id}:`, err.message);

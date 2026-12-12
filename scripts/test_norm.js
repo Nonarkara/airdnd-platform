@@ -1,17 +1,8 @@
-import { initializeApp } from 'firebase/app';
-import { getFirestore, collection, getDocs } from 'firebase/firestore';
+import 'dotenv/config';
 
-const firebaseConfig = {
-  projectId: "sub-i-platform-v3",
-  appId: "1:190320143184:web:3ee20b36c95e0e856f5a55",
-  storageBucket: "sub-i-platform-v3.firebasestorage.app",
-  apiKey: "AIzaSyDeleUD1kuPIY4ibNhHMOHQ08QhLGnp7NI",
-  authDomain: "sub-i-platform-v3.firebaseapp.com",
-  messagingSenderId: "190320143184"
-};
+import { firestore, readAll } from './lib/firestore-admin.js';
 
-const app = initializeApp(firebaseConfig);
-const db = getFirestore(app);
+const db = firestore();
 
 const UNSAFE_VISUAL_TAGS = new Set([
   'Adult Entertainment',
@@ -71,8 +62,7 @@ function isListingMediaSafe(listing) {
 }
 
 async function test() {
-  const snapshot = await getDocs(collection(db, 'companions'));
-  const docs = snapshot.docs.map(d => d.data());
+  const docs = (await readAll(db.collection('companions'))).map(r => r.data);
   for (const doc of docs) {
     const safe = isListingMediaSafe(doc);
     const urls = getListingGalleryUrls(doc);

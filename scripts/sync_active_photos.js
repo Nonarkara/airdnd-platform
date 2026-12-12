@@ -1,19 +1,10 @@
+import 'dotenv/config';
+
+import { firestore, readAll } from './lib/firestore-admin.js';
 import fs from 'fs';
 import path from 'path';
-import { initializeApp } from 'firebase/app';
-import { getFirestore, collection, getDocs, updateDoc, doc } from 'firebase/firestore';
 
-const firebaseConfig = {
-  projectId: "sub-i-platform-v3",
-  appId: "1:190320143184:web:3ee20b36c95e0e856f5a55",
-  storageBucket: "sub-i-platform-v3.firebasestorage.app",
-  apiKey: "AIzaSyDeleUD1kuPIY4ibNhHMOHQ08QhLGnp7NI",
-  authDomain: "sub-i-platform-v3.firebaseapp.com",
-  messagingSenderId: "190320143184"
-};
-
-const app = initializeApp(firebaseConfig);
-const db = getFirestore(app);
+const db = firestore();
 
 const publicDir = path.join(process.cwd(), 'public');
 const imagesDir = path.join(publicDir, 'images');
@@ -39,11 +30,11 @@ function processUrl(url) {
 }
 
 async function run() {
-  const snapshot = await getDocs(collection(db, 'companions'));
+  const documents = await readAll(db.collection('companions'));
   let updatedCount = 0;
   
-  for (const document of snapshot.docs) {
-    const data = document.data();
+  for (const document of documents) {
+    const data = document.data;
     let changed = false;
     const updates = {};
     
@@ -67,7 +58,7 @@ async function run() {
     }
     
     if (changed) {
-      await updateDoc(doc(db, 'companions', document.id), updates);
+      await db.doc('companions/' + document.id).update(updates);
       updatedCount++;
     }
   }

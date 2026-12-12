@@ -13,25 +13,14 @@ const supabase = createClient(supabaseUrl, key, {
   auth: { persistSession: false },
 });
 
-import { initializeApp } from 'firebase/app';
-import { getFirestore, collection, getDocs } from 'firebase/firestore';
-
-const firebaseConfig = {
-  projectId: "sub-i-platform-v3",
-  appId: "1:190320143184:web:3ee20b36c95e0e856f5a55",
-  storageBucket: "sub-i-platform-v3.firebasestorage.app",
-  apiKey: "AIzaSyDeleUD1kuPIY4ibNhHMOHQ08QhLGnp7NI",
-  authDomain: "sub-i-platform-v3.firebaseapp.com",
-};
+import { firestore, readAll } from './lib/firestore-admin.js';
 
 let rawData = [];
 
 try {
   console.log('Fetching companions from Firestore...');
-  const app = initializeApp(firebaseConfig);
-  const db = getFirestore(app);
-  const snap = await getDocs(collection(db, 'companions'));
-  rawData = snap.docs.map(d => d.data());
+  const db = firestore();
+  rawData = (await readAll(db.collection('companions'))).map(r => r.data);
   console.log(`Pulled ${rawData.length} raw docs from Firestore`);
 } catch (fsErr) {
   console.warn(`Firestore pull failed (${fsErr.message}), falling back to Supabase...`);

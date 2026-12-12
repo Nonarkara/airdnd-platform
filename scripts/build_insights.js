@@ -22,17 +22,9 @@ const PUB = path.join(__dirname, '..', 'public');
 async function loadDocs() {
   const p = process.argv[2];
   if (p && fs.existsSync(p)) return JSON.parse(fs.readFileSync(p, 'utf8'));
-  const { initializeApp, getApps } = await import('firebase/app');
-  const { getFirestore, collection, getDocs } = await import('firebase/firestore');
-  const app = getApps()[0] || initializeApp({
-    projectId: 'sub-i-platform-v3',
-    appId: '1:190320143184:web:3ee20b36c95e0e856f5a55',
-    apiKey: 'AIzaSyDeleUD1kuPIY4ibNhHMOHQ08QhLGnp7NI',
-  });
-  const snap = await getDocs(collection(getFirestore(app), 'companions'));
-  const docs = [];
-  snap.forEach(d => docs.push(d.data()));
-  return docs;
+  const { firestore, readAll } = await import('./lib/firestore-admin.js');
+  const rows = await readAll(firestore().collection('companions'));
+  return rows.map(r => r.data);
 }
 
 const normPhone = p => String(p || '').replace(/\D/g, '');

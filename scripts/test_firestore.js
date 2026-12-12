@@ -1,23 +1,14 @@
-import { initializeApp } from 'firebase/app';
-import { getFirestore, collection, getDocs } from 'firebase/firestore';
+import 'dotenv/config';
 
-const firebaseConfig = {
-  projectId: "sub-i-platform-v3",
-  appId: "1:190320143184:web:3ee20b36c95e0e856f5a55",
-  storageBucket: "sub-i-platform-v3.firebasestorage.app",
-  apiKey: "AIzaSyDeleUD1kuPIY4ibNhHMOHQ08QhLGnp7NI",
-  authDomain: "sub-i-platform-v3.firebaseapp.com",
-  messagingSenderId: "190320143184"
-};
+import { firestore, readAll } from './lib/firestore-admin.js';
 
-const app = initializeApp(firebaseConfig);
-const db = getFirestore(app);
+const db = firestore();
 
 async function test() {
-  const snapshot = await getDocs(collection(db, 'companions'));
-  console.log('Total documents in companions collection:', snapshot.size);
-  if (snapshot.size > 0) {
-    const sample = snapshot.docs[0].data();
+  const rows = await readAll(db.collection('companions'));
+  console.log('Total documents in companions collection:', rows.length);
+  if (rows.length > 0) {
+    const sample = rows[0].data;
     console.log('Sample document keys:', Object.keys(sample));
     console.log('Sample document name:', sample.name);
     console.log('Sample document imageUrl:', sample.imageUrl || sample.image_url);
