@@ -222,3 +222,28 @@ Read at the start of every session. The same mistake never happens twice.
 - **What went wrong:** Find's idle row carried `find-row find-row-idle`. `.find-row-idle {display:block}` came first in the file, `.find-row {display:grid}` later with the same specificity, so the grid won and the sentence sat in the 68px grade column at every width.
 - **Correct behaviour:** a modifier that changes layout is written as the two-class selector (`.find-row.find-row-idle`), so it outranks the base regardless of where either sits.
 - **How to recognise:** a sentence wrapping one word per line inside a row that has fixed first columns.
+
+## 2026-12-12 · A public repository publishes its keys, and the rules are the control
+
+- **What went wrong:** the repository went public so that GitHub Actions could
+  never stop on a budget. Two credentials were in the source. The Supabase secret
+  key turned out to have been revoked before the repository was public — the
+  project's only key is a publishable one, while five sibling projects still list
+  a secret key, so the endpoint does report them; the project is `INACTIVE` and
+  its hostname no longer resolves. The Firebase Web key was live, and the Firestore
+  rules beside it said `allow read, write: if true` — so the key in a public
+  repository was a key that let anyone on the internet edit and delete twelve
+  thousand listings.
+- **Correct behaviour:** a key is a published string the moment the repository is
+  public; the control that follows is *what the key may do*, not where the key
+  is hidden. Rotate what can still be rotated, deny what must not be allowed, and
+  measure it: a create returns 403, a delete returns 403, nothing lands, a read
+  still returns 200. A fix with no probe is a hope.
+- **The trap:** the first falsifier returned 400, and it looked like the rules had
+  not bitten. The 400 was Firestore refusing a collection id starting with `__`
+  as reserved — the request never reached the rules engine. A probe that fails
+  for the wrong reason proves nothing: read the error, and make sure the probe
+  would have landed if the rule allowed it.
+- **How to recognise:** a project that was private until now, a key in the source,
+  and a rules file that says `if true`. Look at the rules before the key — the
+  key decides who can knock; the rules decide what is open once they are inside.
