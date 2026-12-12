@@ -1414,6 +1414,16 @@ a { color: inherit; }
   /* One filter group per row on a phone, each a register row of its own. */
   .mm-controls { grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
 }
+/* Three columns of filters fit only once a button can sit beside another.
+   From 901px the summary takes the right-hand column and the groups were
+   split at once: the chip track fell to about 130px, every button dropped
+   onto its own line, and the short groups — Reach, two buttons — left
+   about fifty pixels more empty than the row was built for. 1250px is
+   where two buttons share a line again. Until then the groups stack, one
+   register row each, and the chips use the column. */
+@media (max-width: 1250px) {
+  .mm-controls { grid-template-columns: minmax(0, 1fr); }
+}
 .mm-row {
   display: grid; grid-template-columns: 2.5rem 1fr auto; gap: 0.75rem;
   border: 1px solid var(--rule-2, currentColor);
@@ -1425,6 +1435,13 @@ a { color: inherit; }
 .mm-tier-third  { background: transparent; }   /* the third tier is the page itself */
 .mm-row-rank { font: 700 var(--fs-l)/1 var(--font-mono, monospace); opacity: 0.6; }
 .mm-row-h { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: baseline; margin-bottom: 0.4rem; }
+/* Just above the phone row the six meters still wrap under the name, and
+   the 0.4rem under the heading was the line that pushed the empty space
+   under the rank past the recorded 110px row. The heading already sits on
+   the meters. 721px is the last width where that gap still costs the row. */
+@media (max-width: 721px) {
+  .mm-row-h { margin-bottom: 0; }
+}
 .mm-row-th { font: 600 var(--fs-l) var(--font-thai, inherit); }
 .mm-row-en { opacity: 0.85; }
 .mm-row-region { font-size: var(--fs-s); opacity: 0.6;  margin-left: auto; }
@@ -1746,6 +1763,12 @@ a { color: inherit; }
 .bf-gauge-th { font-family: var(--font-thai); font-size: var(--fs-s); color: var(--ink-3); }
 .bf-why { margin: 0 0 0.6rem; display: flex; flex-direction: column; gap: 0.35rem; }
 .bf-why-row { display: grid; grid-template-columns: 5.5rem 1fr; gap: 0.6rem; align-items: baseline; }
+/* On a phone the 5.5rem label sits beside a sentence that wraps to four
+   lines, and the label leaves the rest of that row empty. The label takes
+   the line above the sentence instead. */
+@media (max-width: 400px) {
+  .bf-why-row { grid-template-columns: minmax(0, 1fr); }
+}
 .bf-why-row dt { font-size: var(--fs-s);  color: var(--ink-3); margin: 0; }
 .bf-why-row dd { margin: 0; font-size: var(--fs-m); color: var(--ink); max-width: var(--read); }
 /* Two notes, not one sentence: the file it came from, and the caveat
