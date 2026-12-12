@@ -28,6 +28,11 @@ if ! mkdir "$LOCK" 2>/dev/null; then
 fi
 trap 'rm -rf "$LOCK"' EXIT
 
+# Every run past the rate limit reports to the watchdog, which alerts the
+# owner's Telegram on repeated failure, stale content or a silent intake.
+watch() { node "$REPO/scripts/ops_watch.mjs" --event "$1" ${2:+--detail "$2"} >> "$LOG_DIR/ops-watch.log" 2>&1; }
+fail() { log "$1"; watch fail "$1"; exit 1; }
+
 now=$(date +%s)
 last=$(cat "$STATE_DIR/last_deploy_epoch" 2>/dev/null || echo 0)
 if [ $((now - last)) -lt "$MIN_DEPLOY_INTERVAL" ]; then exit 0; fi
@@ -38,13 +43,18 @@ git clean -fdq -- public/data/place_photos 2>/dev/null
 before=$(git rev-parse HEAD)
 git fetch -q origin main && git merge -q --ff-only origin/main || log "warn: could not fast-forward to origin/main"
 after=$(git rev-parse HEAD)
-# Reinstall only when dependencies changed (npm ci is slow on this link).
-if [ ! -d node_modules ] || ! git diff --quiet "$before" "$after" -- package-lock.json; then
-  log "code changed ($before -> $after) — npm ci"
-  npm ci --no-audit --no-fund --ignore-scripts >/dev/null 2>&1 || { log "npm ci failed"; exit 1; }
+# Reinstall when dependencies changed, or when the install is incomplete:
+# Oct 2026 node_modules lost `dotenv` and `vite` and every run failed for 11
+# days. --include=dev because the build tools are devDependencies and a
+# NODE_ENV=production in the job's environment would otherwise skip them.
+install_ok() { node -e "require.resolve('dotenv');require.resolve('vite/package.json')" >/dev/null 2>&1; }
+if ! install_ok || ! git diff --quiet "$before" "$after" -- package-lock.json; then
+  log "dependencies changed or incomplete ($before -> $after) — npm ci"
+  npm ci --include=dev --no-audit --no-fund --ignore-scripts > "$LOG_DIR/publish-npm-ci.log" 2>&1 || fail "npm ci failed (see publish-npm-ci.log)"
+  install_ok || fail "npm ci finished but dotenv/vite are still missing (see publish-npm-ci.log)"
 fi
 
-node scripts/refresh_public_snapshot.js > "$LOG_DIR/publish-refresh.log" 2>&1 || { log "snapshot refresh failed (see publish-refresh.log)"; exit 1; }
+node scripts/refresh_public_snapshot.js > "$LOG_DIR/publish-refresh.log" 2>&1 || fail "snapshot refresh failed (see publish-refresh.log)"
 node scripts/refresh_feed_snapshot.js >> "$LOG_DIR/publish-refresh.log" 2>&1 || log "warn: feed refresh failed — keeping previous feed.json"
 if ! node scripts/build_place_photos.js >> "$LOG_DIR/publish-refresh.log" 2>&1 \
   || node -e "process.exit(require('./public/data/place_photos_index.json').meta?.degraded ? 0 : 1)"; then
@@ -55,20 +65,22 @@ fi
 
 content_hash=$( (cat public/data.json; node -e "const f=require('./public/feed.json');const g=require('./public/data/place_photos_index.json');delete g.meta.generatedAt;process.stdout.write(JSON.stringify([f,g]))" ) | shasum -a 256 | cut -d' ' -f1)
 if [ "$content_hash" = "$(cat "$STATE_DIR/last_content_hash" 2>/dev/null)" ] && [ "$before" = "$after" ]; then
+  watch unchanged
   exit 0
 fi
 latest=$(node -e "const d=require('./public/data.json');console.log(d.map(x=>x.postedAt||x.updatedAt||'').sort().pop())")
 log "new content (latest listing $latest) — publishing"
 
-node scripts/sync_media.js --prune-snapshots >> "$LOG_DIR/publish-media.log" 2>&1 || { log "media sync failed (see publish-media.log)"; exit 1; }
-npm run build > "$LOG_DIR/publish-build.log" 2>&1 || { log "build failed (see publish-build.log)"; exit 1; }
-node scripts/guard_no_supabase.js --dist >> "$LOG_DIR/publish-build.log" 2>&1 || { log "guard refused dist"; exit 1; }
+node scripts/sync_media.js --prune-snapshots >> "$LOG_DIR/publish-media.log" 2>&1 || fail "media sync failed (see publish-media.log)"
+npm run build > "$LOG_DIR/publish-build.log" 2>&1 || fail "build failed (see publish-build.log)"
+node scripts/guard_no_supabase.js --dist >> "$LOG_DIR/publish-build.log" 2>&1 || fail "guard refused dist"
 npx wrangler pages deploy dist --project-name sabaisabai-airdnd --branch main \
   --commit-hash "$after" --commit-message "auto snapshot $latest" >> "$LOG_DIR/publish-deploy.log" 2>&1 \
-  || { log "wrangler deploy failed (see publish-deploy.log)"; exit 1; }
+  || fail "wrangler deploy failed (see publish-deploy.log)"
 
 echo "$now" > "$STATE_DIR/last_deploy_epoch"
 echo "$content_hash" > "$STATE_DIR/last_content_hash"
 sleep 20
 live_latest=$(curl -s "$SITE_URL/data.json?ts=$now" | node -e "let s='';process.stdin.on('data',c=>s+=c).on('end',()=>{const d=JSON.parse(s);console.log(d.map(x=>x.postedAt||x.updatedAt||'').sort().pop())})")
 log "deployed · live latest listing $live_latest"
+watch ok
