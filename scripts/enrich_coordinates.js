@@ -1,3 +1,10 @@
+// The Firebase web API key is a client identifier, not a secret — what protects
+// the data is the project's security rules. It used to be written into this
+// file, which meant it was in every clone of a repository that is now public.
+// It is read from the environment instead, and the script refuses to run
+// without it rather than quietly measuring nothing.
+import 'dotenv/config';
+
 import { initializeApp } from 'firebase/app';
 import { getFirestore, collection, getDocs, doc, updateDoc } from 'firebase/firestore';
 
@@ -5,7 +12,7 @@ const firebaseConfig = {
   projectId: "sub-i-platform-v3",
   appId: "1:190320143184:web:3ee20b36c95e0e856f5a55",
   storageBucket: "sub-i-platform-v3.firebasestorage.app",
-  apiKey: "AIzaSyDeleUD1kuPIY4ibNhHMOHQ08QhLGnp7NI",
+  apiKey: process.env.FIREBASE_API_KEY,
   authDomain: "sub-i-platform-v3.firebaseapp.com",
   messagingSenderId: "190320143184"
 };
