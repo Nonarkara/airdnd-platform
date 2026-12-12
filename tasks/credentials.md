@@ -37,9 +37,11 @@ nothing.
 
 ## What the repository guarantees
 
-- No credential literal is committed. `git grep -E "(sb_secret_|AIza[0-9A-Za-z_-]{35})"` over
-  the working tree returns nothing; the two that were committed in history are the
-  Supabase secret key (revoked, above) and the Firebase web key (a client identifier).
+- No credential literal is committed. Searching the working tree for a Supabase
+  secret key, and for a Google API key (the literal `AIza` followed by 35
+  characters), returns nothing; the two that were committed in history are the
+  Supabase secret key (revoked, above) and the Firebase web key (a client
+  identifier).
 - `.env` is ignored, and every script reads its key from the environment and
   **refuses to run** without it, rather than quietly measuring nothing.
 - GitHub **push protection** and secret scanning are on for this repository.
