@@ -60,7 +60,7 @@ async function loadListing(env, host, id) {
 
 function buildListingMeta(listing, host) {
   const id = listing.id;
-  const ogUrl = `${host}/og/listing-${id}.png`;
+  const ogUrl = listing.isSafeImage === false ? null : `${host}/og/listing-${id}.png`;
   const name = (listing.name || '').trim();
   const city = (listing.city || 'Bangkok').trim();
   const desc = (listing.description || '').trim().slice(0, 200);

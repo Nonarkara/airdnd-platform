@@ -3,7 +3,7 @@ import path from 'path';
 import { createDataClient, closeDataClient } from './lib/local_db.js';
 import { rewriteMediaUrl } from '../src/lib/media.js';
 import dotenv from 'dotenv';
-import { canonicalizePublicListings, validatePublicListing } from '../src/lib/listing_contract.js';
+import { canonicalizePublicListings, publicListingPhotos, validatePublicListing } from '../src/lib/listing_contract.js';
 
 dotenv.config();
 
@@ -138,6 +138,14 @@ function getSnapshotFreshnessValue(listing) {
   return Number.isFinite(timestamp) ? timestamp : 0;
 }
 
+function projectDirectoryMedia(listing) {
+  const { imageUrl, allPhotoUrls } = publicListingPhotos(listing);
+  return {
+    imageUrl: deployablePhotoUrl(imageUrl),
+    allPhotoUrls: deployablePhotoUrls(allPhotoUrls).slice(0, PHOTOS_PER_LISTING),
+  };
+}
+
 const slimListings = publicListings.map((listing) => ({
   id: listing.id,
   canonicalKey: listing.canonicalKey,
@@ -150,11 +158,7 @@ const slimListings = publicListings.map((listing) => ({
   description: listing.description,
   tags: listing.tags,
   metrics: listing.metrics,
-  imageUrl: deployablePhotoUrl(listing.imageUrl),
-  // Newest 12 per listing — matches the published snapshot shape and keeps the
-  // airdnd-media Pages project far below its 20,000-file limit.
-  allPhotoUrls: deployablePhotoUrls(listing.allPhotoUrls).slice(0, PHOTOS_PER_LISTING),
-  drivePhotoUrls: (listing.drivePhotoUrls || []).map(rewriteMediaUrl),
+  ...projectDirectoryMedia(listing),
   rating: listing.rating,
   reviews: listing.reviews,
   updatedAt: listing.updatedAt,

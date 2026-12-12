@@ -12,6 +12,15 @@ export const DEFAULT_PUBLIC_LOCATION = 'Bangkok, Thailand';
 export function isFlaggedUnsafe(value) {
   return value === false || value === 0 || (typeof value === 'string' && /^(0|false|f|no)$/i.test(value.trim()));
 }
+// Used at the publication boundary. Private archive records keep the URLs
+// required to audit or review their media.
+export function publicListingPhotos(listing) {
+  if (isFlaggedUnsafe(listing?.isSafeImage) || isFlaggedUnsafe(listing?.is_safe_image)) {
+    return { imageUrl: null, allPhotoUrls: [] };
+  }
+  return { imageUrl: listing.imageUrl, allPhotoUrls: listing.allPhotoUrls };
+}
+
 export const DEFAULT_PUBLIC_IMAGE = '/mockups/109748.jpg';
 
 // Re-export from normalization utility for backward compatibility
