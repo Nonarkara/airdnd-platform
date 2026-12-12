@@ -1,5 +1,5 @@
 {
-  "builtAt": "2026-11-21T03:40:12.558Z",
+  "builtAt": "2026-12-12T05:41:01.473Z",
   "source": "data.go.th",
   "degraded": false,
   "reason": null,
@@ -22,7 +22,7 @@
     "certValid": 9552,
     "certExpired": 7559,
     "certUnknown": 124,
-    "certAsOf": "2026-11-21"
+    "certAsOf": "2026-12-12"
   },
   "geo": {
     "records": 154050,
