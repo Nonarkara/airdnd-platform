@@ -1,8 +1,8 @@
-// The Firebase web API key is a client identifier, not a secret — what protects
-// the data is the project's security rules. It used to be written into this
-// file, which meant it was in every clone of a repository that is now public.
-// It is read from the environment instead, and the script refuses to run
-// without it rather than quietly measuring nothing.
+// The database is closed to client keys, so this script authenticates as a
+// service account — an identity with a role, not a string the whole world can
+// read. The credential file is named by FIREBASE_ADMIN_CREDENTIALS and lives
+// outside the repository; without it the script fails loudly rather than
+// quietly measuring nothing.
 import 'dotenv/config';
 
 import fs from 'fs';
@@ -45,17 +45,10 @@ if (process.env.SNAPSHOT_FIRESTORE_DELTA !== '0') {
     return Number.isFinite(t) && t > max ? t : max;
   }, 0);
   try {
-    const { initializeApp } = await import('firebase/app');
-    const { getFirestore, collection, getDocs, query, where } = await import('firebase/firestore');
-    const app = initializeApp({
-      projectId: 'sub-i-platform-v3',
-      appId: '1:190320143184:web:3ee20b36c95e0e856f5a55',
-      apiKey: process.env.FIREBASE_API_KEY,
-      authDomain: 'sub-i-platform-v3.firebaseapp.com',
-    });
+    const { firestore, readAll } = await import('./lib/firestore-admin.js');
     const since = new Date(latestPg || 0).toISOString();
-    const snap = await getDocs(query(collection(getFirestore(app), 'companions'), where('postedAt', '>', since)));
-    const fresh = snap.docs.map((d) => ({ ...d.data(), id: d.data().id || d.id }));
+    const rows = await readAll(firestore().collection('companions').where('postedAt', '>', since));
+    const fresh = rows.map((r) => ({ ...r.data, id: r.data.id || r.id }));
     console.log(`Merged ${fresh.length} Firestore doc(s) posted after ${since}`);
     rawData = [...rawData, ...fresh];
   } catch (fsErr) {

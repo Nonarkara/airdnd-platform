@@ -247,3 +247,38 @@ Read at the start of every session. The same mistake never happens twice.
 - **How to recognise:** a project that was private until now, a key in the source,
   and a rules file that says `if true`. Look at the rules before the key — the
   key decides who can knock; the rules decide what is open once they are inside.
+
+## 2026-12-12 · The Admin SDK has no modular helpers — the call sites have to change
+
+- **What went wrong:** closing the database to client keys meant every script had
+  to move from the browser SDK to the Admin SDK, and the migration was done as an
+  import swap: `firebase/firestore` → `firebase-admin/firestore`. It failed at load
+  with *"does not provide an export named 'collection'"*. The Admin SDK exports the
+  classes — `getFirestore`, `Firestore`, `WriteBatch`, `DocumentReference` — and
+  not the functional helpers `collection()`, `doc()`, `getDocs()`, `setDoc()`,
+  `updateDoc()`, `writeBatch()`. Those are the *web* SDK's call style.
+- **Correct behaviour:** the Admin SDK is method style: `db.collection('x')`,
+  `db.doc('coll/id')`, `ref.set(data, { merge: true })`, `ref.update(data)`,
+  `db.batch()`, and `query.get()` in place of `getDocs(query)`. Sixteen call
+  sites changed. There was no shim and no compatibility layer: a shim that
+  re-creates the API of the SDK you are leaving is debt with a comment on it.
+- **How to recognise:** an import swap between two SDKs that look alike. Check
+  what the new package actually exports before assuming the names carry over.
+
+## 2026-12-12 · Quota exceeded is not a broken credential
+
+- **What went wrong:** the service account read the whole `companions` collection
+  — 14,473 documents — and came back `RESOURCE_EXHAUSTED: Quota exceeded`. Read
+  beside a credential problem, that error says "your key is wrong". The key was
+  right: a one-document read worked, and so did a two-thousand-document read.
+  The project has a finite read budget, a full pass over this collection costs
+  14,473 reads, and after a few passes even a single-document read was refused.
+- **Correct behaviour:** page the read (500 documents a page, `startAfter` the
+  last document of the page before) and pace the pages; when the quota still
+  says no, wait and try again. And read the directory **once**: a snapshot
+  exists precisely so the directory is not read again. `readAll()` in
+  `scripts/lib/firestore-admin.js` does the first three.
+- **How to recognise:** an error whose name names a *quota*, on a path that
+  worked minutes earlier with fewer documents. Test the smallest possible
+  request before touching the credential — one document will tell you which of
+  the two it is.

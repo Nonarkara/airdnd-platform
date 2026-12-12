@@ -1,24 +1,13 @@
-// The Firebase web API key is a client identifier, not a secret — what protects
-// the data is the project's security rules. It used to be written into this
-// file, which meant it was in every clone of a repository that is now public.
-// It is read from the environment instead, and the script refuses to run
-// without it rather than quietly measuring nothing.
+// The database is closed to client keys, so this script authenticates as a
+// service account — an identity with a role, not a string the whole world can
+// read. The credential file is named by FIREBASE_ADMIN_CREDENTIALS and lives
+// outside the repository; without it the script fails loudly rather than
+// quietly measuring nothing.
 import 'dotenv/config';
 
-import { initializeApp } from 'firebase/app';
-import { getFirestore, collection, getDocs } from 'firebase/firestore';
+import { firestore, readAll } from './lib/firestore-admin.js';
 
-const firebaseConfig = {
-  projectId: "sub-i-platform-v3",
-  appId: "1:190320143184:web:3ee20b36c95e0e856f5a55",
-  storageBucket: "sub-i-platform-v3.firebasestorage.app",
-  apiKey: process.env.FIREBASE_API_KEY,
-  authDomain: "sub-i-platform-v3.firebaseapp.com",
-  messagingSenderId: "190320143184"
-};
-
-const app = initializeApp(firebaseConfig);
-const db = getFirestore(app);
+const db = firestore();
 
 const UNSAFE_VISUAL_TAGS = new Set([
   'Adult Entertainment',
@@ -78,8 +67,7 @@ function isListingMediaSafe(listing) {
 }
 
 async function test() {
-  const snapshot = await getDocs(collection(db, 'companions'));
-  const docs = snapshot.docs.map(d => d.data());
+  const docs = (await readAll(db.collection('companions'))).map(r => r.data);
   for (const doc of docs) {
     const safe = isListingMediaSafe(doc);
     const urls = getListingGalleryUrls(doc);

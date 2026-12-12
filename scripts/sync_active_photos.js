@@ -1,26 +1,16 @@
-// The Firebase web API key is a client identifier, not a secret — what protects
-// the data is the project's security rules. It used to be written into this
-// file, which meant it was in every clone of a repository that is now public.
-// It is read from the environment instead, and the script refuses to run
-// without it rather than quietly measuring nothing.
+// The database is closed to client keys, so this script authenticates as a
+// service account — an identity with a role, not a string the whole world can
+// read. The credential file is named by FIREBASE_ADMIN_CREDENTIALS and lives
+// outside the repository; without it the script fails loudly rather than
+// quietly measuring nothing.
 import 'dotenv/config';
+
+import { firestore, readAll } from './lib/firestore-admin.js';
 
 import fs from 'fs';
 import path from 'path';
-import { initializeApp } from 'firebase/app';
-import { getFirestore, collection, getDocs, updateDoc, doc } from 'firebase/firestore';
 
-const firebaseConfig = {
-  projectId: "sub-i-platform-v3",
-  appId: "1:190320143184:web:3ee20b36c95e0e856f5a55",
-  storageBucket: "sub-i-platform-v3.firebasestorage.app",
-  apiKey: process.env.FIREBASE_API_KEY,
-  authDomain: "sub-i-platform-v3.firebaseapp.com",
-  messagingSenderId: "190320143184"
-};
-
-const app = initializeApp(firebaseConfig);
-const db = getFirestore(app);
+const db = firestore();
 
 const publicDir = path.join(process.cwd(), 'public');
 const imagesDir = path.join(publicDir, 'images');
@@ -46,11 +36,11 @@ function processUrl(url) {
 }
 
 async function run() {
-  const snapshot = await getDocs(collection(db, 'companions'));
+  const documents = await readAll(db.collection('companions'));
   let updatedCount = 0;
   
-  for (const document of snapshot.docs) {
-    const data = document.data();
+  for (const document of documents) {
+    const data = document.data;
     let changed = false;
     const updates = {};
     
@@ -74,7 +64,7 @@ async function run() {
     }
     
     if (changed) {
-      await updateDoc(doc(db, 'companions', document.id), updates);
+      await db.doc('companions/' + document.id).update(updates);
       updatedCount++;
     }
   }

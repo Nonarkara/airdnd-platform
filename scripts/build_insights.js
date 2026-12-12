@@ -11,11 +11,11 @@
  *
  * Usage: node scripts/build_insights.js [firestore_export.json]
  */
-// The Firebase web API key is a client identifier, not a secret — what protects
-// the data is the project's security rules. It used to be written into this
-// file, which meant it was in every clone of a repository that is now public.
-// It is read from the environment instead, and the script refuses to run
-// without it rather than quietly measuring nothing.
+// The database is closed to client keys, so this script authenticates as a
+// service account — an identity with a role, not a string the whole world can
+// read. The credential file is named by FIREBASE_ADMIN_CREDENTIALS and lives
+// outside the repository; without it the script fails loudly rather than
+// quietly measuring nothing.
 import 'dotenv/config';
 
 
@@ -29,17 +29,9 @@ const PUB = path.join(__dirname, '..', 'public');
 async function loadDocs() {
   const p = process.argv[2];
   if (p && fs.existsSync(p)) return JSON.parse(fs.readFileSync(p, 'utf8'));
-  const { initializeApp, getApps } = await import('firebase/app');
-  const { getFirestore, collection, getDocs } = await import('firebase/firestore');
-  const app = getApps()[0] || initializeApp({
-    projectId: 'sub-i-platform-v3',
-    appId: '1:190320143184:web:3ee20b36c95e0e856f5a55',
-    apiKey: process.env.FIREBASE_API_KEY,
-  });
-  const snap = await getDocs(collection(getFirestore(app), 'companions'));
-  const docs = [];
-  snap.forEach(d => docs.push(d.data()));
-  return docs;
+  const { firestore, readAll } = await import('./lib/firestore-admin.js');
+  const rows = await readAll(firestore().collection('companions'));
+  return rows.map(r => r.data);
 }
 
 const normPhone = p => String(p || '').replace(/\D/g, '');

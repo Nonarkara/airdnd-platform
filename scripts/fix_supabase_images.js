@@ -1,26 +1,16 @@
-// The Firebase web API key is a client identifier, not a secret — what protects
-// the data is the project's security rules. It used to be written into this
-// file, which meant it was in every clone of a repository that is now public.
-// It is read from the environment instead, and the script refuses to run
-// without it rather than quietly measuring nothing.
+// The database is closed to client keys, so this script authenticates as a
+// service account — an identity with a role, not a string the whole world can
+// read. The credential file is named by FIREBASE_ADMIN_CREDENTIALS and lives
+// outside the repository; without it the script fails loudly rather than
+// quietly measuring nothing.
 import 'dotenv/config';
+
+import { firestore } from './lib/firestore-admin.js';
 
 import fs from 'fs';
 import path from 'path';
-import { initializeApp } from 'firebase/app';
-import { getFirestore, doc, updateDoc } from 'firebase/firestore';
 
-const firebaseConfig = {
-  projectId: "sub-i-platform-v3",
-  appId: "1:190320143184:web:3ee20b36c95e0e856f5a55",
-  storageBucket: "sub-i-platform-v3.firebasestorage.app",
-  apiKey: process.env.FIREBASE_API_KEY,
-  authDomain: "sub-i-platform-v3.firebaseapp.com",
-  messagingSenderId: "190320143184"
-};
-
-const app = initializeApp(firebaseConfig);
-const db = getFirestore(app);
+const db = firestore();
 
 // 1. Read mockups folder to get all available mockup files
 const mockupsDir = 'public/mockups';
@@ -112,7 +102,7 @@ for (const item of data) {
     // Update Firestore
     try {
       const docId = String(item.id);
-      await updateDoc(doc(db, 'companions', docId), { imageUrl: newImageUrl });
+      await db.doc('companions/' + docId).update({ imageUrl: newImageUrl });
       console.log(`  Uploaded new imageUrl to Firestore for ID ${docId}`);
     } catch (err) {
       console.error(`  Failed to update Firestore document ${item.id}:`, err.message);

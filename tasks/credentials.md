@@ -9,12 +9,31 @@ credential. It is a published string.
 
 | Credential | Where it lives | What protects it | If it leaks |
 |---|---|---|---|
+| **Firestore service account** (`otop-firestore-admin`) | `~/.config/otop/firebase-admin.json` (mode 600), named by `FIREBASE_ADMIN_CREDENTIALS` | IAM: `roles/datastore.user` on `sub-i-platform-v3`, and nothing else. A service account obeys no Firestore rules, so the rules cannot protect it — the role is the whole boundary. | Delete the key in the IAM console, create another, and put the new path in `.env`. One key exists; the others were deleted. |
 | Supabase **secret** key (service role) | `.env` only | It was **revoked** — it is no longer on the project. The project is `INACTIVE` and its hostname no longer resolves. | Nothing to rotate: the credential is already dead. Check `api.supabase.com/v1/projects/<ref>/api-keys` — if a secret key is listed, that is a live one. |
 | Supabase **publishable** key | `.env`, `VITE_SUPABASE_*` | Row-level security on the tables. This is a client identifier by design. | Rotate in the dashboard; nothing else depends on it. |
-| Firebase **Web** API key | `.env` as `FIREBASE_API_KEY` and `VITE_FIREBASE_API_KEY` | Google's own documentation: a Firebase Web key is a **client identifier**, not a secret — it ships in browser apps. It is restricted to Firebase APIs only, and the Firestore rules deny client writes. | Restrict or rotate it in the Cloud console (API Keys API). Because it is public by design, the rules — not the key — are what protect the data. |
+| Firebase **Web** API key | `.env` as `FIREBASE_API_KEY` and `VITE_FIREBASE_API_KEY` | Google's own documentation: a Firebase Web key is a **client identifier**, not a secret — it ships in browser apps. It is API-restricted to Firebase only, and `firestore.rules` now denies it every read and every write. | Restrict or rotate it in the Cloud console (API Keys API). The key is public by design; the rules, not the key, are what protect the data. |
 | Google OAuth (`credentials.json`, `token.json`) | local only, never committed | The keychain and the local file system. | Re-authorise: `node scripts/google_reauth.js`. |
 | Telegram bot token / session | `.env`, `scripts/userbot.js` | The file system; the session string is in the env, not the source. | Re-authenticate with `node scripts/userbot.js`; revoke the bot token with BotFather. |
 | Cloudflare, GitHub | local config (`~/.wrangler`, `gh auth`) | The local machine. | `wrangler login`; `gh auth login`. |
+
+## The database is closed to clients
+
+`firestore.rules` says `allow read, write: if false;` for every document. A
+client key may read nothing and write nothing — checked, not assumed:
+
+```
+client read   -> 403 DENIED
+client write  -> 403 DENIED
+client delete -> 403 DENIED
+service account read   -> 14,473 documents
+service account write  -> wrote and read back, then removed its own probe
+```
+
+Scripts read and write through the Admin SDK (`scripts/lib/firestore-admin.js`),
+which authenticates as the service account and obeys no rules. Without
+`FIREBASE_ADMIN_CREDENTIALS` a script fails loudly rather than quietly reading
+nothing.
 
 ## What the repository guarantees
 
@@ -27,12 +46,19 @@ credential. It is a published string.
 
 ## What is still open
 
-Reads. `firestore.rules` allows public reads — the directory is public by design
-and the snapshot pipeline reads it — so anyone with the (public) Firebase key can
-read the `companions` collection: twelve thousand listings with phone numbers,
-LINE and Telegram links and raw message text, plus `page_views`.
-
-Closing that means moving every reader to the Admin SDK with a service account,
-which obeys no rules and is never in a browser. Until that happens, the reader
-scripts in `scripts/` and their live copies in `../air-dnd/scripts/` run with a
-key that the whole world has.
+- **The browser cannot read Firestore.** The public site never did — it reads the
+  published `public/data.json` — but two admin components
+  (`src/components/admin/PopularListings.jsx`, `src/components/admin/AdminDashboard.jsx`)
+  query the database directly and will now be refused. No Air-DnD deployment is
+  live, so nothing breaks today; if one is deployed, those two views need a
+  server-side read instead.
+- **The page-view tracker cannot write.** `src/lib/tracker.js` writes `page_views`
+  and `signals` from the browser. Writes were closed earlier, for the same reason.
+- **The Firestore read budget is finite, and a full pass is most of it.** The
+  collection holds 14,473 documents; a full pass costs 14,473 reads. Measured:
+  a full pass succeeded twice, and after a few more passes even a
+  single-document read came back `RESOURCE_EXHAUSTED: Quota exceeded` — which
+  reads like a broken credential and is not one. The budget resets daily.
+  `readAll()` pages at 500 documents and paces the pages so they cannot spend
+  one window's reads at once. Read the directory once and serve the snapshot;
+  do not re-read it because a script ran twice.
