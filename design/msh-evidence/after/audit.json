@@ -31,7 +31,7 @@
     },
     "peers": 1,
     "sideways": false,
-    "docH": 3083
+    "docH": 2306
   },
   {
     "view": "find",
@@ -57,15 +57,15 @@
     "firstActionVisible": true,
     "h1": {
       "text": "Who can you call today?วันนี้คุณโทรหาใครได้บ้า",
-      "fs": 32
+      "fs": 36.864
     },
     "largest": {
-      "fs": 32,
+      "fs": 36.864,
       "text": "Who can you call today?"
     },
     "peers": 1,
     "sideways": false,
-    "docH": 2053
+    "docH": 1576
   },
   {
     "view": "find",
@@ -91,15 +91,15 @@
     "firstActionVisible": true,
     "h1": {
       "text": "Who can you call today?วันนี้คุณโทรหาใครได้บ้า",
-      "fs": 43.2
+      "fs": 41.6
     },
     "largest": {
-      "fs": 43.2,
+      "fs": 41.6,
       "text": "Who can you call today?"
     },
     "peers": 1,
     "sideways": false,
-    "docH": 1759
+    "docH": 1329
   },
   {
     "view": "match",
@@ -133,7 +133,7 @@
     },
     "peers": 1,
     "sideways": false,
-    "docH": 17561
+    "docH": 17390
   },
   {
     "view": "match",
@@ -167,7 +167,7 @@
     },
     "peers": 1,
     "sideways": false,
-    "docH": 7175
+    "docH": 6834
   },
   {
     "view": "match",
@@ -201,7 +201,7 @@
     },
     "peers": 1,
     "sideways": false,
-    "docH": 6786
+    "docH": 6471
   },
   {
     "view": "atlas",
@@ -212,13 +212,13 @@
     "chromePct": 6,
     "chromeBands": [
       "header.hdr 51px @0 z20",
-      "nav.atlas-tabs 55px @328 z5"
+      "nav.atlas-tabs 58px @186 z5"
     ],
     "scrolledChromeH": 51,
     "scrolledChromePct": 6,
     "scrolledBands": [
       "header.hdr 51px @0 z20",
-      "nav.atlas-tabs 55px @51 z5"
+      "nav.atlas-tabs 58px @51 z5"
     ],
     "occluded": [],
     "firstAction": {
@@ -235,9 +235,9 @@
       "fs": 32,
       "text": "The whole registry as one pack"
     },
-    "peers": 1,
+    "peers": 2,
     "sideways": false,
-    "docH": 3112
+    "docH": 3084
   },
   {
     "view": "atlas",
@@ -248,13 +248,13 @@
     "chromePct": 6,
     "chromeBands": [
       "header.hdr 51px @0 z20",
-      "nav.atlas-tabs 65px @269 z5"
+      "nav.atlas-tabs 66px @168 z5"
     ],
     "scrolledChromeH": 51,
     "scrolledChromePct": 6,
     "scrolledBands": [
       "header.hdr 51px @0 z20",
-      "nav.atlas-tabs 65px @51 z5"
+      "nav.atlas-tabs 66px @51 z5"
     ],
     "occluded": [],
     "firstAction": {
@@ -271,9 +271,9 @@
       "fs": 36.864,
       "text": "The whole registry as one pack"
     },
-    "peers": 1,
+    "peers": 2,
     "sideways": false,
-    "docH": 2169
+    "docH": 2030
   },
   {
     "view": "atlas",
@@ -284,13 +284,13 @@
     "chromePct": 6,
     "chromeBands": [
       "header.hdr 51px @0 z20",
-      "nav.atlas-tabs 65px @245 z5"
+      "nav.atlas-tabs 45px @174 z5"
     ],
     "scrolledChromeH": 51,
     "scrolledChromePct": 6,
     "scrolledBands": [
       "header.hdr 51px @0 z20",
-      "nav.atlas-tabs 65px @51 z5"
+      "nav.atlas-tabs 45px @51 z5"
     ],
     "occluded": [],
     "firstAction": {
@@ -307,9 +307,9 @@
       "fs": 41.6,
       "text": "The whole registry as one pack"
     },
-    "peers": 1,
+    "peers": 2,
     "sideways": false,
-    "docH": 1898
+    "docH": 1810
   },
   {
     "view": "province",
@@ -343,7 +343,7 @@
     },
     "peers": 1,
     "sideways": false,
-    "docH": 10314
+    "docH": 10440
   },
   {
     "view": "province",
@@ -377,7 +377,7 @@
     },
     "peers": 1,
     "sideways": false,
-    "docH": 8616
+    "docH": 8609
   },
   {
     "view": "province",
@@ -411,7 +411,7 @@
     },
     "peers": 1,
     "sideways": false,
-    "docH": 8194
+    "docH": 8237
   },
   {
     "view": "matchmaker",
@@ -445,7 +445,7 @@
     },
     "peers": 1,
     "sideways": false,
-    "docH": 6886
+    "docH": 7091
   },
   {
     "view": "matchmaker",
@@ -479,7 +479,7 @@
     },
     "peers": 1,
     "sideways": false,
-    "docH": 3882
+    "docH": 3873
   },
   {
     "view": "matchmaker",
@@ -513,7 +513,7 @@
     },
     "peers": 1,
     "sideways": false,
-    "docH": 3328
+    "docH": 3360
   },
   {
     "view": "briefs",
@@ -547,7 +547,7 @@
     },
     "peers": 1,
     "sideways": false,
-    "docH": 5746
+    "docH": 5627
   },
   {
     "view": "briefs",
@@ -578,624 +578,624 @@
     "largest": {
       "fs": 36.864,
       "text": "Six forwardable cards."
-    },
-    "peers": 1,
-    "sideways": false,
-    "docH": 3453
-  },
-  {
-    "view": "briefs",
-    "task": "get a forwardable brief for one sector",
-    "w": 1440,
-    "h": 900,
-    "chromeH": 51,
-    "chromePct": 6,
-    "chromeBands": [
-      "header.hdr 51px @0 z20"
-    ],
-    "scrolledChromeH": 51,
-    "scrolledChromePct": 6,
-    "scrolledBands": [
-      "header.hdr 51px @0 z20"
-    ],
-    "occluded": [],
-    "firstAction": {
-      "y": 0,
-      "sel": "a.brand",
-      "text": "one³"
-    },
-    "firstActionVisible": true,
-    "h1": {
-      "text": "Six forwardable cards.",
-      "fs": 41.6
-    },
-    "largest": {
-      "fs": 41.6,
-      "text": "Six forwardable cards."
-    },
-    "peers": 1,
-    "sideways": false,
-    "docH": 3156
-  },
-  {
-    "view": "tides",
-    "task": "see where a category is moving and where it is stalling",
-    "w": 390,
-    "h": 844,
-    "chromeH": 51,
-    "chromePct": 6,
-    "chromeBands": [
-      "header.hdr 51px @0 z20"
-    ],
-    "scrolledChromeH": 51,
-    "scrolledChromePct": 6,
-    "scrolledBands": [
-      "header.hdr 51px @0 z20"
-    ],
-    "occluded": [],
-    "firstAction": {
-      "y": 0,
-      "sel": "a.brand",
-      "text": "one³"
-    },
-    "firstActionVisible": true,
-    "h1": {
-      "text": "Where is your category moving — and where is i",
-      "fs": 32
-    },
-    "largest": {
-      "fs": 32,
-      "text": "Where is your category moving "
-    },
-    "peers": 1,
-    "sideways": false,
-    "docH": 1650
-  },
-  {
-    "view": "tides",
-    "task": "see where a category is moving and where it is stalling",
-    "w": 1024,
-    "h": 900,
-    "chromeH": 51,
-    "chromePct": 6,
-    "chromeBands": [
-      "header.hdr 51px @0 z20"
-    ],
-    "scrolledChromeH": 51,
-    "scrolledChromePct": 6,
-    "scrolledBands": [
-      "header.hdr 51px @0 z20"
-    ],
-    "occluded": [],
-    "firstAction": {
-      "y": 0,
-      "sel": "a.brand",
-      "text": "one³"
-    },
-    "firstActionVisible": true,
-    "h1": {
-      "text": "Where is your category moving — and where is i",
-      "fs": 36.864
-    },
-    "largest": {
-      "fs": 36.864,
-      "text": "Where is your category moving "
-    },
-    "peers": 1,
-    "sideways": false,
-    "docH": 1249
-  },
-  {
-    "view": "tides",
-    "task": "see where a category is moving and where it is stalling",
-    "w": 1440,
-    "h": 900,
-    "chromeH": 51,
-    "chromePct": 6,
-    "chromeBands": [
-      "header.hdr 51px @0 z20"
-    ],
-    "scrolledChromeH": 51,
-    "scrolledChromePct": 6,
-    "scrolledBands": [
-      "header.hdr 51px @0 z20"
-    ],
-    "occluded": [],
-    "firstAction": {
-      "y": 0,
-      "sel": "a.brand",
-      "text": "one³"
-    },
-    "firstActionVisible": true,
-    "h1": {
-      "text": "Where is your category moving — and where is i",
-      "fs": 41.6
-    },
-    "largest": {
-      "fs": 41.6,
-      "text": "Where is your category moving "
-    },
-    "peers": 1,
-    "sideways": false,
-    "docH": 1086
-  },
-  {
-    "view": "champions",
-    "task": "start from the buyer's list",
-    "w": 390,
-    "h": 844,
-    "chromeH": 51,
-    "chromePct": 6,
-    "chromeBands": [
-      "header.hdr 51px @0 z20"
-    ],
-    "scrolledChromeH": 51,
-    "scrolledChromePct": 6,
-    "scrolledBands": [
-      "header.hdr 51px @0 z20"
-    ],
-    "occluded": [],
-    "firstAction": {
-      "y": 0,
-      "sel": "a.brand",
-      "text": "one³"
-    },
-    "firstActionVisible": true,
-    "h1": {
-      "text": "The buyer's starting list.",
-      "fs": 32
-    },
-    "largest": {
-      "fs": 32,
-      "text": "The buyer's starting list."
-    },
-    "peers": 1,
-    "sideways": false,
-    "docH": 27110
-  },
-  {
-    "view": "champions",
-    "task": "start from the buyer's list",
-    "w": 1024,
-    "h": 900,
-    "chromeH": 51,
-    "chromePct": 6,
-    "chromeBands": [
-      "header.hdr 51px @0 z20"
-    ],
-    "scrolledChromeH": 51,
-    "scrolledChromePct": 6,
-    "scrolledBands": [
-      "header.hdr 51px @0 z20"
-    ],
-    "occluded": [],
-    "firstAction": {
-      "y": 0,
-      "sel": "a.brand",
-      "text": "one³"
-    },
-    "firstActionVisible": true,
-    "h1": {
-      "text": "The buyer's starting list.",
-      "fs": 36.864
-    },
-    "largest": {
-      "fs": 36.864,
-      "text": "The buyer's starting list."
-    },
-    "peers": 1,
-    "sideways": false,
-    "docH": 13037
-  },
-  {
-    "view": "champions",
-    "task": "start from the buyer's list",
-    "w": 1440,
-    "h": 900,
-    "chromeH": 51,
-    "chromePct": 6,
-    "chromeBands": [
-      "header.hdr 51px @0 z20"
-    ],
-    "scrolledChromeH": 51,
-    "scrolledChromePct": 6,
-    "scrolledBands": [
-      "header.hdr 51px @0 z20"
-    ],
-    "occluded": [],
-    "firstAction": {
-      "y": 0,
-      "sel": "a.brand",
-      "text": "one³"
-    },
-    "firstActionVisible": true,
-    "h1": {
-      "text": "The buyer's starting list.",
-      "fs": 41.6
-    },
-    "largest": {
-      "fs": 41.6,
-      "text": "The buyer's starting list."
-    },
-    "peers": 1,
-    "sideways": false,
-    "docH": 8578
-  },
-  {
-    "view": "story",
-    "task": "read how the registry came to be",
-    "w": 390,
-    "h": 844,
-    "chromeH": 51,
-    "chromePct": 6,
-    "chromeBands": [
-      "header.hdr 51px @0 z20"
-    ],
-    "scrolledChromeH": 51,
-    "scrolledChromePct": 6,
-    "scrolledBands": [
-      "header.hdr 51px @0 z20"
-    ],
-    "occluded": [],
-    "firstAction": {
-      "y": 0,
-      "sel": "a.brand",
-      "text": "one³"
-    },
-    "firstActionVisible": true,
-    "h1": {
-      "text": "The map, the money, and the names no one can r",
-      "fs": 32
-    },
-    "largest": {
-      "fs": 32,
-      "text": "The map, the money, and the na"
-    },
-    "peers": 1,
-    "sideways": false,
-    "docH": 8799
-  },
-  {
-    "view": "story",
-    "task": "read how the registry came to be",
-    "w": 1024,
-    "h": 900,
-    "chromeH": 51,
-    "chromePct": 6,
-    "chromeBands": [
-      "header.hdr 51px @0 z20"
-    ],
-    "scrolledChromeH": 51,
-    "scrolledChromePct": 6,
-    "scrolledBands": [
-      "header.hdr 51px @0 z20"
-    ],
-    "occluded": [],
-    "firstAction": {
-      "y": 0,
-      "sel": "a.brand",
-      "text": "one³"
-    },
-    "firstActionVisible": true,
-    "h1": {
-      "text": "The map, the money, and the names no one can r",
-      "fs": 36.864
-    },
-    "largest": {
-      "fs": 36.864,
-      "text": "The map, the money, and the na"
-    },
-    "peers": 1,
-    "sideways": false,
-    "docH": 5060
-  },
-  {
-    "view": "story",
-    "task": "read how the registry came to be",
-    "w": 1440,
-    "h": 900,
-    "chromeH": 51,
-    "chromePct": 6,
-    "chromeBands": [
-      "header.hdr 51px @0 z20"
-    ],
-    "scrolledChromeH": 51,
-    "scrolledChromePct": 6,
-    "scrolledBands": [
-      "header.hdr 51px @0 z20"
-    ],
-    "occluded": [],
-    "firstAction": {
-      "y": 0,
-      "sel": "a.brand",
-      "text": "one³"
-    },
-    "firstActionVisible": true,
-    "h1": {
-      "text": "The map, the money, and the names no one can r",
-      "fs": 41.6
-    },
-    "largest": {
-      "fs": 41.6,
-      "text": "The map, the money, and the na"
-    },
-    "peers": 1,
-    "sideways": false,
-    "docH": 4628
-  },
-  {
-    "view": "history",
-    "task": "read the arc of the seed, the boom and the silence",
-    "w": 390,
-    "h": 844,
-    "chromeH": 51,
-    "chromePct": 6,
-    "chromeBands": [
-      "header.hdr 51px @0 z20"
-    ],
-    "scrolledChromeH": 51,
-    "scrolledChromePct": 6,
-    "scrolledBands": [
-      "header.hdr 51px @0 z20"
-    ],
-    "occluded": [],
-    "firstAction": {
-      "y": 0,
-      "sel": "a.brand",
-      "text": "one³"
-    },
-    "firstActionVisible": true,
-    "h1": {
-      "text": "The seed, the boom, the silence, the platform.",
-      "fs": 32
-    },
-    "largest": {
-      "fs": 32,
-      "text": "The seed, the boom, the silenc"
-    },
-    "peers": 1,
-    "sideways": false,
-    "docH": 12816
-  },
-  {
-    "view": "history",
-    "task": "read the arc of the seed, the boom and the silence",
-    "w": 1024,
-    "h": 900,
-    "chromeH": 51,
-    "chromePct": 6,
-    "chromeBands": [
-      "header.hdr 51px @0 z20"
-    ],
-    "scrolledChromeH": 51,
-    "scrolledChromePct": 6,
-    "scrolledBands": [
-      "header.hdr 51px @0 z20"
-    ],
-    "occluded": [],
-    "firstAction": {
-      "y": 0,
-      "sel": "a.brand",
-      "text": "one³"
-    },
-    "firstActionVisible": true,
-    "h1": {
-      "text": "The seed, the boom, the silence, the platform.",
-      "fs": 36.864
-    },
-    "largest": {
-      "fs": 36.864,
-      "text": "The seed, the boom, the silenc"
-    },
-    "peers": 1,
-    "sideways": false,
-    "docH": 8538
-  },
-  {
-    "view": "history",
-    "task": "read the arc of the seed, the boom and the silence",
-    "w": 1440,
-    "h": 900,
-    "chromeH": 51,
-    "chromePct": 6,
-    "chromeBands": [
-      "header.hdr 51px @0 z20"
-    ],
-    "scrolledChromeH": 51,
-    "scrolledChromePct": 6,
-    "scrolledBands": [
-      "header.hdr 51px @0 z20"
-    ],
-    "occluded": [],
-    "firstAction": {
-      "y": 0,
-      "sel": "a.brand",
-      "text": "one³"
-    },
-    "firstActionVisible": true,
-    "h1": {
-      "text": "The seed, the boom, the silence, the platform.",
-      "fs": 41.6
-    },
-    "largest": {
-      "fs": 41.6,
-      "text": "The seed, the boom, the silenc"
-    },
-    "peers": 1,
-    "sideways": false,
-    "docH": 8396
-  },
-  {
-    "view": "critic",
-    "task": "read the criticism of the programme, and what the record settles",
-    "w": 390,
-    "h": 844,
-    "chromeH": 51,
-    "chromePct": 6,
-    "chromeBands": [
-      "header.hdr 51px @0 z20"
-    ],
-    "scrolledChromeH": 51,
-    "scrolledChromePct": 6,
-    "scrolledBands": [
-      "header.hdr 51px @0 z20"
-    ],
-    "occluded": [],
-    "firstAction": {
-      "y": 0,
-      "sel": "a.brand",
-      "text": "one³"
-    },
-    "firstActionVisible": true,
-    "h1": {
-      "text": "What the record says about OTOP.",
-      "fs": 32
-    },
-    "largest": {
-      "fs": 32,
-      "text": "What the record says about OTO"
-    },
-    "peers": 1,
-    "sideways": false,
-    "docH": 5855
-  },
-  {
-    "view": "critic",
-    "task": "read the criticism of the programme, and what the record settles",
-    "w": 1024,
-    "h": 900,
-    "chromeH": 51,
-    "chromePct": 6,
-    "chromeBands": [
-      "header.hdr 51px @0 z20"
-    ],
-    "scrolledChromeH": 51,
-    "scrolledChromePct": 6,
-    "scrolledBands": [
-      "header.hdr 51px @0 z20"
-    ],
-    "occluded": [],
-    "firstAction": {
-      "y": 0,
-      "sel": "a.brand",
-      "text": "one³"
-    },
-    "firstActionVisible": true,
-    "h1": {
-      "text": "What the record says about OTOP.",
-      "fs": 36.864
-    },
-    "largest": {
-      "fs": 36.864,
-      "text": "What the record says about OTO"
-    },
-    "peers": 1,
-    "sideways": false,
-    "docH": 3566
-  },
-  {
-    "view": "critic",
-    "task": "read the criticism of the programme, and what the record settles",
-    "w": 1440,
-    "h": 900,
-    "chromeH": 51,
-    "chromePct": 6,
-    "chromeBands": [
-      "header.hdr 51px @0 z20"
-    ],
-    "scrolledChromeH": 51,
-    "scrolledChromePct": 6,
-    "scrolledBands": [
-      "header.hdr 51px @0 z20"
-    ],
-    "occluded": [],
-    "firstAction": {
-      "y": 0,
-      "sel": "a.brand",
-      "text": "one³"
-    },
-    "firstActionVisible": true,
-    "h1": {
-      "text": "What the record says about OTOP.",
-      "fs": 41.6
-    },
-    "largest": {
-      "fs": 41.6,
-      "text": "What the record says about OTO"
-    },
-    "peers": 1,
-    "sideways": false,
-    "docH": 3239
-  },
-  {
-    "view": "crossrefs",
-    "task": "see OTOP against the country it sits in",
-    "w": 390,
-    "h": 844,
-    "chromeH": 51,
-    "chromePct": 6,
-    "chromeBands": [
-      "header.hdr 51px @0 z20"
-    ],
-    "scrolledChromeH": 51,
-    "scrolledChromePct": 6,
-    "scrolledBands": [
-      "header.hdr 51px @0 z20"
-    ],
-    "occluded": [],
-    "firstAction": {
-      "y": 0,
-      "sel": "a.brand",
-      "text": "one³"
-    },
-    "firstActionVisible": true,
-    "h1": {
-      "text": "OTOP against the country it sits in.",
-      "fs": 32
-    },
-    "largest": {
-      "fs": 32,
-      "text": "OTOP against the country it si"
-    },
-    "peers": 1,
-    "sideways": false,
-    "docH": 5151
-  },
-  {
-    "view": "crossrefs",
-    "task": "see OTOP against the country it sits in",
-    "w": 1024,
-    "h": 900,
-    "chromeH": 51,
-    "chromePct": 6,
-    "chromeBands": [
-      "header.hdr 51px @0 z20"
-    ],
-    "scrolledChromeH": 51,
-    "scrolledChromePct": 6,
-    "scrolledBands": [
-      "header.hdr 51px @0 z20"
-    ],
-    "occluded": [],
-    "firstAction": {
-      "y": 0,
-      "sel": "a.brand",
-      "text": "one³"
-    },
-    "firstActionVisible": true,
-    "h1": {
-      "text": "OTOP against the country it sits in.",
-      "fs": 36.864
-    },
-    "largest": {
-      "fs": 36.864,
-      "text": "OTOP against the country it si"
     },
     "peers": 1,
     "sideways": false,
     "docH": 3185
   },
   {
+    "view": "briefs",
+    "task": "get a forwardable brief for one sector",
+    "w": 1440,
+    "h": 900,
+    "chromeH": 51,
+    "chromePct": 6,
+    "chromeBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "scrolledChromeH": 51,
+    "scrolledChromePct": 6,
+    "scrolledBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "occluded": [],
+    "firstAction": {
+      "y": 0,
+      "sel": "a.brand",
+      "text": "one³"
+    },
+    "firstActionVisible": true,
+    "h1": {
+      "text": "Six forwardable cards.",
+      "fs": 41.6
+    },
+    "largest": {
+      "fs": 41.6,
+      "text": "Six forwardable cards."
+    },
+    "peers": 1,
+    "sideways": false,
+    "docH": 2981
+  },
+  {
+    "view": "tides",
+    "task": "see where a category is moving and where it is stalling",
+    "w": 390,
+    "h": 844,
+    "chromeH": 51,
+    "chromePct": 6,
+    "chromeBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "scrolledChromeH": 51,
+    "scrolledChromePct": 6,
+    "scrolledBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "occluded": [],
+    "firstAction": {
+      "y": 0,
+      "sel": "a.brand",
+      "text": "one³"
+    },
+    "firstActionVisible": true,
+    "h1": {
+      "text": "Where is your category moving — and where is i",
+      "fs": 32
+    },
+    "largest": {
+      "fs": 32,
+      "text": "Where is your category moving "
+    },
+    "peers": 1,
+    "sideways": false,
+    "docH": 1574
+  },
+  {
+    "view": "tides",
+    "task": "see where a category is moving and where it is stalling",
+    "w": 1024,
+    "h": 900,
+    "chromeH": 51,
+    "chromePct": 6,
+    "chromeBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "scrolledChromeH": 51,
+    "scrolledChromePct": 6,
+    "scrolledBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "occluded": [],
+    "firstAction": {
+      "y": 0,
+      "sel": "a.brand",
+      "text": "one³"
+    },
+    "firstActionVisible": true,
+    "h1": {
+      "text": "Where is your category moving — and where is i",
+      "fs": 36.864
+    },
+    "largest": {
+      "fs": 36.864,
+      "text": "Where is your category moving "
+    },
+    "peers": 1,
+    "sideways": false,
+    "docH": 1124
+  },
+  {
+    "view": "tides",
+    "task": "see where a category is moving and where it is stalling",
+    "w": 1440,
+    "h": 900,
+    "chromeH": 51,
+    "chromePct": 6,
+    "chromeBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "scrolledChromeH": 51,
+    "scrolledChromePct": 6,
+    "scrolledBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "occluded": [],
+    "firstAction": {
+      "y": 0,
+      "sel": "a.brand",
+      "text": "one³"
+    },
+    "firstActionVisible": true,
+    "h1": {
+      "text": "Where is your category moving — and where is i",
+      "fs": 41.6
+    },
+    "largest": {
+      "fs": 41.6,
+      "text": "Where is your category moving "
+    },
+    "peers": 1,
+    "sideways": false,
+    "docH": 985
+  },
+  {
+    "view": "champions",
+    "task": "start from the buyer's list",
+    "w": 390,
+    "h": 844,
+    "chromeH": 51,
+    "chromePct": 6,
+    "chromeBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "scrolledChromeH": 51,
+    "scrolledChromePct": 6,
+    "scrolledBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "occluded": [],
+    "firstAction": {
+      "y": 0,
+      "sel": "a.brand",
+      "text": "one³"
+    },
+    "firstActionVisible": true,
+    "h1": {
+      "text": "The buyer's starting list.",
+      "fs": 32
+    },
+    "largest": {
+      "fs": 32,
+      "text": "The buyer's starting list."
+    },
+    "peers": 1,
+    "sideways": false,
+    "docH": 26319
+  },
+  {
+    "view": "champions",
+    "task": "start from the buyer's list",
+    "w": 1024,
+    "h": 900,
+    "chromeH": 51,
+    "chromePct": 6,
+    "chromeBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "scrolledChromeH": 51,
+    "scrolledChromePct": 6,
+    "scrolledBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "occluded": [],
+    "firstAction": {
+      "y": 0,
+      "sel": "a.brand",
+      "text": "one³"
+    },
+    "firstActionVisible": true,
+    "h1": {
+      "text": "The buyer's starting list.",
+      "fs": 36.864
+    },
+    "largest": {
+      "fs": 36.864,
+      "text": "The buyer's starting list."
+    },
+    "peers": 1,
+    "sideways": false,
+    "docH": 12719
+  },
+  {
+    "view": "champions",
+    "task": "start from the buyer's list",
+    "w": 1440,
+    "h": 900,
+    "chromeH": 51,
+    "chromePct": 6,
+    "chromeBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "scrolledChromeH": 51,
+    "scrolledChromePct": 6,
+    "scrolledBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "occluded": [],
+    "firstAction": {
+      "y": 0,
+      "sel": "a.brand",
+      "text": "one³"
+    },
+    "firstActionVisible": true,
+    "h1": {
+      "text": "The buyer's starting list.",
+      "fs": 41.6
+    },
+    "largest": {
+      "fs": 41.6,
+      "text": "The buyer's starting list."
+    },
+    "peers": 1,
+    "sideways": false,
+    "docH": 8253
+  },
+  {
+    "view": "story",
+    "task": "read how the registry came to be",
+    "w": 390,
+    "h": 844,
+    "chromeH": 51,
+    "chromePct": 6,
+    "chromeBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "scrolledChromeH": 51,
+    "scrolledChromePct": 6,
+    "scrolledBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "occluded": [],
+    "firstAction": {
+      "y": 0,
+      "sel": "a.brand",
+      "text": "one³"
+    },
+    "firstActionVisible": true,
+    "h1": {
+      "text": "The map, the money, and the names no one can r",
+      "fs": 32
+    },
+    "largest": {
+      "fs": 32,
+      "text": "The map, the money, and the na"
+    },
+    "peers": 1,
+    "sideways": false,
+    "docH": 7988
+  },
+  {
+    "view": "story",
+    "task": "read how the registry came to be",
+    "w": 1024,
+    "h": 900,
+    "chromeH": 51,
+    "chromePct": 6,
+    "chromeBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "scrolledChromeH": 51,
+    "scrolledChromePct": 6,
+    "scrolledBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "occluded": [],
+    "firstAction": {
+      "y": 0,
+      "sel": "a.brand",
+      "text": "one³"
+    },
+    "firstActionVisible": true,
+    "h1": {
+      "text": "The map, the money, and the names no one can r",
+      "fs": 36.864
+    },
+    "largest": {
+      "fs": 36.864,
+      "text": "The map, the money, and the na"
+    },
+    "peers": 1,
+    "sideways": false,
+    "docH": 4569
+  },
+  {
+    "view": "story",
+    "task": "read how the registry came to be",
+    "w": 1440,
+    "h": 900,
+    "chromeH": 51,
+    "chromePct": 6,
+    "chromeBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "scrolledChromeH": 51,
+    "scrolledChromePct": 6,
+    "scrolledBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "occluded": [],
+    "firstAction": {
+      "y": 0,
+      "sel": "a.brand",
+      "text": "one³"
+    },
+    "firstActionVisible": true,
+    "h1": {
+      "text": "The map, the money, and the names no one can r",
+      "fs": 41.6
+    },
+    "largest": {
+      "fs": 41.6,
+      "text": "The map, the money, and the na"
+    },
+    "peers": 1,
+    "sideways": false,
+    "docH": 4223
+  },
+  {
+    "view": "history",
+    "task": "read the arc of the seed, the boom and the silence",
+    "w": 390,
+    "h": 844,
+    "chromeH": 51,
+    "chromePct": 6,
+    "chromeBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "scrolledChromeH": 51,
+    "scrolledChromePct": 6,
+    "scrolledBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "occluded": [],
+    "firstAction": {
+      "y": 0,
+      "sel": "a.brand",
+      "text": "one³"
+    },
+    "firstActionVisible": true,
+    "h1": {
+      "text": "The seed, the boom, the silence, the platform.",
+      "fs": 32
+    },
+    "largest": {
+      "fs": 32,
+      "text": "The seed, the boom, the silenc"
+    },
+    "peers": 1,
+    "sideways": false,
+    "docH": 11533
+  },
+  {
+    "view": "history",
+    "task": "read the arc of the seed, the boom and the silence",
+    "w": 1024,
+    "h": 900,
+    "chromeH": 51,
+    "chromePct": 6,
+    "chromeBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "scrolledChromeH": 51,
+    "scrolledChromePct": 6,
+    "scrolledBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "occluded": [],
+    "firstAction": {
+      "y": 0,
+      "sel": "a.brand",
+      "text": "one³"
+    },
+    "firstActionVisible": true,
+    "h1": {
+      "text": "The seed, the boom, the silence, the platform.",
+      "fs": 36.864
+    },
+    "largest": {
+      "fs": 36.864,
+      "text": "The seed, the boom, the silenc"
+    },
+    "peers": 1,
+    "sideways": false,
+    "docH": 7967
+  },
+  {
+    "view": "history",
+    "task": "read the arc of the seed, the boom and the silence",
+    "w": 1440,
+    "h": 900,
+    "chromeH": 51,
+    "chromePct": 6,
+    "chromeBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "scrolledChromeH": 51,
+    "scrolledChromePct": 6,
+    "scrolledBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "occluded": [],
+    "firstAction": {
+      "y": 0,
+      "sel": "a.brand",
+      "text": "one³"
+    },
+    "firstActionVisible": true,
+    "h1": {
+      "text": "The seed, the boom, the silence, the platform.",
+      "fs": 41.6
+    },
+    "largest": {
+      "fs": 41.6,
+      "text": "The seed, the boom, the silenc"
+    },
+    "peers": 1,
+    "sideways": false,
+    "docH": 7827
+  },
+  {
+    "view": "critic",
+    "task": "read the criticism of the programme, and what the record settles",
+    "w": 390,
+    "h": 844,
+    "chromeH": 51,
+    "chromePct": 6,
+    "chromeBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "scrolledChromeH": 51,
+    "scrolledChromePct": 6,
+    "scrolledBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "occluded": [],
+    "firstAction": {
+      "y": 0,
+      "sel": "a.brand",
+      "text": "one³"
+    },
+    "firstActionVisible": true,
+    "h1": {
+      "text": "What the record says about OTOP.",
+      "fs": 32
+    },
+    "largest": {
+      "fs": 32,
+      "text": "What the record says about OTO"
+    },
+    "peers": 1,
+    "sideways": false,
+    "docH": 5658
+  },
+  {
+    "view": "critic",
+    "task": "read the criticism of the programme, and what the record settles",
+    "w": 1024,
+    "h": 900,
+    "chromeH": 51,
+    "chromePct": 6,
+    "chromeBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "scrolledChromeH": 51,
+    "scrolledChromePct": 6,
+    "scrolledBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "occluded": [],
+    "firstAction": {
+      "y": 0,
+      "sel": "a.brand",
+      "text": "one³"
+    },
+    "firstActionVisible": true,
+    "h1": {
+      "text": "What the record says about OTOP.",
+      "fs": 36.864
+    },
+    "largest": {
+      "fs": 36.864,
+      "text": "What the record says about OTO"
+    },
+    "peers": 1,
+    "sideways": false,
+    "docH": 3347
+  },
+  {
+    "view": "critic",
+    "task": "read the criticism of the programme, and what the record settles",
+    "w": 1440,
+    "h": 900,
+    "chromeH": 51,
+    "chromePct": 6,
+    "chromeBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "scrolledChromeH": 51,
+    "scrolledChromePct": 6,
+    "scrolledBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "occluded": [],
+    "firstAction": {
+      "y": 0,
+      "sel": "a.brand",
+      "text": "one³"
+    },
+    "firstActionVisible": true,
+    "h1": {
+      "text": "What the record says about OTOP.",
+      "fs": 41.6
+    },
+    "largest": {
+      "fs": 41.6,
+      "text": "What the record says about OTO"
+    },
+    "peers": 1,
+    "sideways": false,
+    "docH": 3120
+  },
+  {
+    "view": "crossrefs",
+    "task": "see OTOP against the country it sits in",
+    "w": 390,
+    "h": 844,
+    "chromeH": 51,
+    "chromePct": 6,
+    "chromeBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "scrolledChromeH": 51,
+    "scrolledChromePct": 6,
+    "scrolledBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "occluded": [],
+    "firstAction": {
+      "y": 0,
+      "sel": "a.brand",
+      "text": "one³"
+    },
+    "firstActionVisible": true,
+    "h1": {
+      "text": "OTOP against the country it sits in.",
+      "fs": 32
+    },
+    "largest": {
+      "fs": 32,
+      "text": "OTOP against the country it si"
+    },
+    "peers": 1,
+    "sideways": false,
+    "docH": 4848
+  },
+  {
+    "view": "crossrefs",
+    "task": "see OTOP against the country it sits in",
+    "w": 1024,
+    "h": 900,
+    "chromeH": 51,
+    "chromePct": 6,
+    "chromeBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "scrolledChromeH": 51,
+    "scrolledChromePct": 6,
+    "scrolledBands": [
+      "header.hdr 51px @0 z20"
+    ],
+    "occluded": [],
+    "firstAction": {
+      "y": 0,
+      "sel": "a.brand",
+      "text": "one³"
+    },
+    "firstActionVisible": true,
+    "h1": {
+      "text": "OTOP against the country it sits in.",
+      "fs": 36.864
+    },
+    "largest": {
+      "fs": 36.864,
+      "text": "OTOP against the country it si"
+    },
+    "peers": 1,
+    "sideways": false,
+    "docH": 2975
+  },
+  {
     "view": "crossrefs",
     "task": "see OTOP against the country it sits in",
     "w": 1440,
@@ -1227,7 +1227,7 @@
     },
     "peers": 1,
     "sideways": false,
-    "docH": 2957
+    "docH": 2820
   },
   {
     "view": "bank",
@@ -1261,7 +1261,7 @@
     },
     "peers": 1,
     "sideways": false,
-    "docH": 17464
+    "docH": 17354
   },
   {
     "view": "bank",
@@ -1295,7 +1295,7 @@
     },
     "peers": 1,
     "sideways": false,
-    "docH": 9904
+    "docH": 9750
   },
   {
     "view": "bank",
@@ -1329,7 +1329,7 @@
     },
     "peers": 1,
     "sideways": false,
-    "docH": 9460
+    "docH": 9357
   },
   {
     "view": "method",
@@ -1363,7 +1363,7 @@
     },
     "peers": 1,
     "sideways": false,
-    "docH": 3170
+    "docH": 3095
   },
   {
     "view": "method",
@@ -1397,7 +1397,7 @@
     },
     "peers": 1,
     "sideways": false,
-    "docH": 1874
+    "docH": 1750
   },
   {
     "view": "method",
@@ -1431,7 +1431,7 @@
     },
     "peers": 1,
     "sideways": false,
-    "docH": 1686
+    "docH": 1601
   },
   {
     "view": "softpower",
@@ -1465,7 +1465,7 @@
     },
     "peers": 1,
     "sideways": false,
-    "docH": 9049
+    "docH": 8830
   },
   {
     "view": "softpower",
@@ -1499,7 +1499,7 @@
     },
     "peers": 1,
     "sideways": false,
-    "docH": 5813
+    "docH": 5674
   },
   {
     "view": "softpower",
@@ -1533,6 +1533,6 @@
     },
     "peers": 1,
     "sideways": false,
-    "docH": 5385
+    "docH": 5291
   }
 ]
