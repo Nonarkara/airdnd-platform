@@ -4,6 +4,7 @@ import { collection, query, where, documentId, getDocs } from 'firebase/firestor
 
 export default function PopularListings({ events }) {
   const [names, setNames] = useState({});
+  const [error, setError] = useState(null);
 
   const counts = {};
   (events || []).forEach(e => {
@@ -31,7 +32,13 @@ export default function PopularListings({ events }) {
         map[doc.id] = doc.data().name;
       });
       setNames(map);
-    }).catch(console.error);
+    }).catch((error) => {
+      // The clicks are real — they came with the events — but the names are
+      // unknown, and an id in the listing column looks like a name that has
+      // not been resolved rather than a read that failed.
+      console.error(error);
+      setError(error);
+    });
   }, [idsKey]);
 
   if (sorted.length === 0) return <p style={{ color: '#94a3b8', fontSize: 13 }}>No listing clicks yet</p>;
@@ -41,6 +48,16 @@ export default function PopularListings({ events }) {
       <thead>
         <tr><th>Listing</th><th>Clicks</th></tr>
       </thead>
+      {error && (
+        <tbody>
+          <tr>
+            <td colSpan={2} style={{ color: '#94a3b8', fontSize: 13 }}>
+              Listing names could not be loaded — the browser may not read this
+              database. The clicks are counted; the names are unknown.
+            </td>
+          </tr>
+        </tbody>
+      )}
       <tbody>
         {sorted.map(([id, count]) => (
           <tr key={id}>

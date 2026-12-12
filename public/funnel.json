@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-10-11T08:20:54.147Z",
+  "generatedAt": "2026-12-12T17:35:05.284Z",
   "shown": {
-    "cards": 104,
-    "withPhoto": 101,
-    "deployablePhotoCards": 101,
+    "cards": 107,
+    "withPhoto": 103,
+    "deployablePhotoCards": 103,
     "photoFilesTracked": 1,
     "photoFilesMissing": 0,
-    "unverifiedLocation": 26,
+    "unverifiedLocation": 13,
     "channelsRepresented": 5,
     "channels": [
       "@chanelmassage",
@@ -17,8 +17,8 @@
     ]
   },
   "snapshot": {
-    "newestPostAt": "2026-10-11T08:11:07.000Z",
-    "ageDays": 0
+    "newestPostAt": "2026-10-11T08:54:12.000Z",
+    "ageDays": 62
   },
   "intake": {
     "channelsConfigured": 12
@@ -32,9 +32,10 @@
   },
   "feed": {
     "degraded": false,
-    "builtAt": "2026-10-11T07:50:09.512Z"
+    "builtAt": "2026-10-11T15:39:42.568Z"
   },
   "warnings": [
+    "newest post in snapshot is 62 days old",
     "5 of 12 configured channels are represented"
   ]
 }

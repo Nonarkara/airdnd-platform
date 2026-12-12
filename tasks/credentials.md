@@ -55,7 +55,14 @@ nothing.
   live, so nothing breaks today; if one is deployed, those two views need a
   server-side read instead.
 - **The page-view tracker cannot write.** `src/lib/tracker.js` writes `page_views`
-  and `signals` from the browser. Writes were closed earlier, for the same reason.
+  and `signals` from the browser; the write is refused, and the tracker turns
+  itself off after the first refusal rather than asking the API the same
+  question on every page. So the browser collects no analytics, and the admin
+  dashboard that reads them is empty. Both now say so: the dashboard states
+  that the numbers are *unknown, not zero* rather than rendering an empty day,
+  and the listing table says the names could not be loaded instead of showing
+  ids that look like unresolved names. Restoring the analytics needs a
+  server-side writer — a service account behind an endpoint — not a browser key.
 - **The Firestore read budget is finite, and a full pass is most of it.** The
   collection holds 14,473 documents; a full pass costs 14,473 reads. Measured:
   a full pass succeeded twice, and after a few more passes even a

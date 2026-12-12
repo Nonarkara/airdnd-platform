@@ -124,6 +124,11 @@ async function insertPageView(payload) {
   try {
     await addDoc(collection(db, 'page_views'), payload);
   } catch (error) {
+    // The write is refused: this database is closed to client keys, because
+    // the key is in a public repository's history. The tracker is not broken —
+    // it stops itself after the first refusal rather than asking the API the
+    // same question on every page. Analytics from the browser are therefore
+    // not being collected; they need a server-side writer to come back.
     disableTracking();
   }
 }

@@ -19,9 +19,11 @@ const RANGE_OPTIONS = [
 export default function AdminDashboard() {
   const [range, setRange] = useState(7);
   const [events, setEvents] = useState(null);
+  const [error, setError] = useState(null);
 
   useEffect(() => {
     let cancelled = false;
+    setError(null);
 
     const startDate = new Date();
     startDate.setDate(startDate.getDate() - range);
@@ -41,7 +43,11 @@ export default function AdminDashboard() {
     }).catch((error) => {
       console.error(error);
       if (!cancelled) {
-        setEvents([]);
+        // A refused read is not an empty day. The browser may not read this
+        // database — it is closed to client keys — and saying "no tracking
+        // data yet" would be a number that looks like a measurement.
+        setError(error);
+        setEvents(null);
       }
     });
 
@@ -49,7 +55,7 @@ export default function AdminDashboard() {
   }, [range]);
 
   const safeEvents = events || [];
-  const loading = events === null;
+  const loading = events === null && !error;
   const pageviews = safeEvents.filter(e => e.event_type === 'pageview');
   const clicks = safeEvents.filter(e => e.event_type === 'listing_click');
   const sessions = [...new Set(safeEvents.map(e => e.session_id))];
@@ -60,7 +66,9 @@ export default function AdminDashboard() {
         <div>
           <h1>Sabai Admin</h1>
           <p className="admin-subtitle">
-            {sessions.length} sessions &middot; {pageviews.length} page views &middot; {clicks.length} listing clicks
+            {error
+              ? 'analytics unavailable — these numbers are unknown, not zero'
+              : `${sessions.length} sessions · ${pageviews.length} page views · ${clicks.length} listing clicks`}
           </p>
         </div>
         <div className="admin-controls">
@@ -71,6 +79,7 @@ export default function AdminDashboard() {
                 className={`range-btn ${range === opt.days ? 'active' : ''}`}
                 onClick={() => {
                   setEvents(null);
+                  setError(null);
                   setRange(opt.days);
                 }}
               >
@@ -84,7 +93,14 @@ export default function AdminDashboard() {
         </div>
       </header>
 
-      {loading ? (
+      {error ? (
+        <div className="admin-empty">
+          The analytics read was refused. This database is closed to client keys —
+          the browser may not read it — so the numbers are unknown, not zero. They
+          will stay unknown until the read is made server-side, with a service
+          account.
+        </div>
+      ) : loading ? (
         <div className="admin-loading">Loading analytics...</div>
       ) : events.length === 0 ? (
         <div className="admin-empty">No tracking data yet. Visit the site to start collecting.</div>
