@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "auditDate": "2026-12-18",
+  "basis": "sha256",
+  "exportOccurrences": 86262,
+  "exactImages": 10018,
+  "extraExportCopies": 76244,
+  "duplicateLogicalBytes": 10222606094,
+  "imagesWithVerifiedHistory": 9287,
+  "imagesReposted": 7807,
+  "imagesAcrossChannels": 7145,
+  "verifiedPostAppearances": 73038
+}
