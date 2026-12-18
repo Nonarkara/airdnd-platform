@@ -21,8 +21,8 @@
   <key>KeepAlive</key><true/>
   <key>RunAtLoad</key><true/>
   <key>ThrottleInterval</key><integer>30</integer>
-  <key>StandardOutPath</key><string>/Volumes/Data/AirDnD/logs/intake.log</string>
-  <key>StandardErrorPath</key><string>/Volumes/Data/AirDnD/logs/intake.log</string>
+  <key>StandardOutPath</key><string>/Users/axiom/Library/Logs/airdnd-intake.log</string>
+  <key>StandardErrorPath</key><string>/Users/axiom/Library/Logs/airdnd-intake.log</string>
   <key>EnvironmentVariables</key>
   <dict>
     <key>DATABASE_URL</key><string>postgresql://localhost:5432/airdnd</string>
