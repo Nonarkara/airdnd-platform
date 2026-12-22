@@ -1,0 +1,332 @@
+{
+ "generatedAt": "2026-12-22T11:49:58.773Z",
+ "source": "snapshot",
+ "posting": {
+  "from": "2026-10-05T07:05:52.000Z",
+  "to": "2026-10-11T08:54:12.000Z",
+  "posts": 178,
+  "days": 6,
+  "byHour": [
+   0,
+   0,
+   3,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   17,
+   14,
+   13,
+   15,
+   13,
+   20,
+   16,
+   13,
+   14,
+   3,
+   8,
+   12,
+   7,
+   6,
+   4
+  ],
+  "byWeekday": [
+   14,
+   37,
+   43,
+   28,
+   17,
+   0,
+   39
+  ],
+  "byDay": [
+   {
+    "day": "2026-10-05",
+    "posts": 37
+   },
+   {
+    "day": "2026-10-06",
+    "posts": 43
+   },
+   {
+    "day": "2026-10-07",
+    "posts": 28
+   },
+   {
+    "day": "2026-10-08",
+    "posts": 17
+   },
+   {
+    "day": "2026-10-10",
+    "posts": 39
+   },
+   {
+    "day": "2026-10-11",
+    "posts": 14
+   }
+  ],
+  "busiest": {
+   "startHour": 13,
+   "endHour": 16,
+   "posts": 49,
+   "share": 27.5
+  },
+  "businesses": {
+   "identified": 17,
+   "medianPosts": 5,
+   "maxPosts": 27,
+   "topTenShare": 85.7,
+   "postsWithPhone": 105
+  },
+  "repetition": {
+   "postsCompared": 178,
+   "repeatShare": 77.5,
+   "distinctTexts": 40,
+   "crossPostedShare": 20
+  },
+  "channels": [
+   {
+    "name": "@relaxsocietymassage",
+    "posts": 85,
+    "share": 47.8
+   },
+   {
+    "name": "@relaxsociety2020",
+    "posts": 83,
+    "share": 46.6
+   },
+   {
+    "name": "@chanelmassage",
+    "posts": 6,
+    "share": 3.4
+   },
+   {
+    "name": "Baannine Massage Spa",
+    "posts": 4,
+    "share": 2.2
+   }
+  ]
+ },
+ "directory": {
+  "asOf": "2026-10-11T08:54:12.000Z",
+  "venues": 106,
+  "activeLast7Days": 52,
+  "activeLast30Days": 68,
+  "hours": {
+   "stated": 71,
+   "openByHour": [
+    14,
+    14,
+    7,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    5,
+    43,
+    66,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    71,
+    69,
+    68,
+    43,
+    25
+   ],
+   "pastMidnight": 13,
+   "allDay": 1
+  },
+  "contact": {
+   "phone": 100,
+   "line": 84,
+   "maps": 79,
+   "telegram": 51
+  },
+  "districts": [
+   {
+    "name": "Bung Kum",
+    "venues": 4
+   },
+   {
+    "name": "Wang Thong Lang",
+    "venues": 4
+   },
+   {
+    "name": "Bang Na",
+    "venues": 3
+   },
+   {
+    "name": "Lat Phrao",
+    "venues": 3
+   },
+   {
+    "name": "Pak Kret",
+    "venues": 3
+   },
+   {
+    "name": "Bang Bua Thong",
+    "venues": 2
+   },
+   {
+    "name": "Bang Kruai",
+    "venues": 2
+   },
+   {
+    "name": "Huai Khwang",
+    "venues": 2
+   },
+   {
+    "name": "Khlong Sam Wa",
+    "venues": 2
+   },
+   {
+    "name": "Min Buri",
+    "venues": 2
+   },
+   {
+    "name": "Mueang Nakhon Pathom",
+    "venues": 2
+   },
+   {
+    "name": "Mueang Samut Sakhon",
+    "venues": 2
+   },
+   {
+    "name": "Bang Khae",
+    "venues": 1
+   },
+   {
+    "name": "Bang Khen",
+    "venues": 1
+   },
+   {
+    "name": "Bang Khun Thian",
+    "venues": 1
+   },
+   {
+    "name": "Bang Sao Thong",
+    "venues": 1
+   },
+   {
+    "name": "Bang Yai",
+    "venues": 1
+   },
+   {
+    "name": "Khanna Yao",
+    "venues": 1
+   },
+   {
+    "name": "Khlong Luang",
+    "venues": 1
+   },
+   {
+    "name": "Krathum Baen",
+    "venues": 1
+   },
+   {
+    "name": "Lat Krabang",
+    "venues": 1
+   },
+   {
+    "name": "Mueang Chon Buri",
+    "venues": 1
+   },
+   {
+    "name": "Mueang Khon Kaen",
+    "venues": 1
+   },
+   {
+    "name": "Mueang Saraburi",
+    "venues": 1
+   },
+   {
+    "name": "Nong Chok",
+    "venues": 1
+   },
+   {
+    "name": "Phra Pradaeng",
+    "venues": 1
+   },
+   {
+    "name": "Phutthamonthon",
+    "venues": 1
+   }
+  ],
+  "districtNamed": 46,
+  "provinces": [
+   {
+    "name": "Bangkok",
+    "nameTh": "กรุงเทพมหานคร",
+    "venues": 79
+   },
+   {
+    "name": "Nonthaburi",
+    "nameTh": "นนทบุรี",
+    "venues": 9
+   },
+   {
+    "name": "Samut Sakhon",
+    "nameTh": "สมุทรสาคร",
+    "venues": 4
+   },
+   {
+    "name": "Nakhon Pathom",
+    "nameTh": "นครปฐม",
+    "venues": 3
+   },
+   {
+    "name": "Pathum Thani",
+    "nameTh": "ปทุมธานี",
+    "venues": 3
+   },
+   {
+    "name": "Samut Prakan",
+    "nameTh": "สมุทรปราการ",
+    "venues": 2
+   },
+   {
+    "name": "Saraburi",
+    "nameTh": "สระบุรี",
+    "venues": 2
+   },
+   {
+    "name": "Chiang Rai",
+    "nameTh": "เชียงราย",
+    "venues": 1
+   },
+   {
+    "name": "Chon Buri",
+    "nameTh": "ชลบุรี",
+    "venues": 1
+   },
+   {
+    "name": "Khon Kaen",
+    "nameTh": "ขอนแก่น",
+    "venues": 1
+   },
+   {
+    "name": "Rayong",
+    "nameTh": "ระยอง",
+    "venues": 1
+   }
+  ]
+ },
+ "prices": {
+  "businesses": 107,
+  "statingAPrice": 5,
+  "share": 4.7,
+  "hourly": null,
+  "hourlyKnown": 2
+ },
+ "archive": null,
+ "history": null
+}

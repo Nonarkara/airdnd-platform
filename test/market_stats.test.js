@@ -1,5 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 import {
   computeMarketStats, directoryStats, extractRates, phoneInText, postingStats, priceStats, textFingerprint,
 } from '../src/lib/market_stats.js';
@@ -85,4 +87,14 @@ test('nothing personal leaves the module', () => {
     source: 'test', generatedAt: 'x',
   }));
   assert.doesNotMatch(out, /แพร|0811111111|811111111|pare99/);
+});
+
+// data/ is gitignored, so a clean checkout has this file only if it was
+// force-added. Without it /insights is empty and the publisher cannot reset it.
+test('the published figures ship with the repository', () => {
+  const tracked = execFileSync('git', ['ls-files', 'public/data/market.json'], { encoding: 'utf8' }).trim();
+  assert.equal(tracked, 'public/data/market.json');
+  const market = JSON.parse(readFileSync('public/data/market.json', 'utf8'));
+  assert.ok(market.posting.posts > 0 && market.posting.from <= market.posting.to);
+  assert.ok(market.directory.venues > 0);
 });

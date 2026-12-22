@@ -394,7 +394,8 @@ export function createMetrics(listings) {
     : 0;
   const cityCount = new Set(
     normalizedListings
-      .map((listing) => listing.city)
+      // The province the address names, as on the map and /insights.
+      .map((listing) => listing.geoUnit?.province?.en || listing.city)
       .filter(Boolean),
   ).size;
   const sourceChannelCount = new Set(
