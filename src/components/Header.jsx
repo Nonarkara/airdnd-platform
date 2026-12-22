@@ -19,6 +19,7 @@ function Header({
   onRefresh,
   isRefreshing,
   sourceLabel,
+  sourceUnavailable,
   theme,
   setTheme,
   setActiveView,
@@ -113,17 +114,19 @@ function Header({
           )}
           <span className="status-pill" title={sourceLabel}>
             <span className="live-dot" style={!isLive ? { background: 'var(--ink-3)' } : undefined} />
-            {isLive ? (status.live || 'Live') : (status.cached || 'Cached')}
+            {sourceUnavailable ? sourceLabel : isLive ? (status.live || 'Live') : (status.cached || 'Cached')}
           </span>
 
-          <button
-            type="button"
-            className="btn btn-outline btn-sm"
-            onClick={onRefresh}
-            disabled={isRefreshing}
-          >
-            {isRefreshing ? (t.common?.refreshing || 'Refreshing…') : (t.common?.refresh || 'Refresh')}
-          </button>
+          {!(sourceUnavailable && isViewActive('directory')) && (
+            <button
+              type="button"
+              className="btn btn-outline btn-sm"
+              onClick={onRefresh}
+              disabled={isRefreshing}
+            >
+              {isRefreshing ? (t.common?.refreshing || 'Refreshing…') : (t.common?.refresh || 'Refresh')}
+            </button>
+          )}
 
           <label className="header-select" aria-label={t.common?.language || 'Language'}>
             <select

@@ -21,12 +21,13 @@ const en = {
   status: { venues: 'venues', live: 'Live', cached: 'Cached' },
   themes: { label: 'Theme', paper: 'Paper', dark: 'Dark', highContrast: 'High Contrast' },
   common: { refresh: 'Refresh', refreshing: 'Refreshing...', language: 'Language', logout: 'Logout' },
-  sourceLabels: { supabase: 'Live sync', snapshot: 'Verified snapshot', backup: 'Cached fallback' },
+  sourceLabels: { supabase: 'Live sync', snapshot: 'Verified snapshot', backup: 'Cached snapshot', unavailable: 'Directory unavailable' },
   dataNotes: {
     loading: 'Loading directory listings...',
     supabase: 'Directory is up to date with the latest listings.',
     snapshot: 'Showing a recent snapshot while the live directory catches up.',
     backup: 'Showing cached listings. Live updates will resume shortly.',
+    unavailable: 'The directory could not load. Try refreshing.',
   },
   hero: {
     kicker: 'National inventory · Thailand · Telegram intake',
@@ -337,12 +338,13 @@ const th = {
   status: { venues: 'ร้าน', live: 'สด', cached: 'แคช' },
   themes: { label: 'ธีม', paper: 'กระดาษ', dark: 'มืด', highContrast: 'คอนทราสต์สูง' },
   common: { refresh: 'รีเฟรช', refreshing: 'กำลังโหลด...', language: 'ภาษา', logout: 'ออกจากระบบ' },
-  sourceLabels: { supabase: 'ซิงก์สด', snapshot: 'ภาพรวมที่ตรวจแล้ว', backup: 'ข้อมูลสำรอง' },
+  sourceLabels: { supabase: 'ซิงก์สด', snapshot: 'ภาพรวมที่ตรวจแล้ว', backup: 'ข้อมูลที่บันทึกไว้', unavailable: 'ไดเรกทอรีไม่พร้อมใช้งาน' },
   dataNotes: {
     loading: 'กำลังโหลดรายการ...',
     supabase: 'ไดเรกทอรีอัปเดตเป็นข้อมูลล่าสุดแล้ว',
     snapshot: 'กำลังแสดงภาพรวมล่าสุดระหว่างรอการเชื่อมต่อข้อมูลสด',
     backup: 'กำลังแสดงข้อมูลสำรอง การอัปเดตสดจะกลับมาในไม่ช้า',
+    unavailable: 'โหลดไดเรกทอรีไม่ได้ ลองรีเฟรชอีกครั้ง',
   },
   hero: {
     ...en.hero,
@@ -618,12 +620,13 @@ const zh = {
   status: { venues: '场所', live: '实时', cached: '缓存' },
   themes: { label: '主题', paper: '纸面', dark: '深色', highContrast: '高对比' },
   common: { refresh: '刷新', refreshing: '加载中...', language: '语言', logout: '退出' },
-  sourceLabels: { supabase: '实时同步', snapshot: '已验证快照', backup: '缓存备用' },
+  sourceLabels: { supabase: '实时同步', snapshot: '已验证快照', backup: '缓存快照', unavailable: '目录暂不可用' },
   dataNotes: {
     loading: '正在加载目录列表...',
     supabase: '目录已更新至最新数据。',
     snapshot: '正在显示近期快照，实时目录正在追赶。',
     backup: '正在显示缓存列表。实时更新将很快恢复。',
+    unavailable: '无法加载目录，请刷新重试。',
   },
   hero: {
     ...en.hero,
@@ -897,12 +900,13 @@ const ko = {
   status: { venues: '매장', live: '실시간', cached: '캐시' },
   themes: { label: '테마', paper: '페이퍼', dark: '다크', highContrast: '고대비' },
   common: { refresh: '새로 고침', refreshing: '로딩 중...', language: '언어', logout: '로그아웃' },
-  sourceLabels: { supabase: '실시간 동기화', snapshot: '검증된 스냅샷', backup: '캐시 백업' },
+  sourceLabels: { supabase: '실시간 동기화', snapshot: '검증된 스냅샷', backup: '캐시된 스냅샷', unavailable: '디렉토리 이용 불가' },
   dataNotes: {
     loading: '목록을 불러오는 중...',
     supabase: '디렉토리가 최신 목록으로 업데이트되었습니다.',
     snapshot: '실시간 디렉토리가 따라오는 동안 최근 스냅샷을 표시합니다.',
     backup: '캐시된 목록을 표시합니다. 실시간 업데이트가 곧 재개됩니다.',
+    unavailable: '디렉토리를 불러오지 못했습니다. 새로고침해 주세요.',
   },
   hero: {
     ...en.hero,

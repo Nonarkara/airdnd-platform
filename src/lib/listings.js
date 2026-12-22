@@ -34,7 +34,8 @@ export const SOURCE_LABELS = {
   supabase: 'Live sync',
   firestore: 'Live sync (Firestore)',
   snapshot: 'Verified snapshot',
-  backup: 'Cached fallback',
+  backup: 'Cached snapshot',
+  unavailable: 'Directory unavailable',
 };
 
 const UNSAFE_VISUAL_TAGS = new Set([

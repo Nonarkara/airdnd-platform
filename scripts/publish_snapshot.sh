@@ -29,14 +29,19 @@ fi
 trap 'rm -rf "$LOCK"' EXIT
 
 now=$(date +%s)
-last=$(cat "$STATE_DIR/last_deploy_epoch" 2>/dev/null || echo 0)
+RECEIPT="$STATE_DIR/verified_release"
+read -r last last_revision last_hash 2>/dev/null < "$RECEIPT" || {
+  last=0
+  last_revision=
+  last_hash=
+}
 if [ $((now - last)) -lt "$MIN_DEPLOY_INTERVAL" ]; then exit 0; fi
 
 cd "$REPO" || { log "deploy dir missing: $REPO"; exit 1; }
 git checkout -q -- public/data.json public/feed.json public/feed_meta.json public/funnel.json public/data/place_photos public/data/place_photos_index.json 2>/dev/null
 git clean -fdq -- public/data/place_photos 2>/dev/null
 before=$(git rev-parse HEAD)
-git fetch -q origin main && git merge -q --ff-only origin/main || log "warn: could not fast-forward to origin/main"
+git fetch -q origin main && git merge -q --ff-only origin/main || { log "could not fast-forward to origin/main"; exit 1; }
 after=$(git rev-parse HEAD)
 # Reinstall only when dependencies changed (npm ci is slow on this link).
 if [ ! -d node_modules ] || ! git diff --quiet "$before" "$after" -- package-lock.json; then
@@ -54,7 +59,7 @@ if ! node scripts/build_place_photos.js >> "$LOG_DIR/publish-refresh.log" 2>&1 \
 fi
 
 content_hash=$( (cat public/data.json; node -e "const f=require('./public/feed.json');const g=require('./public/data/place_photos_index.json');delete g.meta.generatedAt;process.stdout.write(JSON.stringify([f,g]))" ) | shasum -a 256 | cut -d' ' -f1)
-if [ "$content_hash" = "$(cat "$STATE_DIR/last_content_hash" 2>/dev/null)" ] && [ "$before" = "$after" ]; then
+if [ "$content_hash" = "$last_hash" ] && [ "$last_revision" = "$after" ]; then
   exit 0
 fi
 latest=$(node -e "const d=require('./public/data.json');console.log(d.map(x=>x.postedAt||x.updatedAt||'').sort().pop())")
@@ -67,8 +72,19 @@ npx wrangler pages deploy dist --project-name sabaisabai-airdnd --branch main \
   --commit-hash "$after" --commit-message "auto snapshot $latest" >> "$LOG_DIR/publish-deploy.log" 2>&1 \
   || { log "wrangler deploy failed (see publish-deploy.log)"; exit 1; }
 
-echo "$now" > "$STATE_DIR/last_deploy_epoch"
-echo "$content_hash" > "$STATE_DIR/last_content_hash"
-sleep 20
-live_latest=$(curl -s "$SITE_URL/data.json?ts=$now" | node -e "let s='';process.stdin.on('data',c=>s+=c).on('end',()=>{const d=JSON.parse(s);console.log(d.map(x=>x.postedAt||x.updatedAt||'').sort().pop())})")
-log "deployed · live latest listing $live_latest"
+verified=false
+for attempt in 1 2 3 4; do
+  if node scripts/verify_published_snapshot.js dist "$SITE_URL" >> "$LOG_DIR/publish-deploy.log" 2>&1; then
+    verified=true
+    break
+  fi
+  if [ "$attempt" -lt 4 ]; then sleep 10; fi
+done
+if [ "$verified" != true ]; then
+  log "live verification failed for $after (see publish-deploy.log)"
+  exit 1
+fi
+
+printf '%s %s %s\n' "$(date +%s)" "$after" "$content_hash" > "$RECEIPT.tmp" &&
+  mv "$RECEIPT.tmp" "$RECEIPT" || { log "could not save verified release"; exit 1; }
+log "deployed and verified $after · latest listing $latest"

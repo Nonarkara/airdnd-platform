@@ -9,6 +9,15 @@ const fakeTarget = (token = 'ch1') => ({
   fetchRef: token,
 });
 
+function mockArchive(write = async () => ({ error: null })) {
+  return {
+    from(table) {
+      assert.equal(table, 'channel_messages');
+      return { upsert: write };
+    },
+  };
+}
+
 // Regression fix #1 (2026-09-08): the high-water mark must NEVER advance when
 // processing fails. It used to be committed before clustering/photo-download/
 // archive, so an unhandled throw marked the whole batch consumed and the next
@@ -49,15 +58,22 @@ test('extractListingsFromTarget advances mark when the window is processed but y
       {
         id: 9,
         date: Math.floor(Date.now() / 1000),
-        message: 'นวดแผนไทย 1000 บาท เบอร์โทร 0891234567',
+        message: 'Thanks for the update',
         fromId: { userId: 555 },
         out: false,
       },
     ],
   };
 
-  const result = await extractListingsFromTarget(client, target, state);
-  assert.ok(Array.isArray(result.listings));
+  const archived = [];
+  const archive = mockArchive(async (rows) => {
+    archived.push(...rows);
+    return { error: null };
+  });
+
+  const result = await extractListingsFromTarget(client, target, state, archive);
+  assert.deepEqual(result.listings, []);
+  assert.deepEqual(archived.map((row) => row.telegram_message_id), [9]);
   assert.ok(
     (state.lastSeenMessageIds[target.token] || 0) >= 9,
     'mark should advance when the window completed without throwing',
@@ -80,9 +96,36 @@ test('extractListingsFromTarget advances mark to latest id on success', async ()
     ],
   };
 
-  await extractListingsFromTarget(client, target, state);
+  await extractListingsFromTarget(client, target, state, mockArchive());
   assert.ok(
     (state.lastSeenMessageIds[target.token] || 0) >= 12,
     'mark must advance to the latest fetched message id on success',
   );
+});
+
+test('a partial archive failure leaves the checkpoint in place and replay is safe', async () => {
+  const target = fakeTarget('discussion');
+  const state = { lastSeenMessageIds: { [target.token]: 1 }, intakeGaps: {} };
+  const client = {
+    getMessages: async () => Array.from({ length: 52 }, (_, index) => ({
+      id: 52 - index, date: 1796000000, message: 'Thanks for the update',
+    })),
+  };
+  const stored = new Map();
+  let fail = true;
+  const archive = mockArchive(async (rows, options) => {
+    assert.equal(options.ignoreDuplicates, true);
+    if (fail && stored.size > 0) return { error: { message: 'column of channel_messages missing' } };
+    for (const row of rows) stored.set(row.telegram_message_id, row);
+    return { error: null };
+  });
+
+  await assert.rejects(extractListingsFromTarget(client, target, state, archive), /archive/i);
+  assert.equal(state.lastSeenMessageIds[target.token], 1);
+  assert.equal(stored.size, 50);
+
+  fail = false;
+  await extractListingsFromTarget(client, target, state, archive);
+  assert.equal(state.lastSeenMessageIds[target.token], 52);
+  assert.equal(stored.size, 51);
 });
