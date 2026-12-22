@@ -22,7 +22,7 @@ import {
   formatTelegramUrl,
   formatMapsUrl,
 } from '../lib/normalization';
-import { trackSignal, isListingSaved } from '../lib/tracker';
+import { isListingSaved, saveListing, unsaveListing } from '../lib/tracker';
 import { listingCoords, getNearestTransit } from '../lib/geo';
 import { channelLabel, channelSlug } from '../lib/channel';
 import './ListingModal.css';
@@ -134,10 +134,9 @@ function ListingModal({ listing, onClose, t }) {
     }
   };
 
-  const handleReportPhoto = async () => {
-    setReported(true);
-    await trackSignal(listing.id, 'report_explicit', { reason: 'explicit_content' });
-  };
+  // Hides the photo for this reader. There is no endpoint that could carry a
+  // report to the owner, so the button must not claim to send one.
+  const handleHidePhoto = () => setReported(true);
 
   const handleCopyPhone = async () => {
     const raw = listing.phone || '';
@@ -241,8 +240,8 @@ function ListingModal({ listing, onClose, t }) {
                   </div>
                 )}
 
-                <button type="button" className="modal-report-btn" onClick={handleReportPhoto}>
-                  Report explicit content
+                <button type="button" className="modal-report-btn" onClick={handleHidePhoto}>
+                  Hide this photo
                 </button>
 
                 <div className="modal-image-stamp">
@@ -452,12 +451,11 @@ function ListingModal({ listing, onClose, t }) {
               <button
                 type="button"
                 className={`modal-signal-btn${saved ? ' saved' : ''}`}
-                onClick={async () => {
-                  if (saved) return;
-                  const ok = await trackSignal(listing.id, 'save');
-                  if (ok) {
-                    setSavedOverrides((current) => ({ ...current, [listing.id]: true }));
-                  }
+                aria-pressed={saved}
+                onClick={() => {
+                  if (saved) unsaveListing(listing.id);
+                  else saveListing(listing.id);
+                  setSavedOverrides((current) => ({ ...current, [listing.id]: !saved }));
                 }}
               >
                 <svg width="16" height="16" viewBox="0 0 24 24" fill={saved ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">

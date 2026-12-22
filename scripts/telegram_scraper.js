@@ -25,7 +25,6 @@ import {
   ensureLocalPhotosDir,
   setPhotoStorageSupabaseEnabled,
 } from './photo_storage.js';
-import { syncListingsToFirestore } from './firestore_sync.js';
 
 import { cleanDisplayText, normalizeText } from '../src/lib/normalization.js';
 import { detectIntakeGap, mergeCatchUpPages, CATCH_UP_MAX_PAGES } from '../src/lib/intake_gap.js';
@@ -1608,8 +1607,14 @@ async function runTelegramScrape(client, targets, state = {}) {
 
   let firestoreSynced = 0;
   try {
-    firestoreSynced = await syncListingsToFirestore(mergedSnapshot);
-    console.log(`Firestore sync complete. Synced: ${firestoreSynced}`);
+    // Postgres is the store of record; Firestore is an optional mirror. Its
+    // module throws on import without a service account, so a static import
+    // here stopped the whole intake on any machine that had none.
+    if (process.env.FIREBASE_ADMIN_CREDENTIALS) {
+      const { syncListingsToFirestore } = await import('./firestore_sync.js');
+      firestoreSynced = await syncListingsToFirestore(mergedSnapshot);
+      console.log(`Firestore sync complete. Synced: ${firestoreSynced}`);
+    }
   } catch (error) {
     console.error(`Firestore sync failed: ${error.message}`);
   }

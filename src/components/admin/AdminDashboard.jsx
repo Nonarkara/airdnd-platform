@@ -16,14 +16,13 @@ const RANGE_OPTIONS = [
   { label: '90 days', days: 90 },
 ];
 
-export default function AdminDashboard() {
+export default function AdminDashboard({ onLogout }) {
   const [range, setRange] = useState(7);
   const [events, setEvents] = useState(null);
   const [error, setError] = useState(null);
 
   useEffect(() => {
     let cancelled = false;
-    setError(null);
 
     const startDate = new Date();
     startDate.setDate(startDate.getDate() - range);
@@ -90,6 +89,7 @@ export default function AdminDashboard() {
           <button className="admin-back" onClick={() => window.location.href = '/'}>
             Back to site
           </button>
+          {onLogout && <button className="admin-back" onClick={onLogout}>Sign out</button>}
         </div>
       </header>
 

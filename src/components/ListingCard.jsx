@@ -9,7 +9,7 @@ import {
   venueInitial,
 } from '../lib/listings';
 import { useCardPhoto } from '../lib/useCardPhoto';
-import { trackListingClick, trackSignal, isListingSaved } from '../lib/tracker';
+import { isListingSaved, saveListing, unsaveListing } from '../lib/tracker';
 import { useLanguage } from '../context/LanguageContext';
 import { listingCoords, getNearestTransit } from '../lib/geo';
 import './ListingCard.css';
@@ -59,10 +59,7 @@ function ListingCard({ listing, onClick, priority = false }) {
   return (
     <article
       className="lcard"
-      onClick={() => {
-        trackListingClick(listing.id);
-        onClick(listing);
-      }}
+      onClick={() => onClick(listing)}
     >
       <div className="lcard__media">
         {photo.isFailed || !photo.src ? (
@@ -143,13 +140,14 @@ function ListingCard({ listing, onClick, priority = false }) {
         <button
           type="button"
           className={`lcard__save${cardSaved ? ' is-saved' : ''}`}
-          onClick={async (event) => {
+          onClick={(event) => {
             event.stopPropagation();
-            if (cardSaved) return;
-            const ok = await trackSignal(listing.id, 'save');
-            if (ok) setCardSaved(true);
+            if (cardSaved) unsaveListing(listing.id);
+            else saveListing(listing.id);
+            setCardSaved(!cardSaved);
           }}
-          aria-label={cardSaved ? 'Saved' : 'Save'}
+          aria-label="Save"
+          aria-pressed={cardSaved}
         >
           {cardSaved ? '★' : '☆'}
         </button>

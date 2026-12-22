@@ -11,11 +11,7 @@ import DistrictComparisonDrawer from './components/DistrictComparisonDrawer';
 import LiveIntakeStrip from './components/LiveIntakeStrip';
 import ProximityFinder from './components/ProximityFinder';
 import Footer from './components/Footer';
-import AdminGuard from './components/admin/AdminGuard';
 import { ensurePlacement } from './lib/placement_client';
-import { auth } from './lib/firebase';
-import { onAuthStateChanged } from 'firebase/auth';
-import { initSession } from './lib/tracker';
 import {
   SOURCE_LABELS,
   createIntakeSummary,
@@ -35,7 +31,7 @@ const ALL_LOCATIONS_VALUE = 'all-locations';
 const ALL_TAGS_VALUE = 'all-tags';
 const ListingMap = lazy(() => import('./components/ListingMap'));
 const Methodology = lazy(() => import('./components/Methodology'));
-const AdminDashboard = lazy(() => import('./components/admin/AdminDashboard'));
+const AdminApp = lazy(() => import('./components/admin/AdminApp'));
 const Analytics = lazy(() => import('./components/Analytics'));
 const Sociology = lazy(() => import('./components/Sociology'));
 const Paper = lazy(() => import('./components/Paper'));
@@ -218,7 +214,6 @@ function createDataState(result) {
 
 function App() {
   const location = useLocation();
-  const [session, setSession] = useState(null);
   const [allListings, setAllListings] = useState([]);
   const [searchTerm, setSearchTerm] = useState('');
   const [activeLocation, setActiveLocation] = useState(ALL_LOCATIONS_VALUE);
@@ -265,25 +260,6 @@ function App() {
       ? t.dataNotes?.loading || dataState.note
       : t.dataNotes?.[dataState.source] || dataState.note,
   }), [dataState, t]);
-
-  useEffect(() => {
-    let isMounted = true;
-
-    const unsubscribe = onAuthStateChanged(auth, (activeSession) => {
-      if (isMounted) {
-        setSession(activeSession);
-      }
-    });
-
-    return () => {
-      isMounted = false;
-      unsubscribe();
-    };
-  }, []);
-
-  useEffect(() => {
-    initSession();
-  }, []);
 
   // Keep home tabs aligned with the URL so browser Back/Forward restore the view.
   useEffect(() => {
@@ -850,11 +826,9 @@ function App() {
       <Route
         path="/admin"
         element={
-          <AdminGuard session={session}>
-            <Suspense fallback={<div className="page-shell-loading">Loading dashboard…</div>}>
-              <AdminDashboard />
-            </Suspense>
-          </AdminGuard>
+          <Suspense fallback={<div className="page-shell-loading">Loading dashboard…</div>}>
+            <AdminApp />
+          </Suspense>
         }
       />
       <Route
@@ -869,7 +843,6 @@ function App() {
               t={t}
               theme={theme}
               setTheme={setTheme}
-              onLogout={session ? () => auth.signOut() : null}
               onRefresh={handleRefresh}
               isRefreshing={dataState.isRefreshing}
               sourceLabel={displayDataState.sourceLabel}
