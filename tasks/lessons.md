@@ -282,3 +282,21 @@ Read at the start of every session. The same mistake never happens twice.
   worked minutes earlier with fewer documents. Test the smallest possible
   request before touching the credential — one document will tell you which of
   the two it is.
+
+## 2026-12-22 · A median of mentions is one loud shop
+
+- **What went wrong:** the site reported "฿200/hr, and the quartiles agree" and built a therapist wage on it. 250 of 317 "prices" were ฿200, nearly all from one shop repeating one line, and the only wording found for it is "ลด 200 บาท", a discount.
+- **Correct behaviour:** count one value per business, and read the words beside the number. `extractRates` and `priceStats` in `src/lib/market_stats.js` do both; under ten businesses no median is published.
+- **How to recognise:** p25, median and p75 are the same number. That is a repeated row, not a consensus.
+
+## 2026-12-22 · A module that throws at import takes down everything that imports it
+
+- **What went wrong:** moving keys to the environment made `firebase.js` throw on a build without the key (blank page on every route) and `firestore_sync.js` throw without its credential (Telegram intake exits at start). Both were optional features imported statically by the essential path.
+- **Correct behaviour:** optional services load lazily, from the feature that needs them. `test/visitor_privacy.test.js` fails if public code imports Firebase.
+- **How to recognise:** open the built site with an empty `.env`, and start the intake with one. Do both before merging any credential change.
+
+## 2026-12-22 · Statistics that still read a retired database freeze without an error
+
+- **What went wrong:** the site moved to local Postgres in October, but four statistics scripts still read Supabase or Firestore and nothing ran them. The pages showed May, September and October figures side by side.
+- **Correct behaviour:** the publisher runs the statistics and each file carries its own date. When a data source is retired, grep every script for its client before calling it done.
+

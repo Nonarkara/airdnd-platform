@@ -1,5 +1,5 @@
-.pw-page { max-width: 1320px; }
-.pw-page .an-header-meta { width: 100%; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.pw-page { max-width: var(--maxw); margin: 0 auto; padding: 0 var(--gutter) var(--s10); }
+.pw-page .pw-more { margin-top: 16px; padding: 10px 20px; }
 .pw-page .page-banner--compact { min-height: 180px; }
 .pw-page .page-banner__frame { padding: 20px; }
 .pw-page .page-banner__panel { max-width: 760px; padding: 16px; }
@@ -25,8 +25,4 @@
 .pw-controls input, .pw-controls select { min-height: 44px; padding: 8px; width: 100%; color: inherit; background: var(--color-bg); border: 1px solid var(--color-line-soft); border-radius: 0; }
 .pw-controls .pw-check { display: flex; align-items: center; min-height: 44px; }
 .pw-check input { width: 20px; accent-color: var(--color-accent); }
-.pw-reference { border-top: 1px solid var(--color-line-soft); padding: 20px 0; }
-.pw-reference summary { cursor: pointer; min-height: 44px; }
-.pw-reference .an-table-row, .pw-reference .an-table-head { grid-template-columns: 2fr 3fr 1fr; }
-.pw-reference .an-table-row span { white-space: normal; overflow: visible; text-overflow: clip; }
 @media (max-width: 600px) { .pw-page .page-banner__frame { padding: 12px; } .pw-controls { display: grid; } .pw-scroll table { min-width: 650px; } }

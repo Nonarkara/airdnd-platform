@@ -22,35 +22,30 @@ The massage parlor case study was chosen because: easy to find data sources, hig
 
 ### Data Pipeline (Backend)
 
-```
-Telegram Channels (12 sources)
-    ↓ every 30 seconds
-Telegram Scraper (scripts/telegram_scraper.js)
-    ↓ clusters messages by sender + time
-    ↓ downloads ALL photos
-    ↓ deterministic text parser extracts: name, phone, hours, price, LINE, Maps, Telegram links
-    ↓ Gemini AI enrichment adds: description, user ratings, service quality tags, feedback
-    ↓ second-pass "sweeper" catches anything parser missed from raw text
-    ↓ NSFW text screening flags unsafe clusters (is_safe_image = false)
-    ↓ phone-based dedup (same phone = same business, regardless of post name)
-    ↓ quality gate rejects spam, numeric names, short descriptions
-    ↓
-Supabase (PostgreSQL)                     Google Sheets (backup)
-├── companions (listings)                 ├── Listings tab (all fields)
-├── channel_messages (raw archive)        ├── Summary tab (BI stats)
-├── photo_archive (metadata)              └── Auto-refreshes hourly via Apps Script
-├── page_views (analytics)
-└── Supabase Storage (photo files)        Google Drive (photo backup)
+Everything runs on the station (the always-on Mac with the 7 TB drive at
+`/Volumes/Data`). Supabase and Firestore are retired: nothing on the public
+site or in the intake needs either.
 
-    ↓ Telegram Bot pushes notifications for new listings
-    ↓ data.json snapshot for frontend fallback
-    ↓
-Frontend (React + Vite)
-    ↓ Supabase real-time subscription (primary)
-    ↓ data.json fallback (if Supabase times out)
-    ↓
-Cloudflare Pages (static deploy)
 ```
+Telegram channels (12 configured)
+    ↓ every 30 seconds · LaunchAgent org.nonarkara.airdnd-intake
+scripts/telegram_scraper.js
+    ↓ stores the whole batch in channel_messages BEFORE any filtering
+    ↓ clusters, parses, screens, merges by phone number
+    ↓ an advert with a phone number counts even without a photo
+Postgres `airdnd` on localhost  +  photos in /Volumes/Data/AirDnD/photos
+    ↓ every 2 minutes · LaunchAgent org.nonarkara.airdnd-publish
+scripts/publish_snapshot.sh   (pulls origin/main first, so a merge is a release)
+    ↓ data.json, feed.json, photo galleries
+    ↓ data/market.json (every run) · research, patterns, sociology (daily)
+    ↓ build → Cloudflare Pages → verifies the live bytes
+    ↓ scripts/ops_watch.mjs messages the owner on Telegram when it stops working
+Static site. The browser reads published files and never queries a database.
+```
+
+Rules for statistics (`src/lib/market_stats.js`): one business is one vote; a
+figure in baht is not a price if the words around it say discount, wage or
+deposit; every figure carries its count and dates; no worker names, ever.
 
 ### Key Files
 
@@ -68,10 +63,11 @@ Cloudflare Pages (static deploy)
 | `src/App.jsx` | Main frontend — routes, data loading, real-time subscription |
 | `src/lib/listings.js` | Frontend normalization — city extraction, tag validation, field passthrough |
 | `src/lib/tracker.js` | Page view tracking (probes table, disables if missing) |
-| `src/components/CompanionCard.jsx` | Listing card — horizontal data row with photo strip |
-| `src/components/CompanionModal.jsx` | Detail modal — escape key, focus trap, NSFW gate |
-| `src/components/ListingMap.jsx` | Leaflet map with area-based pin placement |
-| `src/components/Analytics.jsx` | Industry intelligence page (/analytics) |
+| `scripts/publish_snapshot.sh` | Publisher: refresh, statistics, build, deploy, verify |
+| `scripts/build_market_stats.js` | Reads Postgres, writes `public/data/market.json` (`src/lib/market_stats.js` computes) |
+| `src/components/ListingCard.jsx` / `ListingModal.jsx` | Listing row and detail |
+| `src/components/VenueMap.jsx` | The map page: one list, one set of pins, layers off by default |
+| `src/components/Insights.jsx` | Findings (`/insights`; `/analytics` redirects here). Words in `insightsText.js` |
 | `src/components/Methodology.jsx` | Research paper page (/methodology) |
 
 ---

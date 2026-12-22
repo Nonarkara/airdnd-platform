@@ -1,0 +1,107 @@
+/* The map page. A list and a map, side by side; stacked on a phone. */
+.vmap {
+  display: grid;
+  grid-template-columns: minmax(340px, 400px) minmax(0, 1fr);
+  height: calc(100dvh - var(--header-h));
+  min-height: 520px;
+  border-bottom: 1px solid var(--line-2);
+}
+.vmap__side { display: flex; flex-direction: column; min-height: 0; border-right: 1px solid var(--line-2); background: var(--bg); }
+.vmap__controls { padding: 20px 20px 12px; border-bottom: 1px solid var(--line-2); }
+.vmap h1 { margin: 0 0 12px; font-family: var(--font-text); font-size: 22px; line-height: 1.2; font-weight: 700; color: var(--ink); }
+
+:where(.vmap) :is(select, button), .vmap__search, .vmap__actions a {
+  min-height: 44px; border: 1px solid var(--line-2); background: var(--surface); color: var(--ink);
+  font: 500 14px/1.3 var(--font-text); border-radius: 0;
+}
+.vmap__search { width: 100%; padding: 0 12px; font-size: 16px !important; }
+.vmap__filters { display: flex; gap: 8px; margin-top: 8px; }
+.vmap__filters select { flex: 1 1 0; min-width: 0; padding: 0 8px; }
+.vmap__filters button { padding: 0 12px; white-space: nowrap; }
+.vmap button { cursor: pointer; }
+.vmap button[aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.vmap :is(input, select, button, a):focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
+.vmap__count { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 24px; margin: 12px 0 0; font-size: 14px; color: var(--ink-2); }
+.vmap .vmap__clear { min-height: 0; padding: 0; border: 0; background: none; color: var(--accent-ink); text-decoration: underline; text-underline-offset: 3px; }
+
+.vmap__list { flex: 1; min-height: 0; margin: 0; padding: 0; overflow-y: auto; list-style: none; overscroll-behavior: contain; }
+.vmap__list > li { border-bottom: 1px solid var(--line); }
+.vmap__list > li.is-selected { background: var(--mango-dim); }
+/* Edge to edge: the page shell's phone margin would frame the map. */
+.app-shell:has(.vmap) { padding-inline: 0; }
+[data-theme='dark'] .vmap__list > li.is-selected { background: var(--surface-2); }
+.vmap .vmap__row {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; width: 100%; padding: 12px 20px;
+  border: 0; background: none; text-align: left; font-weight: 400;
+}
+.vmap li:not(.is-selected) > .vmap__row:hover { background: var(--surface-2); }
+.vmap__name { overflow: hidden; font-size: 16px; font-weight: 600; line-height: 1.4; text-overflow: ellipsis; white-space: nowrap; grid-column: 1; }
+.is-selected .vmap__name { white-space: normal; }
+.vmap__distance { grid-column: 2; font-family: var(--font-mono); }
+.vmap__area { grid-column: 1; overflow: hidden; color: var(--ink-2); text-overflow: ellipsis; white-space: nowrap; }
+.vmap__hours { grid-column: 2; color: var(--ink-3); }
+.vmap__hours.is-open { color: var(--ink); font-weight: 600; }
+.vmap__detail { padding: 0 20px 16px; font-size: 14px; line-height: 1.5; color: var(--ink-2); }
+.vmap__detail p { margin: 0 0 8px; }
+.vmap__detail p.vmap__posted { margin: 12px 0 0; }
+.vmap__note { margin: 8px 0 0; font-size: 14px; color: var(--accent-ink); }
+.vmap__actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.vmap__actions :is(a, button) { display: inline-flex; align-items: center; padding: 0 14px; text-decoration: none; }
+.vmap__actions .is-primary { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.vmap__empty { padding: 20px; font-size: 14px; color: var(--ink-2); }
+
+.vmap__stage { position: relative; min-width: 0; }
+.vmap__canvas { position: absolute; inset: 0; z-index: 0; background: var(--surface-2); }
+.vmap__layers { position: absolute; top: 12px; right: 12px; z-index: 2; display: flex; flex-direction: column; align-items: flex-end; }
+.vmap__layers > button { padding: 0 16px; }
+.vmap__panel { width: 280px; margin-top: -1px; padding: 8px 16px; border: 1px solid var(--line-2); background: var(--surface); font-size: 14px; line-height: 1.4; }
+.vmap__panel label { display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; cursor: pointer; }
+.vmap .vmap__panel input { width: 18px; height: 18px; min-height: 0; padding: 0; margin: 1px 0 0; flex: none; accent-color: var(--ink); }
+.vmap__panel small { display: block; margin-top: 2px; font-size: 12px; color: var(--ink-2); }
+.vmap__panel p { margin: 4px 0 8px; color: var(--accent-ink); }
+.vmap__key {
+  position: absolute; left: 12px; bottom: 12px; z-index: 1; display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0; padding: 8px 12px;
+  background: var(--surface); border: 1px solid var(--line-2); font-size: 12px; color: var(--ink);
+}
+.vmap__key span { display: inline-flex; align-items: center; gap: 6px; }
+
+/* Pins. Filled: the address was confirmed. Ring: only the area is known. */
+.vpin-hit, .vcluster-hit { display: grid; place-items: center; }
+.vpin { display: block; width: 14px; height: 14px; border: 2px solid var(--navy); border-radius: 50%; background: var(--mango); }
+.vpin--area { background: transparent; border-color: var(--mango-2); border-style: solid; border-width: 3px; }
+.vpin.is-closed { background: var(--ink-4); border-color: var(--ink-3); }
+.vpin--area.is-closed { background: transparent; }
+.vpin.is-selected { width: 24px; height: 24px; border-width: 4px; border-color: var(--navy); }
+.vcluster { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--navy); color: #fff; font: 600 14px/1 var(--font-mono); }
+[data-theme='dark'] .vcluster { background: var(--mango); color: #191712; }
+[data-theme='dark'] .vpin { border-color: #faf9f7; }
+[data-theme='dark'] .vpin--area { border-color: var(--mango); }
+.varea { stroke: var(--mango-2); stroke-width: 1.5; fill: var(--mango); fill-opacity: 0.1; }
+.vme { stroke: #fff; stroke-width: 2; fill: var(--berry); fill-opacity: 1; }
+.vme-ring { stroke: var(--berry); stroke-width: 1; fill: none; }
+.vtransit { stroke: var(--navy); stroke-width: 2; fill: #fff; fill-opacity: 1; }
+.vhiv { stroke: var(--berry); stroke-width: 1; fill: var(--berry); fill-opacity: 0.18; }
+.vmap .leaflet-container { font: 14px/1.4 var(--font-text); }
+.vmap .leaflet-popup-content-wrapper, .vmap .leaflet-popup-tip { border-radius: 0; box-shadow: none; border: 1px solid var(--line-2); background: var(--surface); color: var(--ink); }
+.vmap .leaflet-popup-content a { color: var(--accent-ink); }
+.vmap .leaflet-control-attribution { background: var(--surface); color: var(--ink-2); font-size: 12px; }
+.vmap .leaflet-control-attribution a { color: var(--ink-2); }
+.vmap .leaflet-attribution-flag { display: none !important; }
+.vmap .leaflet-bar { border: 1px solid var(--line-2); border-radius: 0; box-shadow: none; }
+.vmap .leaflet-bar a { width: 44px; height: 44px; border-radius: 0; background: var(--surface); color: var(--ink); line-height: 44px; }
+
+@media (max-width: 860px) {
+  .vmap { display: flex; flex-direction: column; height: auto; }
+  .vmap__side { display: contents; }
+  .vmap__controls { order: 1; padding: 12px 16px; }
+  .vmap h1 { margin-bottom: 8px; }
+  /* The map stays in view while the list scrolls under it. */
+  .vmap__stage { order: 2; position: sticky; top: var(--header-h); z-index: 3; height: 46dvh; min-height: 280px; border-bottom: 1px solid var(--line-2); }
+  .vmap__list { order: 3; overflow: visible; }
+  .vmap__list > li { scroll-margin-top: calc(46dvh + var(--header-h) + 8px); }
+  .vmap__empty { order: 3; }
+  .vmap .vmap__row { padding: 12px 16px; }
+  .vmap__detail { padding: 0 16px 16px; }
+  .vmap__key { left: 0; bottom: 0; right: 0; padding: 4px 16px; border-width: 1px 0 0; }
+  .vmap .leaflet-bottom { bottom: 27px; }
+}

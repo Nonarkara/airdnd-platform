@@ -29,10 +29,9 @@ const REFRESH_INTERVAL_MS = 30_000;
 // before we know we have every operator. A 1200-doc cap silently dropped venues.
 const ALL_LOCATIONS_VALUE = 'all-locations';
 const ALL_TAGS_VALUE = 'all-tags';
-const ListingMap = lazy(() => import('./components/ListingMap'));
+const VenueMap = lazy(() => import('./components/VenueMap'));
 const Methodology = lazy(() => import('./components/Methodology'));
 const AdminApp = lazy(() => import('./components/admin/AdminApp'));
-const Analytics = lazy(() => import('./components/Analytics'));
 const Sociology = lazy(() => import('./components/Sociology'));
 const Paper = lazy(() => import('./components/Paper'));
 const FAQ = lazy(() => import('./components/FAQ'));
@@ -231,8 +230,6 @@ function App() {
     const view = new URLSearchParams(window.location.search).get('view');
     return view === 'feed' ? 'feed' : 'directory';
   });
-  const [mapSource, setMapSource] = useState('directory');
-  const [feedListings, setFeedListings] = useState([]);
   const [dataState, setDataState] = useState({
     source: 'unavailable',
     sourceLabel: '',
@@ -305,64 +302,6 @@ function App() {
     document.documentElement.setAttribute('data-theme', theme);
     localStorage.setItem('theme', theme);
   }, [theme]);
-
-  // Pre-load feed.json so live activity pins are ready immediately
-  useEffect(() => {
-    if (feedListings.length === 0) {
-      fetch(`/feed.json?ts=${Date.now()}`, { cache: 'no-store' })
-        .then((res) => (res.ok ? res.json() : []))
-        .then((data) => {
-          const normalized = (data || []).map((card) => ({
-            id: `feed-${card.id}`,
-            name: card.displayName || card.name,
-            // The post's own words are its only location evidence; the
-            // channel name is not a place.
-            location: card.city || null,
-            city: card.city || 'Bangkok',
-            description: card.displayDescription || card.description,
-            sourceChannel: card.channel,
-            postedAt: card.messageDate,
-            updatedAt: card.messageDate,
-            createdAt: card.messageDate,
-            phone: card.phone,
-            lineUrl: card.lineUrl,
-            telegramUrl: card.telegramUrl,
-            mapsUrl: card.mapsUrl,
-            hours: card.hours,
-            priceLabel: card.priceLabel || 'Rate on request',
-            imageUrl: card.requiresReview ? null : card.displayPrimaryPhoto || card.primaryPhoto,
-            allPhotoUrls: card.requiresReview ? [] : card.displayPhotoUrls || card.photoUrls,
-            isSafeImage: !card.requiresReview,
-            latitude: card.latitude,
-            longitude: card.longitude,
-            mentionCount: 1,
-            serviceTags: [],
-            tags: [],
-            metrics: {},
-            dataSource: 'feed',
-          }));
-          return ensurePlacement(normalized);
-        })
-        .then((placed) => { if (placed) setFeedListings(placed); })
-        .catch((err) => console.error('Failed to load feed for map:', err));
-    }
-  }, [activeView, mapSource, feedListings.length]);
-
-  const filteredFeedListings = useMemo(() => {
-    return feedListings.filter((listing) => {
-      // Location filter
-      if (activeLocation !== ALL_LOCATIONS_VALUE) {
-        if (listing.city !== activeLocation) return false;
-      }
-      // Search term filter
-      if (searchTerm.trim()) {
-        const query = searchTerm.toLowerCase();
-        const text = `${listing.name} ${listing.location} ${listing.description}`.toLowerCase();
-        if (!text.includes(query)) return false;
-      }
-      return true;
-    });
-  }, [feedListings, activeLocation, searchTerm]);
 
   useEffect(() => {
     isActiveRef.current = true;
@@ -557,14 +496,6 @@ function App() {
   return (
     <Routes>
       <Route
-        path="/analytics"
-        element={withShell(
-          <Suspense fallback={<div className="page-shell-loading">Loading analytics…</div>}>
-            <Analytics />
-          </Suspense>
-        )}
-      />
-      <Route
         path="/methodology"
         element={withShell(
           <Suspense fallback={<div className="page-shell-loading">Loading methodology…</div>}>
@@ -616,7 +547,8 @@ function App() {
           </Suspense>
         )}
       />
-      <Route path="/intel" element={<Navigate to="/analytics" replace />} />
+      <Route path="/intel" element={<Navigate to="/insights" replace />} />
+      <Route path="/analytics" element={<Navigate to="/insights" replace />} />
       <Route
         path="/places"
         element={(
@@ -747,72 +679,19 @@ function App() {
               sourceUnavailable={directoryUnavailable}
               metrics={metrics}
             />
-            <main className="app-main" style={{ padding: 'var(--gutter)' }}>
-              <Suspense fallback={<div className="page-shell-loading">Loading nationwide map…</div>}>
-                <div style={{ maxWidth: 'var(--maxw)', margin: '0 auto' }}>
-                  <div className="map-view-selector" style={{
-                    display: 'flex',
-                    flexWrap: 'wrap',
-                    gap: '4px',
-                    borderBottom: '1px solid var(--line)',
-                    marginBottom: '12px',
-                    width: '100%',
-                    background: 'var(--bg-2)',
-                    padding: '4px',
-                  }}>
-                    {[
-                      { id: 'directory', label: `Directory (${filteredListings.length})` },
-                      { id: 'feed', label: `Live activity (${filteredFeedListings.length || 0})` },
-                      { id: 'epidemic', label: 'HIV / STI context' },
-                      { id: 'heatmap', label: 'Spatial heatmap' },
-                      { id: 'provinces', label: 'Province breakdown' },
-                    ].map((mode) => (
-                      <button
-                        key={mode.id}
-                        onClick={() => setMapSource(mode.id)}
-                        style={{
-                          padding: '10px 16px',
-                          background: mapSource === mode.id ? 'var(--mango-dim)' : 'transparent',
-                          color: mapSource === mode.id ? 'var(--mango)' : 'var(--ink-3)',
-                          border: '1px solid',
-                          borderColor: mapSource === mode.id ? 'var(--mango)' : 'transparent',
-                          borderRadius: 0,
-                          cursor: 'pointer',
-                          fontFamily: 'var(--font-mono)',
-                          fontSize: '11px',
-                          textTransform: 'uppercase',
-                          letterSpacing: '0.08em',
-                          fontWeight: 600,
-                          transition: 'all 0.15s ease',
-                          minHeight: '44px',
-                        }}
-                      >
-                        {mode.label}
-                      </button>
-                    ))}
-                  </div>
-                  <ListingMap
-                    listings={mapSource === 'directory' ? filteredListings : filteredFeedListings}
-                    onCardClick={setSelectedListing}
-                    t={t}
-                    viewKey={`dedicated-map|${mapSource}|${activeLocation}|${activeActivity}|${deferredSearchTerm.trim()}`}
-                    theme={theme}
-                    lastUpdatedAt={dataState.lastLoadedAt}
-                    isRefreshing={dataState.isRefreshing}
-                    dataSource={mapSource === 'directory' ? displayDataState.sourceLabel : mapSource === 'heatmap' ? 'Spatial Density' : 'Feed Activity'}
-                    mapMode={mapSource}
-                  />
-                </div>
+            <main>
+              <Suspense fallback={<div className="page-shell-loading">Loading the map…</div>}>
+                <VenueMap
+                  listings={allListings}
+                  isLoading={dataState.isLoading}
+                  onOpenListing={setSelectedListing}
+                  language={language}
+                  theme={theme}
+                  t={t}
+                />
               </Suspense>
             </main>
             <Footer t={t} lastLoadedAt={dataState.lastLoadedAt} sourceLabel={displayDataState.sourceLabel} />
-            <DistrictComparisonDrawer
-              listings={allListings}
-              isOpen={isDistrictDrawerOpen}
-              onClose={() => setIsDistrictDrawerOpen(false)}
-              onSelectDistrict={(dist) => setActiveLocation(dist)}
-              t={t}
-            />
             {selectedListing && (
               <ListingModal
                 listing={selectedListing}
@@ -916,8 +795,8 @@ function App() {
                     <HeroSection
                       t={t}
                       metrics={metrics}
-                      dataState={displayDataState}
                       intakeSummary={intakeSummary}
+                      language={language}
                     />
                     <LiveIntakeStrip
                       t={t}
@@ -1002,76 +881,6 @@ function App() {
                   />
                 </ErrorBoundary>
                 </section>
-              </div>
-
-              <div
-                id="map-panel"
-                role="tabpanel"
-                style={{
-                  display: activeView === 'map' ? 'flex' : 'none',
-                  minHeight: '750px',
-                  flexDirection: 'column',
-                  width: '100%',
-                  maxWidth: 'var(--maxw)',
-                  margin: '0 auto',
-                  padding: '0 var(--gutter)',
-                }}
-              >
-                <div className="map-view-selector" style={{
-                  display: 'flex',
-                  flexWrap: 'wrap',
-                  gap: '4px',
-                  borderBottom: '1px solid var(--line)',
-                  marginBottom: '12px',
-                  width: '100%',
-                  background: 'var(--bg-2)',
-                  padding: '4px',
-                }}>
-                  {[
-                    { id: 'directory', label: `Directory (${filteredListings.length})`, hint: 'Pinned listings, by province' },
-                    { id: 'feed', label: `Live activity (${filteredFeedListings.length || 0})`, hint: 'Most recent Telegram posts' },
-                    { id: 'epidemic', label: 'HIV / STI context', hint: 'Provincial case data overlaid on inventory' },
-                    { id: 'heatmap', label: 'Spatial heatmap', hint: 'Density by venue cluster' },
-                    { id: 'provinces', label: 'Province breakdown', hint: 'Click to fly, sorted by supply' },
-                  ].map((mode) => (
-                    <button
-                      key={mode.id}
-                      onClick={() => setMapSource(mode.id)}
-                      title={mode.hint}
-                      style={{
-                        padding: '10px 16px',
-                        background: mapSource === mode.id ? 'var(--mango-dim)' : 'transparent',
-                        color: mapSource === mode.id ? 'var(--mango)' : 'var(--ink-3)',
-                        border: '1px solid',
-                        borderColor: mapSource === mode.id ? 'var(--mango)' : 'transparent',
-                        borderRadius: 0,
-                        cursor: 'pointer',
-                        fontFamily: 'var(--font-mono)',
-                        fontSize: '11px',
-                        textTransform: 'uppercase',
-                        letterSpacing: '0.08em',
-                        fontWeight: 600,
-                        transition: 'all 0.15s ease',
-                        minHeight: '44px',
-                      }}
-                    >
-                      {mode.label}
-                    </button>
-                  ))}
-                </div>
-                <Suspense fallback={<section className="section-shell-loading">Loading map…</section>}>
-                  <ListingMap
-                    listings={mapSource === 'directory' ? filteredListings : filteredFeedListings}
-                    onCardClick={setSelectedListing}
-                    t={t}
-                    viewKey={`${mapSource}|${activeLocation}|${activeActivity}|${deferredSearchTerm.trim()}`}
-                    theme={theme}
-                    lastUpdatedAt={dataState.lastLoadedAt}
-                    isRefreshing={dataState.isRefreshing}
-                    dataSource={mapSource === 'directory' ? displayDataState.sourceLabel : mapSource === 'heatmap' ? 'Spatial Density' : 'Feed Activity'}
-                    mapMode={mapSource}
-                  />
-                </Suspense>
               </div>
             </main>
 

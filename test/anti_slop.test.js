@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { translations } from '../src/translations.js';
 
-const COMPONENTS = ['ListingCard', 'ListingMap', 'PlaceGallery', 'ProximityFinder'];
+const COMPONENTS = ['ListingCard', 'VenueMap', 'PlaceGallery', 'ProximityFinder'];
 const NAMESPACES = ['card', 'map', 'places', 'proximity'];
 
 test('public components carry no emoji icons', () => {

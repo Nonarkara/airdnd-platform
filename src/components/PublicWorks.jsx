@@ -1,14 +1,14 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import PageBanner from './PageBanner';
 import { Link } from 'react-router-dom';
 import { buildPublicWorks } from '../lib/publicWorks';
 import './PublicWorks.css';
-import './Analytics.css'; // Reuse analytics CSS for layout
 
 export default function PublicWorks({ listings = [], dataState = {} }) {
   const [area, setArea] = useState('all');
   const [search, setSearch] = useState('');
   const [recentOnly, setRecentOnly] = useState(false);
+  const [showAll, setShowAll] = useState(false);
   const analysis = useMemo(() => buildPublicWorks(listings), [listings]);
   const visible = analysis.rows.filter((row) =>
     (area === 'all' || row.area === area)
@@ -16,26 +16,9 @@ export default function PublicWorks({ listings = [], dataState = {} }) {
     && [row.listing.name, row.listing.location, row.listing.sourceChannel].join(' ').toLowerCase().includes(search.toLowerCase().trim())
   ).sort((a, b) => (b.posted || 0) - (a.posted || 0));
   const date = (value) => value ? new Date(value).toLocaleString('en-GB', { timeZone: 'Asia/Bangkok', dateStyle: 'medium', timeStyle: 'short' }) + ' ICT' : 'Not recorded';
-  const [infrastructure, setInfrastructure] = useState(null);
-
-  useEffect(() => {
-    let cancelled = false;
-    fetch('/data/infrastructure.json')
-      .then((r) => (r.ok ? r.json() : null))
-      .then((data) => { if (!cancelled) setInfrastructure(data); })
-      .catch(() => {});
-    return () => { cancelled = true; };
-  }, []);
-
   return (
-    <div className="an-page pw-page">
-      <header className="an-header">
-        <div className="an-header-meta">
-          <Link to="/">← Directory</Link><span>Public Works · Location evidence</span>
-        </div>
-      </header>
-
-      <PageBanner image="/heroes/methodology.jpg" tone="dark" compact className="an-hero-banner" ariaLabelledBy="pw-title">
+    <div className="pw-page">
+      <PageBanner image="/heroes/methodology.jpg" tone="dark" compact ariaLabelledBy="pw-title">
         <h1 id="pw-title">Where the community places its venues</h1>
         <p>
           Explore the areas named in collected listings, inspect their source evidence, and see where location verification is still missing.
@@ -74,13 +57,14 @@ export default function PublicWorks({ listings = [], dataState = {} }) {
         <div className="pw-scroll"><table>
           <caption>Source locations and reference transit proximity</caption>
           <thead><tr><th scope="col">Venue / source</th><th scope="col">Reported location</th><th scope="col">Location evidence</th><th scope="col">Latest source post</th></tr></thead>
-          <tbody>{visible.map(({ listing, coords, transit, posted }) => <tr key={listing.id}>
+          <tbody>{visible.slice(0, showAll ? undefined : 20).map(({ listing, coords, transit, posted }) => <tr key={listing.id}>
             <th scope="row"><Link to={`/?listing=${encodeURIComponent(listing.id)}`}>{listing.name}</Link><small>{listing.sourceChannel || 'Channel not recorded'}</small></th>
             <td>{listing.location || 'Not recorded'}</td>
             <td>{coords ? <>{coords.join(', ')}<small>{transit ? `${transit.name}: ${transit.km.toFixed(1)} km straight-line (reference)` : 'No transit comparison'}</small></> : listing.mapsUrl ? 'Maps link recorded; coordinates not extracted' : 'Text only; location needs verification'}</td>
             <td>{date(posted)}</td>
           </tr>)}</tbody>
         </table></div>
+        {visible.length > 20 && !showAll && <button type="button" className="pw-more" onClick={() => setShowAll(true)}>Show all {visible.length} venues</button>}
         {visible.length === 0 && !dataState.isLoading && <p>No venues match these filters. Reset filters to restore the directory.</p>}
       </section>
       <section className="pw-section">
@@ -89,52 +73,6 @@ export default function PublicWorks({ listings = [], dataState = {} }) {
         <p>{analysis.located === 0 ? 'No stored venue coordinates are available in this dataset, so station distances are not calculated.' : 'Distances use stored venue coordinates and the app’s curated, incomplete station reference. They are not walking routes or proof of the nearest station on the whole network.'} Area-centre estimates are excluded.</p>
         <p>No official zoning boundaries are connected. This page cannot establish land use, licences or zoning compliance.</p>
       </section>
-      {infrastructure && (
-        <details className="pw-reference"><summary>Legacy infrastructure reference · illustrative, excluded from analysis</summary>
-        <p>The original page used simulated infrastructure data. These retained examples are not official zoning evidence and do not contribute to the counts above.</p>
-        <div className="an-grid">
-          <section className="an-card an-wide">
-            <h2>Transit Corridors (BTS/MRT)</h2>
-            <p className="an-card-sub">
-              Selected station names from the original illustrative reference. This is not a complete network.
-            </p>
-            <div className="an-table">
-              <div className="an-table-head">
-                <span>Line</span>
-                <span>Stations Mapped</span>
-              </div>
-              {infrastructure.transitCorridors.map((corridor) => (
-                <div key={corridor.line} className="an-table-row">
-                  <span style={{ fontWeight: 'bold' }}>{corridor.line}</span>
-                  <span>{corridor.stations.map(s => s.name).join(', ')}</span>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          <section className="an-card an-wide">
-            <h2>Municipal Zoning Districts</h2>
-            <p className="an-card-sub">
-              Illustrative labels only. No verified municipal boundary or parcel-level zoning source is attached.
-            </p>
-            <div className="an-table">
-              <div className="an-table-head">
-                <span>District / Area</span>
-                <span>Zone Type</span>
-                <span>Code</span>
-              </div>
-              {infrastructure.zoningDistricts.map((zone) => (
-                <div key={zone.name} className="an-table-row">
-                  <span>{zone.name}</span>
-                  <span>{zone.type}</span>
-                  <strong style={{ color: 'var(--color-data)' }}>{zone.code}</strong>
-                </div>
-              ))}
-            </div>
-          </section>
-        </div>
-        </details>
-      )}
     </div>
   );
 }

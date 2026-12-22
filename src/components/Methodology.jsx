@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
 import PageBanner from './PageBanner';
 import './Methodology.css';
@@ -511,16 +512,6 @@ function Methodology() {
             </p>
           </div>
           <div className="meth-card">
-            <h3>Provider reputation index</h3>
-            <p>
-              Thai community posts almost never use legal names — they reference workers as
-              <code>น้อง[name]</code>. Mining 30+ unique nicknames across the corpus shows
-              workers move between parlours and accumulate community-driven reputation
-              independent of any business. Productised: per-provider profiles tracked across
-              employers, with sentiment trails and mobility patterns.
-            </p>
-          </div>
-          <div className="meth-card">
             <h3>Channel forensics &middot; subscription tiers</h3>
             <p>
               Channels split cleanly into <strong>aggregators</strong> (high volume, low SNR,
@@ -689,14 +680,9 @@ function Methodology() {
           ไซด์ไลน์ workers are, by definition, absent from registration systems and rarely
           self-identify by tier in their posts. Their presence in the corpus is detectable
           through proxy signals: individual-name posts, no establishment address, very short
-          descriptions, and pricing that falls below the Tier 3 floor. The NGO intervention
-          matrix in the analytics layer uses low price and high anonymity as the two primary
-          detection heuristics.
+          descriptions. None of these identifies a person or a harm: many ordinary shops
+          post the same way. This site does not flag individual listings on that basis.
         </p>
-        <blockquote className="meth-quote">
-          A listing with no name, no photo, and a ฿200 rate is not data-quality noise —
-          it is itself a signal. The gap in the record is the record.
-        </blockquote>
       </section>
 
       {/* ─── §10 Economic architecture of risk ─── */}
@@ -1078,56 +1064,12 @@ function Methodology() {
           what it does say.
         </p>
 
-        {/* Price tier distribution chart */}
-        <div className="meth-diagram">
-          <svg viewBox="0 0 700 200" fill="none" xmlns="http://www.w3.org/2000/svg"
-            className="meth-svg" role="img" aria-label="Price tier distribution and trafficking risk correlation">
-
-            <text x="350" y="18" textAnchor="middle" fill="var(--ink-4)" fontSize="9"
-              fontWeight="500" letterSpacing="3">PRICE TIER DISTRIBUTION · CORPUS VS. TRAFFICKING RISK LITERATURE</text>
-
-            {[
-              { tier: '฿ · Under 300/hr', pct: 28, risk: 72, riskLabel: 'HIGH' },
-              { tier: '฿฿ · 300–600/hr', pct: 44, risk: 35, riskLabel: 'MODERATE' },
-              { tier: '฿฿฿ · 600–1200/hr', pct: 19, risk: 15, riskLabel: 'LOW' },
-              { tier: '฿฿฿฿ · 1200+/hr', pct: 9, risk: 8, riskLabel: 'LOWEST' },
-            ].map(({ tier, pct, risk, riskLabel }, i) => {
-              const y = 35 + i * 38;
-              return (
-                <g key={tier}>
-                  <text x="128" y={y + 13} textAnchor="end" fill="var(--ink-3)" fontSize="9"
-                    fontFamily="monospace">{tier}</text>
-                  {/* Corpus bar */}
-                  <rect x="133" y={y} width={pct * 3.5} height="14" fill="#f59e0b" opacity="0.6" />
-                  <text x={133 + pct * 3.5 + 4} y={y + 11} fill="#f59e0b" fontSize="9"
-                    fontFamily="monospace">{pct}% of corpus</text>
-                  {/* Risk indicator */}
-                  <rect x="133" y={y + 16} width={risk * 3.5} height="8" fill="var(--mango)" opacity="0.35" />
-                  <text x={133 + risk * 3.5 + 4} y={y + 23} fill="var(--mango)80" fontSize="8"
-                    fontFamily="monospace">{riskLabel} trafficking risk</text>
-                </g>
-              );
-            })}
-
-            <text x="350" y="190" textAnchor="middle" fill="var(--ink-4)" fontSize="8"
-              fontFamily="monospace">RISK CORRELATION BASED ON UNODC / ILO SECTOR ANALYSIS · NOT INDIVIDUAL LISTING DETERMINATION</text>
-          </svg>
-        </div>
-
         <p>
-          Price tier is a structural risk indicator, not an individual determination. UNODC
-          and ILO sector analyses consistently find that the lowest-price tier of commercial
-          sex work in destination countries has the highest prevalence of trafficking victims
-          — because victims under debt bondage cannot negotiate price and operators in the
-          coercive model maximize throughput at minimum wage. A legitimate business competing
-          in the same price band may be entirely unrelated to trafficking; the correlation
-          is population-level, not case-specific.
-        </p>
-        <p>
-          The corpus shows 28% of listings in the under-300 THB/hour band. This does not mean
-          28% of listings involve trafficking. It means 28% of listed businesses are in the
-          price tier where trafficking prevalence, at the population level, is highest.
-          The distinction matters.
+          An earlier version of this section charted the corpus by price tier beside a
+          trafficking-risk score. Those percentages were not computed from the posts and have
+          been removed. Very few shops state a price at all (the current count is
+          on <Link to="/insights">Insights</Link>), so this corpus cannot be sorted by price,
+          and nothing here should be read as a risk rating of any business.
         </p>
 
         <div className="meth-grid">
@@ -1136,8 +1078,7 @@ function Methodology() {
             <p>
               Geographic concentration of listings relative to known migration corridors
               (Nonthaburi, Lat Phrao, Ram Inthra — all high in this corpus — correspond
-              to documented migrant worker residential zones). Price tier distribution
-              as a structural risk indicator. Temporal posting patterns suggesting shift-based
+              to documented migrant worker residential zones). Temporal posting patterns suggesting shift-based
               work typical of managed operations. Photo reuse across listings suggesting
               shared image assets from a common operator.
             </p>

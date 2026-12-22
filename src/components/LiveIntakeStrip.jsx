@@ -47,6 +47,9 @@ function LiveIntakeStrip({ t, listings, intakeSummary, lastLoadedAt }) {
     })
     .slice(0, MAX_ITEMS);
 
+  // The masthead already says when posts stopped. An empty strip adds nothing.
+  if (tickerItems.length === 0) return null;
+
   return (
     <section className={`live-intake-strip${isStale ? ' is-stale' : ''}`} aria-label={t.intake.tickerLabel} aria-live="polite">
       <div className="live-intake-label">
@@ -55,8 +58,7 @@ function LiveIntakeStrip({ t, listings, intakeSummary, lastLoadedAt }) {
       </div>
 
       <div className="live-intake-marquee">
-        {tickerItems.length > 0 ? (
-          <div className="live-intake-track">
+        <div className="live-intake-track">
             {tickerItems.map((listing, index) => {
               const listingTimestamp = getListingTimestamp(listing) || getIngestTimestamp(listing);
 
@@ -72,10 +74,7 @@ function LiveIntakeStrip({ t, listings, intakeSummary, lastLoadedAt }) {
                 </article>
               );
             })}
-          </div>
-        ) : (
-          <p className="live-intake-empty">{t.intake.empty}</p>
-        )}
+        </div>
       </div>
     </section>
   );

@@ -1,71 +1,55 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
+import photoAudit from '../lib/photoReuseAudit.json';
+import { insightsText } from './insightsText';
 import PageBanner from './PageBanner';
 import './Insights.css';
 
-// ─── Deep Insights — four ways to read the archive ───────────────────────────
-// One dataset, four professional audiences: seekers, health researchers,
-// social-work researchers, data engineers. Every number loads from
-// public/insights.json (rebuilt at deploy from the full Firestore corpus);
-// every block carries its source and its limitation.
+const LOCALES = { en: 'en-GB', th: 'th-TH', zh: 'zh-CN', ko: 'en-GB' };
+const HOUR_ORDER = Array.from({ length: 24 }, (_, i) => (i + 6) % 24); // the day starts at six, so the night reads in one piece
+const fill = (template, values) => template.replace(/\{(\w+)\}/g, (whole, key) => values[key] ?? whole);
+const clock = (hour) => `${String(hour).padStart(2, '0')}:00`;
 
-const LENSES = [
-  { id: 'seeker', num: '01', label: 'Finding a massage', who: 'For seekers' },
-  { id: 'health', num: '02', label: 'Public health', who: 'For health professionals' },
-  { id: 'social', num: '03', label: 'Social research', who: 'For sex-work & social-work researchers' },
-  { id: 'systems', num: '04', label: 'Data systems', who: 'For data analysts & engineers' },
-];
-
-function Big({ v, unit, tone }) {
+function Finding({ title, basis, children, chart }) {
   return (
-    <div className="ins-big">
-      <span className={`ins-big__v${tone ? ` ins-big__v--${tone}` : ''}`}>{v}</span>
-      {unit && <span className="ins-big__u">{unit}</span>}
-    </div>
-  );
-}
-
-function Block({ title, children }) {
-  return (
-    <article className="ins-block">
-      <h3 className="ins-block__title">{title}</h3>
-      {children}
-    </article>
-  );
-}
-
-function Src({ children }) {
-  return <p className="ins-src">{children}</p>;
-}
-
-function BarRow({ label, value, max, accent }) {
-  return (
-    <div className="ins-bar">
-      <span className="ins-bar__label">{label}</span>
-      <div className="ins-bar__track">
-        <div
-          className={`ins-bar__fill${accent ? ' is-accent' : ''}`}
-          style={{ width: `${Math.max(1, Math.round(100 * value / Math.max(1, max)))}%` }}
-        />
+    <section className="finding">
+      <div className="finding__text">
+        <h2>{title}</h2>
+        {children}
+        <p className="finding__basis">{basis}</p>
       </div>
-      <span className="ins-bar__value">{value.toLocaleString()}</span>
-    </div>
+      <div className="finding__chart">{chart}</div>
+    </section>
   );
 }
 
-function HourClock({ hours }) {
-  const max = Math.max(1, ...hours);
-  const peak = hours.indexOf(Math.max(...hours));
+/** One row per item: label, bar, number. The number is the value; the bar only compares. */
+function Bars({ rows, max = Math.max(...rows.map((row) => row.value), 1), format }) {
   return (
-    <div className="ins-clock" role="img" aria-label={`Posting activity by hour, peak ${peak}:00`}>
-      {hours.map((n, h) => (
-        <div key={h} className="ins-clock__col" title={`${String(h).padStart(2, '0')}:00 — ${n}`}>
-          <div
-            className={`ins-clock__bar${h === peak ? ' is-peak' : ''}`}
-            style={{ height: `${Math.max(2, Math.round(52 * n / max))}px` }}
-          />
-          {h % 6 === 0 && <span className="ins-clock__tick">{String(h).padStart(2, '0')}</span>}
+    <dl className="bars">
+      {rows.map((row) => (
+        <div key={row.label} className={row.mark ? 'is-marked' : undefined}>
+          <dt>{row.label}</dt>
+          <dd><i style={{ width: `${(100 * row.value) / max}%` }} /><span>{format(row.value)}</span></dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+function Columns({ label, columns, tick, mark }) {
+  const max = Math.max(...columns.map((column) => column.value), 1);
+  const labelled = mark || columns.reduce((best, column) => (column.value > best.value ? column : best), columns[0]);
+  return (
+    <div className="columns" role="img" aria-label={`${label}: ${columns.map((c) => `${c.label} ${c.value}`).join(', ')}`}>
+      {columns.map((column, i) => (
+        <div key={column.label} className={mark?.key === column.key ? 'is-marked' : undefined} title={`${column.label}: ${column.value}`}>
+          <i style={{ height: `${(100 * column.value) / max}%` }} />
+          {column.key === labelled.key && (
+            <span className="columns__value" style={{ bottom: `${(100 * column.value) / max}%` }}>{mark ? `${mark.label} ${column.value}` : column.value}</span>
+          )}
+          <span className="columns__tick">{tick(column, i)}</span>
         </div>
       ))}
     </div>
@@ -73,315 +57,175 @@ function HourClock({ hours }) {
 }
 
 export default function Insights() {
-  const { t } = useLanguage();
-  const page = t.pages?.insights || {};
+  const { language } = useLanguage();
+  const text = insightsText[language] || insightsText.en;
   const [data, setData] = useState(null);
-  const [lens, setLens] = useState('seeker');
+  const [names, setNames] = useState(null);
+  const [failed, setFailed] = useState(false);
+  const [now] = useState(() => new Date());
 
   useEffect(() => {
     let cancelled = false;
-    fetch('/insights.json')
-      .then(r => (r.ok ? r.json() : null))
-      .then(j => { if (!cancelled) setData(j); })
-      .catch(() => {});
+    const get = (url) => fetch(url).then((r) => (r.ok ? r.json() : Promise.reject(new Error(`${url} ${r.status}`))));
+    get('/data/market.json').then((json) => { if (!cancelled) setData(json); }).catch(() => { if (!cancelled) setFailed(true); });
+    get('/insights.json').then((json) => { if (!cancelled) setNames(json); }).catch(() => {});
     return () => { cancelled = true; };
   }, []);
 
-  const d = data;
-  const funnel = useMemo(() => {
-    if (!d) return null;
-    const msgs = d.corpus.messagesTotal || 0;
-    return {
-      msgs,
-      posts: d.corpus.personaPosts,
-      businesses: d.corpus.uniqueBusinesses,
-      yield: msgs ? (100 * d.corpus.personaPosts / msgs).toFixed(1) : null,
-      compression: msgs ? Math.round(msgs / d.corpus.uniqueBusinesses) : null,
-    };
-  }, [d]);
+  if (!data) return <p className="ins-loading" role="status">{failed ? text.failed : text.loading}</p>;
 
-  if (!d) {
-    return <div className="ins-page"><p className="ins-loading">Loading the archive…</p></div>;
-  }
+  const { posting, directory, prices, archive, history } = data;
+  const locale = LOCALES[language] || 'en-GB';
+  const num = (value) => Number(value).toLocaleString(locale);
+  const day = (iso, options = { day: 'numeric', month: 'long', year: 'numeric' }) => new Date(iso).toLocaleDateString(locale, { timeZone: 'Asia/Bangkok', ...options });
+  const span = { posts: num(posting.posts), from: day(posting.from), to: day(posting.to) };
+  const venues = num(directory.venues);
+  const say = (key, part, values = {}) => fill(text[key][part], values);
+  const basis = (key, values) => fill(text.basis, { basis: say(key, 'basis', values) });
 
-  const active = LENSES.find(l => l.id === lens);
-  const priceEntries = Object.entries(d.prices.hist).map(([b, n]) => [Number(b), n]).sort((a, b) => a[0] - b[0]);
-  const maxPrice = Math.max(...priceEntries.map(([, n]) => n), 1);
-  const aliasEntries = Object.entries(d.corpus.aliasDist);
-  const maxAlias = Math.max(...aliasEntries.map(([, n]) => n), 1);
-  const euph = Object.entries(d.euphemisms).sort((a, b) => b[1] - a[1]);
-  const maxEuph = Math.max(...euph.map(([, n]) => n), 1);
-  const topChannelShare = d.channels.shares.length
-    ? Math.round(100 * d.channels.shares[0][1] / d.corpus.personaPosts)
-    : 0;
+  const hourNow = (now.getUTCHours() + 7) % 24;
+  const { openByHour, stated } = directory.hours;
+  const topChannels = posting.channels.slice(0, 2);
+  const provinceName = (p) => (language === 'th' && p.nameTh) || p.name;
+  const topProvince = directory.provinces[0];
+  const appearances = photoAudit.verifiedPostAppearances / photoAudit.imagesWithVerifiedHistory;
+  const hourTick = (column) => (column.key % 6 === 0 ? clock(column.key) : '');
+  const hourly = (values) => HOUR_ORDER.map((h) => ({ key: h, label: clock(h), value: values[h] }));
 
   return (
     <div className="ins-page">
       <PageBanner image="/heroes/insights.jpg" tone="light" compact ariaLabelledBy="insights-title">
-        <h1 id="insights-title">{page.title || 'One archive, four professions'}</h1>
-        <p className="ins-lead">
-          {(page.lead || '{messages} Telegram messages, distilled to {posts} listings from {businesses} real businesses. The same data answers different questions depending on who is asking. Choose your profession — every figure below states its source and what it cannot claim.')
-            .replace('{messages}', d.corpus.messagesTotal?.toLocaleString() || '—')
-            .replace('{posts}', d.corpus.personaPosts?.toLocaleString() || '—')
-            .replace('{businesses}', String(d.corpus.uniqueBusinesses ?? '—'))}
-        </p>
-        <div className="ins-links">
-          <Link to="/">{page.inventory || 'Inventory'}</Link>
-          <Link to="/methodology">{page.method || 'Method'}</Link>
-          <Link to="/health">{page.health || 'HIV / STI layer'}</Link>
-          <a href="/dataset_aggregate.json" download>{page.download || 'Download dataset · 91 rows'}</a>
-        </div>
+        <h1 id="insights-title">{text.title}</h1>
+        <p className="ins-lead">{fill(text.lead, { ...span, venues })}{data.source === 'snapshot' && ` ${text.leadSnapshot}`}</p>
       </PageBanner>
 
-      <nav className="ins-lenses" aria-label="Audience lenses">
-        {LENSES.map(l => (
-          <button
-            key={l.id}
-            type="button"
-            className={lens === l.id ? 'is-on' : ''}
-            onClick={() => setLens(l.id)}
-            aria-pressed={lens === l.id}
+      <div className="findings">
+        {stated > 0 && (
+          <Finding
+            title={say('open', 'title', { late: openByHour[23], stated })}
+            basis={basis('open', { stated, venues })}
+            chart={<Columns label={text.open.chart} columns={hourly(openByHour)} tick={hourTick} mark={{ key: hourNow, label: text.now }} />}
           >
-            <span className="ins-lenses__num">{l.num}</span>
-            {l.label}
-          </button>
-        ))}
-      </nav>
-
-      <p className="ins-who">{active.who}</p>
-
-      {/* ══ 01 · SEEKER ══════════════════════════════════════════════════════ */}
-      {lens === 'seeker' && (
-        <div className="ins-grid">
-          <Block title="The price is not a negotiation">
-            <Big v={`฿${d.prices.median}`} unit="/hr — and the 25th and 75th percentile are the same number" tone="accent" />
             <p>
-              Across {d.prices.mentions} mined price mentions, the lower quartile, median, and upper
-              quartile are all ฿{d.prices.median}. This is an institutional norm, not a market price —
-              quoting it signals you know the market. A ฿500–700 quote marks the premium tier
-              (private rooms, hotel outcall), not an opening bid.
+              {say('open', 'body', {
+                evening: openByHour[21],
+                midnight: directory.hours.pastMidnight,
+                clock: now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Bangkok' }),
+                current: openByHour[hourNow],
+              })}
             </p>
-            <div className="ins-bars">
-              {priceEntries.map(([b, n]) => (
-                <BarRow key={b} label={`฿${b}${b >= 1000 ? '+' : ''}`} value={n} max={maxPrice} accent={b === 200} />
-              ))}
-            </div>
-            <Src>Text-mined from listing posts. Cannot say: final prices paid, tips, or add-on charges.</Src>
-          </Block>
+          </Finding>
+        )}
 
-          <Block title="Call in the morning, visit before eleven">
-            <HourClock hours={d.postingHours} />
-            <p>
-              Operators build the day's roster at 09:00 — that is when photo sets and availability go out.
-              Of the businesses observed, {d.closing.evening.toLocaleString()} listing-posts state closing
-              at 21:00–23:00; {d.closing.afterMidnight.toLocaleString()} advertise past 01:00. If you need
-              late-night service it exists, but it is the minority register — and check the freshness
-              stamp ("2h ago") on any card before calling: only {d.activity.active7d} of
-              {' '}{d.corpus.uniqueBusinesses} businesses posted in the last 7 days.
-            </p>
-            <Src>Posting timestamps (UTC+7) and stated hours. Cannot say: actual door hours — only what operators claim.</Src>
-          </Block>
+        <Finding
+          title={say('price', 'title', { stating: num(prices.statingAPrice), businesses: num(prices.businesses) })}
+          basis={basis('price', {})}
+          chart={<Bars format={num} rows={[{ label: text.price.yes, value: prices.statingAPrice, mark: true }, { label: text.price.no, value: prices.businesses - prices.statingAPrice }]} />}
+        >
+          <p>{prices.hourly ? say('price', 'withMedian', { n: prices.hourly.businesses, median: num(prices.hourly.median), low: num(prices.hourly.low), high: num(prices.hourly.high) }) : text.price.body}</p>
+          <p>{text.price.correction}</p>
+        </Finding>
 
-          <Block title='What the "5 IDs" badge means'>
-            <p>
-              A shop posting under many names is not a scam signal here — it is feed marketing.
-              One business in this archive posts under {d.corpus.maxAliases} names. The directory
-              collapses every persona to its phone number, so the card you see is the business,
-              with its identity count shown honestly. Use the grey-score label the same way:
-              it reads the post's own vocabulary, nothing else.
-            </p>
-            <Src>Phone-number dedup; see /methodology. Cannot say: service quality — no review system exists in these channels.</Src>
-          </Block>
-        </div>
-      )}
+        <Finding
+          title={say('photos', 'title', { times: appearances.toLocaleString(locale, { maximumFractionDigits: 0 }) })}
+          basis={basis('photos', { date: day(photoAudit.auditDate) })}
+          chart={(
+            <Bars
+              format={num}
+              rows={[
+                { label: text.photos.checked, value: photoAudit.imagesWithVerifiedHistory },
+                { label: text.photos.reposted, value: photoAudit.imagesReposted },
+                { label: text.photos.across, value: photoAudit.imagesAcrossChannels },
+              ]}
+            />
+          )}
+        >
+          <p>{say('photos', 'body', { checked: num(photoAudit.imagesWithVerifiedHistory), reposted: num(photoAudit.imagesReposted), across: num(photoAudit.imagesAcrossChannels) })}</p>
+        </Finding>
 
-      {/* ══ 02 · HEALTH ══════════════════════════════════════════════════════ */}
-      {lens === 'health' && (
-        <div className="ins-grid">
-          <Block title="A complete venue census is actually feasible">
-            <Big v={d.corpus.uniqueBusinesses} unit="venues cover the entire observed market" tone="accent" />
-            <p>
-              The apparent thousands of listings reduce to {d.corpus.uniqueBusinesses} phone-verified
-              venues — {contactLine(d)}. A venue-level outreach program (testing, PrEP information,
-              occupational safety) could reach this entire market segment with a two-person team.
-              The archive is effectively a live sampling frame that no health agency currently has.
-            </p>
-            <Src>Live corpus rollup. Cannot say: worker headcount per venue — only venue-level contact.</Src>
-          </Block>
+        <Finding
+          title={say('repeat', 'title', { share: Math.round(posting.repetition.repeatShare) })}
+          basis={basis('repeat', span)}
+          chart={<Bars format={num} rows={[{ label: text.repeat.sent, value: posting.repetition.postsCompared }, { label: text.repeat.distinct, value: posting.repetition.distinctTexts, mark: true }]} />}
+        >
+          <p>{say('repeat', 'body', { posts: num(posting.repetition.postsCompared), distinct: num(posting.repetition.distinctTexts), cross: Math.round(posting.repetition.crossPostedShare) })}</p>
+        </Finding>
 
-          <Block title="The outreach window is one month wide">
-            <Big v={`${d.activity.avgLifespanDays}d`} unit="mean observed venue lifespan in-channel" />
-            <p>
-              Only {d.activity.active7d} of {d.corpus.uniqueBusinesses} venues posted in the last week;
-              {' '}{d.activity.active30d} in the last month. Mean observed posting lifespan is
-              {' '}{d.activity.avgLifespanDays} days (max {d.activity.maxLifespanDays}). Any quarterly-cycle
-              outreach design misses roughly half this market between waves — engagement has to ride the
-              channel's own rhythm, which peaks at 09:00 daily.
-            </p>
-            <Src>First/last-seen per phone. Lifespan is censored — venues may operate offline after leaving the channel.</Src>
-          </Block>
+        {names?.corpus?.aliasDist && (
+          <Finding
+            title={say('names', 'title', { max: names.corpus.maxAliases })}
+            basis={basis('names', { date: day(names.generatedAt) })}
+            chart={<Bars format={num} rows={Object.entries(names.corpus.aliasDist).map(([k, value]) => ({ label: k === '1' ? text.names.one : `${k.replace('-', '–')} ${text.names.unit}`, value, mark: k === '20+' }))} />}
+          >
+            <p>{say('names', 'body', { posts: num(names.corpus.personaPosts), businesses: num(names.corpus.uniqueBusinesses), single: num(names.corpus.aliasDist['1']) })}</p>
+          </Finding>
+        )}
 
-          <Block title="The wage structure is the risk structure">
-            <Big v="฿100" unit="/hr therapist take at the ฿200 norm, 50/50 split" tone="accent" />
-            <p>
-              At the fixed ฿{d.prices.median} price with the industry's standard split, a therapist's
-              hour nets ฿100 — Bangkok's minimum wage equivalent only at full utilisation. That
-              arithmetic is the occupational-health lever: no-work-no-pay plus fixed prices means
-              declining a client has a direct wage cost. Interventions that ignore the piece-rate
-              economics will not change behaviour. See the concurrent
-              {' '}<Link to="/health">HIV / STI layer</Link> for geography.
-            </p>
-            <Src>Mined prices + industry-reported split convention (no official statistics on splits exist).</Src>
-          </Block>
-        </div>
-      )}
+        <Finding
+          title={say('where', 'title', { top: num(topProvince.venues), venues, province: provinceName(topProvince) })}
+          basis={basis('where', { venues })}
+          chart={<Bars format={num} rows={directory.provinces.slice(0, 8).map((p, i) => ({ label: provinceName(p), value: p.venues, mark: i === 0 }))} />}
+        >
+          <p>{say('where', 'body', { named: num(directory.districtNamed), venues })} <Link to="/map">{text.where.link}</Link></p>
+        </Finding>
 
-      {/* ══ 03 · SOCIAL RESEARCH ═════════════════════════════════════════════ */}
-      {lens === 'social' && (
-        <div className="ins-grid">
-          <Block title="Personas are inventory">
-            <div className="ins-bars">
-              {aliasEntries.map(([k, n]) => (
-                <BarRow key={k} label={`${k} name${k === '1' ? '' : 's'}`} value={n} max={maxAlias} accent={k === '20+'} />
-              ))}
-            </div>
-            <p>
-              Half the businesses post under one name; two post under twenty or more (max
-              {' '}{d.corpus.maxAliases}). Identity rotation is labour: each persona gets photos, a
-              personality, a posting schedule. It serves the feed algorithm (fresh names surface),
-              and it serves deniability (no persistent identity accumulates a record). The persona—
-              not the shop, not the worker—is the unit of marketing in this economy.
-            </p>
-            <Src>Alias distribution over phone-deduped businesses. Cannot say: whether personas map to real individual workers.</Src>
-          </Block>
+        <Finding
+          title={say('reach', 'title', { phone: num(directory.contact.phone), venues, line: num(directory.contact.line) })}
+          basis={basis('reach', { venues, asOf: day(directory.asOf) })}
+          chart={<Bars format={num} max={directory.venues} rows={['phone', 'line', 'maps', 'telegram'].map((key) => ({ label: text.reach[key], value: directory.contact[key] }))} />}
+        >
+          <p>{say('reach', 'body', { maps: num(directory.contact.maps), active: num(directory.activeLast7Days), venues })}</p>
+        </Finding>
 
-          <Block title="The euphemism gradient is the register system">
-            <div className="ins-bars">
-              {euph.map(([k, n]) => (
-                <BarRow key={k} label={k} value={n} max={maxEuph} accent={k === 'aroma'} />
-              ))}
-            </div>
-            <p>
-              "Aroma" appears in {d.euphemisms.aroma} posts — the load-bearing word of the alibi
-              structure. The vocabulary is shared across the สายขาว/สายดำ continuum; what
-              distinguishes registers is combination and hour, not any single term. The field notes
-              in <Link to="/sociology">Sociology</Link> and the matching model in
-              {' '}<Link to="/matching">The Match</Link> unpack this vocabulary in detail.
-            </p>
-            <Src>Regex counts over post text. Cannot say: intent of any individual post — registers are corpus-level patterns.</Src>
-          </Block>
+        <Finding
+          title={say('hours', 'title', { start: clock(posting.busiest.startHour), end: clock(posting.busiest.endHour) })}
+          basis={basis('hours', span)}
+          chart={<Columns label={text.hours.chart} columns={hourly(posting.byHour)} tick={hourTick} />}
+        >
+          <p>{say('hours', 'body', { share: Math.round(posting.busiest.share) })}</p>
+        </Finding>
 
-          <Block title="One broker controls the visibility market">
-            <Big v={d.channels.hhi.toLocaleString()} unit={`HHI — ${topChannelShare}% of posts flow through one channel`} tone="accent" />
-            <p>
-              A Herfindahl–Hirschman Index above 2,500 marks a highly concentrated market; this one
-              scores {d.channels.hhi.toLocaleString()}. The channel operator is a de-facto broker:
-              visibility, and therefore income, depends on one intermediary's feed. For researchers
-              of platform labour, this is gig-economy dependency without the platform company —
-              reconstructed socially inside a messaging app.
-            </p>
-            <Src>Post counts per source channel. Cannot say: financial arrangements between shops and channel operators.</Src>
-          </Block>
+        {posting.channels.length > 2 && (
+          <Finding
+            title={say('channels', 'title', { share: Math.round(topChannels.reduce((sum, c) => sum + c.share, 0)) })}
+            basis={basis('channels', { ...span, count: posting.channels.length })}
+            chart={<Bars format={num} rows={posting.channels.slice(0, 8).map((c, i) => ({ label: c.name, value: c.posts, mark: i < 2 }))} />}
+          >
+            <p>{say('channels', 'body', { first: Math.round(topChannels[0].share) })}</p>
+          </Finding>
+        )}
 
-          <Block title="Ethics of this archive">
-            <p>
-              Everything here comes from public broadcast channels. The platform surfaces business
-              contact information only; the downloadable dataset masks phone numbers and excludes
-              person-style persona names, publishing business-style names alone. Photos flagged by
-              the NSFW screen are withheld from display while records are retained for audit.
-              This is observation of a public marketplace, not surveillance of individuals — and
-              the line between those two is exactly what we ask researchers using this data to hold.
-            </p>
-            <Src><a href="/dataset_aggregate.json" download>dataset_aggregate.json</a> · 91 rows, aggregate-only. Full method: <Link to="/methodology">/methodology</Link>.</Src>
-          </Block>
-        </div>
-      )}
+        {/* Ten of seventeen is not a concentration; ten of thirty starts to be. */}
+        {posting.businesses.identified >= 30 && (
+          <Finding
+            title={say('loud', 'title', { share: Math.round(posting.businesses.topTenShare) })}
+            basis={basis('loud', { posts: num(posting.businesses.postsWithPhone), count: num(posting.businesses.identified) })}
+            chart={null}
+          >
+            <p>{say('loud', 'body', { median: num(posting.businesses.medianPosts), max: num(posting.businesses.maxPosts) })}</p>
+          </Finding>
+        )}
 
-      {/* ══ 04 · DATA SYSTEMS ════════════════════════════════════════════════ */}
-      {lens === 'systems' && (
-        <div className="ins-grid">
-          <Block title={`The funnel: ${funnel.compression?.toLocaleString() || '—'} messages per business`}>
-            <div className="ins-funnel">
-              <div className="ins-funnel__step">
-                <span className="ins-funnel__v">{funnel.msgs.toLocaleString()}</span>
-                <span className="ins-funnel__l">raw messages</span>
-              </div>
-              <span className="ins-funnel__arrow">→</span>
-              <div className="ins-funnel__step">
-                <span className="ins-funnel__v">{funnel.posts.toLocaleString()}</span>
-                <span className="ins-funnel__l">extracted listings ({funnel.yield}%)</span>
-              </div>
-              <span className="ins-funnel__arrow">→</span>
-              <div className="ins-funnel__step">
-                <span className="ins-funnel__v ins-funnel__v--accent">{funnel.businesses}</span>
-                <span className="ins-funnel__l">unique businesses</span>
-              </div>
-            </div>
-            <p>
-              A 30-second polling loop over 12 channels yields {funnel.yield}% extractable listings;
-              phone-key deduplication then compresses {d.corpus.duplicationFactor}× to ground truth.
-              The lesson for any community-scraping system: the entity-resolution key (here, the phone
-              number) is worth more than the extraction model. Without it this directory would be
-              {' '}{d.corpus.personaPosts.toLocaleString()} entries of noise.
-            </p>
-            <Src>Pipeline counters, deploy-time. Yield varies by channel type — broadcast channels run far higher than chat groups.</Src>
-          </Block>
+        {archive && history?.length > 1 && (
+          <Finding
+            title={say('history', 'title', { messages: num(archive.messages), photos: num(archive.photos) })}
+            basis={basis('history', {})}
+            chart={<Columns label={text.history.chart} columns={history.slice(-24).map((m) => ({ key: m.month, label: m.month, value: m.messages }))} tick={(c, i) => (i % 6 === 0 ? c.label : '')} />}
+          >
+            <p>{say('history', 'body', { since: day(`${archive.since}-15`, { month: 'long', year: 'numeric' }) })}</p>
+          </Finding>
+        )}
 
-          <Block title="Dedup cascade: the key beats the model">
-            <p>
-              Three layers, checked in order: <strong>phone number</strong> (catches the 40× — one
-              operator, 45 names), <strong>exact name + location</strong>, then <strong>fuzzy
-              name</strong> (Thai prefix stripping, 10-char minimum). Gemini extracts fields, but
-              every consequential merge decision is deterministic — the AI is confined to parsing,
-              never identity. That split is what makes the numbers auditable.
-            </p>
-            <Src>scripts/listing_pipeline.js. Residual risk: businesses that rotate phone numbers are counted twice — observed rarely.</Src>
-          </Block>
-
-          <Block title="Failure log — kept honestly">
-            <ul className="ins-log">
-              <li>
-                <span className="ins-log__tag">522 · 12 days</span>
-                Free-tier Supabase went unreachable mid-July and stayed down. The frontend survived
-                because reads had been flipped to Firestore-first; the archive writes did not.
-              </li>
-              <li>
-                <span className="ins-log__tag">hang · 3 days</span>
-                The scraper blocked on Supabase calls that had no timeout — a process ran for three
-                days syncing nothing. Fix: an <code>AbortSignal.timeout(8s)</code> fetch on every
-                client. A distributed system without deadlines is a distributed deadlock.
-              </li>
-              <li>
-                <span className="ins-log__tag">20k files</span>
-                The photo archive outgrew Cloudflare Pages' file cap. Fix: deploy only the
-                displayable set (hero + 8 per business); the archive stays local.
-              </li>
-            </ul>
-            <Src>Real incidents from this system's operation, June–July 2026. Post-mortems in the repo history.</Src>
-          </Block>
-
-          <Block title="Total infrastructure cost: zero">
-            <p>
-              Telegram API, Gemini extraction, Firestore reads, Cloudflare Pages hosting, Google
-              Sheets backup — every component rides a free tier. One person, no hardware, operating
-              a {d.corpus.messagesTotal?.toLocaleString()}-message archive with
-              {' '}{d.corpus.photosArchived.toLocaleString()} photos. The replicable claim: any
-              community that broadcasts its supply can be turned into structured intelligence at
-              zero marginal cost. The stack is documented in <Link to="/methodology">Method</Link>;
-              the aggregate data is <a href="/dataset_aggregate.json" download>downloadable</a>.
-            </p>
-            <Src>Cost audit, Jul 2026. Caveat: free tiers fail without SLAs — see the failure log above; $0 buys zero recourse.</Src>
-          </Block>
-        </div>
-      )}
-
-      <footer className="ins-foot">
-        <span>Computed {new Date(d.generatedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })} from the full archive · rebuilt at every deploy</span>
-      </footer>
+        <section className="ins-about">
+          <h2>{text.about.title}</h2>
+          <p>{text.about.body}</p>
+          <p className="ins-about__links">
+            <a href="/data/market.json" download>{text.about.data}</a>
+            <a href="/dataset_aggregate.json" download>{text.about.dataset}</a>
+            <Link to="/methodology">{text.about.method}</Link>
+          </p>
+        </section>
+      </div>
     </div>
   );
-}
-
-function contactLine(d) {
-  return `${d.contact.phone}% publish a phone, ${d.contact.line}% a LINE, ${d.contact.maps}% a Maps pin`;
 }
