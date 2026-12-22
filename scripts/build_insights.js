@@ -9,6 +9,9 @@
  *                                   worker persona names EXCLUDED (business
  *                                   names only) — the researcher-grade artifact
  *
+ * Prices are not computed here. Counting every mention let one shop's repeated
+ * line set the "going rate"; src/lib/market_stats.js counts one per business.
+ *
  * Usage: node scripts/build_insights.js [firestore_export.json]
  */
 // The database is closed to client keys, so this script authenticates as a
@@ -37,16 +40,6 @@ async function loadDocs() {
 const normPhone = p => String(p || '').replace(/\D/g, '');
 const maskPhone = p => (p.length >= 7 ? `${p.slice(0, 3)}•••${p.slice(-4)}` : '•••');
 
-function minePrices(text) {
-  const out = [];
-  const matches = String(text || '').matchAll(/(?:฿\s*(\d{2,5})|(\d{2,5})\s*(?:฿|บาท|บ\.|\/ชม))/g);
-  for (const m of matches) {
-    const v = parseInt(m[1] || m[2], 10);
-    if (v >= 100 && v <= 5000) out.push(v);
-  }
-  return out;
-}
-
 // Persona names that read as a person, not a shop — kept OUT of the download.
 // Heuristic: no shop-word and short. Conservative: only publish names carrying
 // a business word.
@@ -67,7 +60,7 @@ for (const d of docs) {
     byPhone.set(key, {
       phone: p, names: new Set(), first: null, last: null,
       mentions: 0, photos: 0, channels: new Set(), cities: new Set(),
-      prices: [], hasLine: false, hasTg: false, hasMaps: false, hours: null,
+      hasLine: false, hasTg: false, hasMaps: false, hours: null,
     });
   }
   const b = byPhone.get(key);
@@ -76,7 +69,6 @@ for (const d of docs) {
   b.photos += (d.allPhotoUrls || []).length || (d.imageUrl ? 1 : 0);
   if (d.sourceChannel) b.channels.add(d.sourceChannel);
   if (d.city) b.cities.add(d.city);
-  b.prices.push(...minePrices([d.rawText, d.description, d.priceLabel].filter(Boolean).join(' ')));
   b.hasLine ||= Boolean(d.lineUrl);
   b.hasTg ||= Boolean(d.telegramUrl);
   b.hasMaps ||= Boolean(d.mapsUrl);
@@ -100,14 +92,6 @@ for (const n of aliasCounts) {
   else if (n <= 9) aliasDist['5-9'] += 1;
   else if (n <= 19) aliasDist['10-19'] += 1;
   else aliasDist['20+'] += 1;
-}
-
-const allPrices = businesses.flatMap(b => b.prices).sort((a, b) => a - b);
-const pct = q => (allPrices.length ? allPrices[Math.floor(allPrices.length * q)] : null);
-const priceHist = {};
-for (const v of allPrices) {
-  const bucket = Math.min(1000, Math.floor(v / 100) * 100);
-  priceHist[bucket] = (priceHist[bucket] || 0) + 1;
 }
 
 const postHours = new Array(24).fill(0);
@@ -189,11 +173,6 @@ const insights = {
     messagesTotal,
     channels: channelShares.length,
   },
-  prices: {
-    mentions: allPrices.length,
-    median: pct(0.5), p25: pct(0.25), p75: pct(0.75), p95: pct(0.95),
-    hist: priceHist,
-  },
   postingHours: postHours,
   postingDays: postDays,
   closing: { byHour: closeByHour, evening, afterMidnight },
@@ -219,7 +198,6 @@ const datasetRows = phoneBusinesses.map(b => ({
   first_seen: b.first, last_seen: b.last,
   post_mentions: b.mentions, photo_count: b.photos,
   channels: [...b.channels], cities: [...b.cities],
-  price_mentions_thb: b.prices.slice(0, 40),
   has_line: b.hasLine, has_telegram: b.hasTg, has_maps: b.hasMaps,
   stated_hours: b.hours,
 })).sort((a, b) => b.post_mentions - a.post_mentions);
@@ -233,6 +211,6 @@ fs.writeFileSync(path.join(PUB, 'dataset_aggregate.json'), JSON.stringify({
   rows: datasetRows,
 }, null, 2));
 
-console.log(`insights.json: ${docs.length} posts → ${phoneBusinesses.length} businesses, ${allPrices.length} price mentions, messages=${messagesTotal}`);
+console.log(`insights.json: ${docs.length} posts → ${phoneBusinesses.length} businesses, messages=${messagesTotal}`);
 console.log(`dataset_aggregate.json: ${datasetRows.length} rows`);
 process.exit(0);

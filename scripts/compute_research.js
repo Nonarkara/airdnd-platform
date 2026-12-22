@@ -3,7 +3,7 @@
  * Sabai Sabai — Field Research Engine.
  *
  * Dr Non gives the framework; the data crunches itself. This script pulls the
- * raw Telegram archive from Supabase (channel_messages, ~85k messages, 2020→
+ * raw Telegram archive from the station's Postgres (channel_messages, 2020→
  * present) and computes an unsupervised sociological read of an informal-labour
  * market that has never been measured this way:
  *
@@ -25,24 +25,19 @@ import 'dotenv/config';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { createClient } from '@supabase/supabase-js';
+import { extractRates, phoneInText, textFingerprint } from '../src/lib/market_stats.js';
+import { closeDataClient, createDataClient } from './lib/local_db.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT = path.join(__dirname, '..');
 
-const SUPABASE_URL = process.env.VITE_SUPABASE_URL;
-const SUPABASE_KEY = process.env.VITE_SUPABASE_SERVICE_ROLE_KEY || process.env.VITE_SUPABASE_ANON_KEY;
 const TZ_OFFSET_HOURS = 7; // Bangkok = UTC+7
 const PAGE = 1000;
 
 const DAY_LABELS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
-if (!SUPABASE_URL || !SUPABASE_KEY) {
-  console.error('[research] Missing Supabase credentials in .env');
-  process.exit(1);
-}
-const sb = createClient(SUPABASE_URL, SUPABASE_KEY);
+const sb = createDataClient();
 
 // ---- helpers ---------------------------------------------------------------
 
@@ -83,8 +78,10 @@ async function pullAll(type, columns) {
       .select(columns)
       .eq('message_type', type)
       .order('message_date', { ascending: true })
+      .order('id', { ascending: true })
       .range(from, from + PAGE - 1);
-    if (error) { console.error(`[research] pull ${type} error:`, error.message); break; }
+    // A partial archive would publish as a real drop in posting. Stop instead.
+    if (error) throw new Error(`pull ${type}: ${error.message}`);
     if (!data || data.length === 0) break;
     rows.push(...data);
     if (data.length < PAGE) break;
@@ -365,24 +362,22 @@ function computeChannelTiers(listings) {
   };
 }
 
-// Pricing — the small fraction of messages that name a baht figure. Numbers are
-// extracted only when adjacent to a price token, and bounded 200–9,999 to avoid
-// phone numbers and clock times. Directional, not audited.
+// Pricing: one figure per business (its median), so a shop that repeats one
+// line all year counts once. Posts without a phone count once per distinct text.
+// Discounts, wages and deposits are excluded in extractRates.
 function computePricing(messages) {
-  const prices = [];
+  const byBusiness = new Map();
   for (const m of messages) {
-    const t = m.message_text || '';
-    if (!/ราคา|บาท|฿|baht/i.test(t)) continue;
-    const re = /(?:ราคา|฿)\s*(\d{3,4})|(\d{3,4})\s*(?:บาท|฿|baht)/gi;
-    let mt;
-    while ((mt = re.exec(t))) {
-      const n = parseInt(mt[1] || mt[2], 10);
-      if (n >= 200 && n <= 9999) prices.push(n);
-    }
+    const rates = extractRates(m.message_text).map((rate) => rate.baht);
+    const key = rates.length && (phoneInText(m.message_text) || textFingerprint(m.message_text));
+    if (!key) continue;
+    if (!byBusiness.has(key)) byBusiness.set(key, []);
+    byBusiness.get(key).push(...rates);
   }
+  const prices = [...byBusiness.values()].map(median);
   if (!prices.length) return { count: 0, buckets: [] };
   const buckets = [
-    { label: '฿200–499', lo: 200, hi: 500, count: 0 },
+    { label: '฿150–499', lo: 150, hi: 500, count: 0 },
     { label: '฿500–999', lo: 500, hi: 1000, count: 0 },
     { label: '฿1,000–1,999', lo: 1000, hi: 2000, count: 0 },
     { label: '฿2,000+', lo: 2000, hi: Infinity, count: 0 },
@@ -396,7 +391,7 @@ function computePricing(messages) {
 // ---- main ------------------------------------------------------------------
 
 async function main() {
-  console.log('[research] pulling corpus from Supabase…');
+  console.log('[research] pulling corpus from Postgres…');
 
   const [{ count: total }, listings, discussions, feedback] = await Promise.all([
     sb.from('channel_messages').select('*', { count: 'exact', head: true }),
@@ -454,4 +449,6 @@ async function main() {
   }, null, 2));
 }
 
-main().catch((e) => { console.error('[research] fatal:', e); process.exit(1); });
+main()
+  .catch((e) => { console.error('[research] fatal:', e); process.exitCode = 1; })
+  .finally(closeDataClient);

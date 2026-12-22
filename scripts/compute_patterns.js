@@ -12,7 +12,7 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { createClient } from '@supabase/supabase-js';
+import { closeDataClient, createDataClient } from './lib/local_db.js';
 import dotenv from 'dotenv';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -20,11 +20,7 @@ const __dirname = path.dirname(__filename);
 const ROOT = path.join(__dirname, '..');
 dotenv.config({ path: path.join(ROOT, '.env') });
 
-const supabase = createClient(
-  process.env.VITE_SUPABASE_URL,
-  process.env.VITE_SUPABASE_SERVICE_ROLE_KEY,
-  { auth: { persistSession: false } },
-);
+const supabase = createDataClient();
 
 const PAGE = 1000;
 async function pullAll(table, columns = '*') {
@@ -37,7 +33,6 @@ async function pullAll(table, columns = '*') {
     all.push(...data);
     if (data.length < PAGE) break;
     from += PAGE;
-    if (from > 100_000) break;
   }
   return all;
 }
@@ -85,51 +80,9 @@ function operatorProfiles(companions) {
     .sort((a, b) => b.branchCount - a.branchCount || b.totalMentions - a.totalMentions);
 }
 
-// ── Pattern 2 — Provider Reputation Index ────────────────────────────────
-// Mine Thai nicknames (น้องX / แม่X / พี่X / อ.X) and bare 2-12 char Thai
-// names from descriptions + raw text. Each nickname → tracked entity with
-// the listings it appears in, channels, and earliest/latest mention dates.
-function providerReputation(companions) {
-  const honorific = /(?:น้อง|แม่|พี่|อ\.\s*)([฀-๿\w]{2,16})/g;
-  const STOP = new Set(['นวด','สปา','ร้าน','ใหม่','ใหญ่','สวย','สาว','สูง','สด','สบาย','sabai','sabaisabai','spa','massage','line','เปิด','โปรโมชั่น','โปรโมชั่นจองตอนนี้']);
-  const idx = new Map();      // nickname → {listings: Set, mentions, channels: Set, earliest, latest}
-  for (const c of companions) {
-    const sources = [c.name, c.description, c.raw_text, c.discussion_notes].filter(Boolean).join(' ');
-    const nicks = new Set();
-    let m;
-    while ((m = honorific.exec(sources)) !== null) {
-      const nm = m[1].trim();
-      if (nm.length >= 2 && !STOP.has(nm.toLowerCase())) nicks.add(nm);
-    }
-    nicks.forEach((n) => {
-      const e = idx.get(n) || { listings: new Set(), channels: new Set(), mentions: 0, earliest: Infinity, latest: 0 };
-      e.listings.add(c.id);
-      if (c.source_channel) e.channels.add(c.source_channel);
-      e.mentions += Number(c.mention_count) || 1;
-      const ts = new Date(c.updated_at || c.created_at).getTime();
-      if (Number.isFinite(ts)) {
-        if (ts < e.earliest) e.earliest = ts;
-        if (ts > e.latest) e.latest = ts;
-      }
-      idx.set(n, e);
-    });
-  }
-  return [...idx.entries()]
-    .map(([nickname, e]) => ({
-      nickname,
-      listingCount: e.listings.size,
-      listingIds: [...e.listings],
-      channelCount: e.channels.size,
-      channels: [...e.channels],
-      mentions: e.mentions,
-      earliest: Number.isFinite(e.earliest) ? new Date(e.earliest).toISOString() : null,
-      latest: e.latest > 0 ? new Date(e.latest).toISOString() : null,
-      ageDays: Number.isFinite(e.earliest) && e.latest > 0 ? +((e.latest - e.earliest) / 86_400_000).toFixed(1) : 0,
-    }))
-    .filter((p) => p.listingCount >= 1)
-    .sort((a, b) => b.listingCount - a.listingCount || b.mentions - a.mentions)
-    .slice(0, 60);
-}
+// Pattern 2 was a "provider reputation index": worker nicknames tracked across
+// shops, channels and dates, published with the site. Removed 2026-12-22. This
+// project publishes businesses, never the people who work in them.
 
 // ── Pattern 3 — Channel Tiers ────────────────────────────────────────────
 // SNR = unique listings / total mentions. Boutique = high SNR + low total
@@ -351,7 +304,6 @@ async function main() {
     generatedAt: new Date().toISOString(),
     counts: { companions: companions.length, messages: messages.length, photos: photos.length },
     operators: operatorProfiles(companions),
-    providers: providerReputation(companions),
     channelTiers: channelTiers(companions, messages),
     geoHeat: geoHeat(companions, messages),
     photoFingerprint: photoFingerprint(companions, photos),
@@ -362,11 +314,13 @@ async function main() {
   fs.writeFileSync(path.join(ROOT, 'public', 'patterns.json'), JSON.stringify(out, null, 0));
   const stat = fs.statSync(path.join(ROOT, 'public', 'patterns.json'));
   console.log(`done in ${((Date.now() - t0) / 1000).toFixed(1)}s · patterns.json ${(stat.size / 1024).toFixed(1)} kB`);
-  console.log(`  operators: ${out.operators.length}, providers: ${out.providers.length}`);
+  console.log(`  operators: ${out.operators.length}`);
   console.log(`  channels: ${out.channelTiers.aggregators.length} aggregators + ${out.channelTiers.boutique.length} boutique`);
   console.log(`  geo: ${out.geoHeat.soi.length} sois + ${out.geoHeat.road.length} roads`);
   console.log(`  photos: ${out.photoFingerprint.reusedHero.length} reused hero, ${out.photoFingerprint.reusedFilenames.length} reused filenames`);
   console.log(`  whisper: ${out.whisperSafety.flaggedListings.length} flagged listings, ${out.whisperSafety.idiomFrequency.length} idioms tracked`);
 }
 
-main().catch((err) => { console.error('FATAL:', err); process.exit(1); });
+main()
+  .catch((err) => { console.error('FATAL:', err); process.exitCode = 1; })
+  .finally(closeDataClient);

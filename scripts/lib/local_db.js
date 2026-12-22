@@ -55,9 +55,12 @@ class Query {
     this.returning = false;
   }
 
-  select(columns = '*') {
-    if (this.mode === 'select') this.columns = columns;
-    else this.returning = true;
+  select(columns = '*', { count, head = false } = {}) {
+    if (this.mode === 'select') {
+      this.columns = columns;
+      this.countRows = count === 'exact';
+      this.headOnly = head;
+    } else this.returning = true;
     return this;
   }
   insert(rows) { this.mode = 'insert'; this.payload = Array.isArray(rows) ? rows : [rows]; return this; }
@@ -76,6 +79,7 @@ class Query {
   lte(c, v) { return this._cond(c, '<=', v); }
   gt(c, v) { return this._cond(c, '>', v); }
   gte(c, v) { return this._cond(c, '>=', v); }
+  ilike(c, v) { return this._cond(c, 'ILIKE', v); }
   in(c, values) {
     this.params.push(Array.isArray(values) ? values : [values]);
     this.where.push(`${ident(c)} = ANY($${this.params.length})`);
@@ -112,6 +116,11 @@ class Query {
   async _run() {
     const t = ident(this.table);
     if (this.mode === 'select') {
+      if (this.countRows) {
+        const { rows } = await this.client.pool.query(`SELECT count(*) AS n FROM ${t}${this._whereSql()}`, this.params);
+        this.total = rows[0].n;
+        if (this.headOnly) return null;
+      }
       const cols = this.columns.trim() === '*' ? '*' : this.columns.split(',').map(ident).join(', ');
       let sql = `SELECT ${cols} FROM ${t}${this._whereSql()}`;
       if (this.orders.length) sql += ` ORDER BY ${this.orders.join(', ')}`;
@@ -174,7 +183,7 @@ class Query {
 
   then(onFulfilled, onRejected) {
     return this._run()
-      .then((data) => ({ data, error: null }), (error) => ({ data: null, error: err(error) }))
+      .then((data) => ({ data, error: null, count: this.total ?? null }), (error) => ({ data: null, error: err(error), count: null }))
       .then(onFulfilled, onRejected);
   }
   catch(onRejected) { return this.then(undefined, onRejected); }

@@ -190,5 +190,15 @@ const slimListings = publicListings.map((listing) => ({
   return Number(right.id || 0) - Number(left.id || 0);
 });
 
+// An empty or half-empty table means the database is wrong, not that the
+// shops closed. Keep the last good directory; the publisher reports the failure.
+const previousCount = (() => {
+  try { return JSON.parse(fs.readFileSync('public/data.json', 'utf8')).length; } catch { return 0; }
+})();
+if (slimListings.length === 0 || (slimListings.length < previousCount / 2 && process.env.SNAPSHOT_ALLOW_SHRINK !== '1')) {
+  console.error(`Refusing to replace ${previousCount} listings with ${slimListings.length}. Set SNAPSHOT_ALLOW_SHRINK=1 if this is intended.`);
+  process.exit(1);
+}
+
 fs.writeFileSync('public/data.json', JSON.stringify(slimListings, null, 2));
 console.log(`Refreshed public/data.json with ${slimListings.length} canonical public listing(s).`);

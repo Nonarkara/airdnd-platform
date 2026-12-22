@@ -149,3 +149,11 @@ test('the placement verdict survives export and re-import unchanged', async () =
     assert.deepEqual(reread[0][field], exported[0][field], field);
   }
 });
+
+test('short names inside longer words do not move a shop to another province', () => {
+  const at = (text) => resolvePlace(text, index)?.province?.en || null;
+  assert.notEqual(at('ถ.เสนานิคม 1 ซอย 42 ลาดพร้าว-วังหิน'), 'Nan');
+  assert.notEqual(at('จากถนนลาดพร้าวให้มุ่งหน้าไปทาง ลาดพร้าว 71'), 'Chiang Mai');
+  assert.equal(at('อ.เมือง จ.น่าน'), 'Nan');
+  assert.equal(at('ร้านนวด น่าน'), 'Nan');
+});

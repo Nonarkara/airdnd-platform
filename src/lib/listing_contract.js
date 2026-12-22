@@ -295,6 +295,8 @@ const PLACEHOLDER_NAME_RES = [
   /^(?:grand\s*opening|(?:new\s+)?promotion|promo\b|facebook(?:\s*page)?$|ร้านเปิดใหม่?|เปิดร้านใหม่?|เปิดใหม่?|โปรโมชั่น|โปรโมชัน)/i,
   // a date ("เปิดใหม่28/09/69")
   /\d{1,2}[/.-]\d{1,2}[/.-]\d{2,4}/,
+  // directions, or Telegram's own invitation text
+  /^(?:ตั้งอยู่|พิกัด|คุณได้รับคำเชิญ|you(?:'ve| have) been invited)/i,
   // a hashtag or a web address
   /^#/,
   /^(?:https?:\/\/|www\.)|\.(?:com|net|org|co\.th|in\.th)\b/i,

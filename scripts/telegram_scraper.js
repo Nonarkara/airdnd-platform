@@ -27,6 +27,7 @@ import {
 } from './photo_storage.js';
 
 import { cleanDisplayText, normalizeText } from '../src/lib/normalization.js';
+import { phoneInText } from '../src/lib/market_stats.js';
 import { detectIntakeGap, mergeCatchUpPages, CATCH_UP_MAX_PAGES } from '../src/lib/intake_gap.js';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -831,14 +832,14 @@ function buildFallbackListing(cluster, clusterId, sourceLabel) {
   };
 }
 
-function buildFallbackListings(clusters, sourceLabel) {
+export function buildFallbackListings(clusters, sourceLabel) {
   return clusters
     .map((cluster, clusterId) => {
-      // Only accept clusters that have BOTH text and photos from the same sender
-      // This prevents mismatching photos with unrelated text
-      if (cluster.texts.length === 0 || cluster.mediaMessages.length === 0) {
-        return null;
-      }
+      if (cluster.texts.length === 0) return null;
+      // Text and photos from one sender are a listing. Text alone is one too
+      // when it carries a phone number: there is no photo to mismatch, and
+      // the quality gate still has to accept the name and contact.
+      if (cluster.mediaMessages.length === 0 && !phoneInText(cluster.texts.join('\n'))) return null;
       return buildFallbackListing(cluster, clusterId, sourceLabel);
     })
     .filter(Boolean);

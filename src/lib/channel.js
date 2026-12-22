@@ -1,7 +1,7 @@
 // Canonical Telegram channel → slug/label derivation.
 //
 // One rule, shared by the gallery builder (build_place_photos.js), the map
-// deep-link (ListingMap.jsx), and the listing modal archive link
+// deep-link (the map), and the listing modal archive link
 // (ListingModal.jsx). Every consumer must use this — never re-derive inline.
 //
 // The byte-wise contract matters: gallery shard filenames ARE the slug, so a

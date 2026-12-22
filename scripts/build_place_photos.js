@@ -144,7 +144,7 @@ async function main() {
 
   // Group by channel. A venue = a Telegram channel in the archive. Key on the
   // channel LABEL (photo_archive.channel_name) with the numeric channel_id as
-  // fallback — the frontend (ListingMap) deep-links to /places/{label}, so the
+  // fallback — the frontend deep-links to /places/{label}, so the
   // shard slug must be the label, not the numeric token.
   const byChannel = new Map();
   let usable = 0;

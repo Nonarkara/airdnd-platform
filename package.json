@@ -21,6 +21,7 @@
     "geo:index": "node scripts/build_geo_index.js",
     "snapshot:refresh": "node scripts/refresh_public_snapshot.js",
     "feed:refresh": "node scripts/refresh_feed_snapshot.js",
+    "market:stats": "node scripts/build_market_stats.js",
     "patterns:compute": "node scripts/compute_patterns.js",
     "audit:data": "node scripts/audit_public_data.js",
     "cleanup:companions": "node scripts/cleanup_public_companions.js",

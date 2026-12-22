@@ -7,9 +7,10 @@
 #   1. fast-forwards the deploy checkout to origin/main (code changes ship too)
 #   2. rebuilds public/data.json + feed.json from local Postgres
 #      (+ the Firestore delta while the cloud intake still writes there)
-#   3. exits quietly if the listings/feed content did not change
-#   4. publishes newly referenced photos to airdnd-media (pruning any it cannot serve)
-#   5. builds behind guard:no-supabase and deploys with wrangler (Direct Upload)
+#   3. recomputes the statistics from the archive (research files once a day)
+#   4. exits quietly if the listings/feed content did not change
+#   5. publishes newly referenced photos to airdnd-media (pruning any it cannot serve)
+#   6. builds behind guard:no-supabase and deploys with wrangler (Direct Upload)
 # Deploys are spaced at least MIN_DEPLOY_INTERVAL seconds apart (default 600).
 set -uo pipefail
 export PATH="/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:$PATH"
@@ -43,7 +44,7 @@ read -r last last_revision last_hash 2>/dev/null < "$RECEIPT" || {
 if [ $((now - last)) -lt "$MIN_DEPLOY_INTERVAL" ]; then exit 0; fi
 
 cd "$REPO" || { log "deploy dir missing: $REPO"; exit 1; }
-git checkout -q -- public/data.json public/feed.json public/feed_meta.json public/funnel.json public/data/place_photos public/data/place_photos_index.json 2>/dev/null
+git checkout -q -- public/data.json public/feed.json public/feed_meta.json public/funnel.json public/data/market.json public/research.json public/patterns.json public/sociology.json public/data/place_photos public/data/place_photos_index.json 2>/dev/null
 git clean -fdq -- public/data/place_photos 2>/dev/null
 before=$(git rev-parse HEAD)
 git fetch -q origin main && git merge -q --ff-only origin/main || fail "could not fast-forward to origin/main"
@@ -67,6 +68,31 @@ if ! node scripts/build_place_photos.js >> "$LOG_DIR/publish-refresh.log" 2>&1 \
   git clean -fdq -- public/data/place_photos 2>/dev/null
   git checkout -q -- public/data/place_photos public/data/place_photos_index.json
 fi
+
+# Statistics. A failed build never blocks a release: the last good files are
+# kept in the state folder and carry their own dates.
+STATS="$STATE_DIR/stats"
+mkdir -p "$STATS"
+if node scripts/build_market_stats.js >> "$LOG_DIR/publish-stats.log" 2>&1; then
+  cp public/data/market.json "$STATS/market.json"
+else
+  log "warn: market statistics failed — keeping the previous figures (see publish-stats.log)"
+fi
+if [ -z "$(find "$STATS/research.stamp" -mmin -1440 2>/dev/null)" ]; then
+  # Stamped first: a failing daily job retries tomorrow, not every two minutes.
+  touch "$STATS/research.stamp"
+  for name in research patterns sociology; do
+    if node "scripts/compute_$name.js" >> "$LOG_DIR/publish-stats.log" 2>&1; then
+      cp "public/$name.json" "$STATS/$name.json"
+    else
+      log "warn: compute_$name failed — keeping the previous file (see publish-stats.log)"
+    fi
+  done
+fi
+[ -f "$STATS/market.json" ] && cp "$STATS/market.json" public/data/market.json
+for name in research patterns sociology; do
+  [ -f "$STATS/$name.json" ] && cp "$STATS/$name.json" "public/$name.json"
+done
 
 content_hash=$( (cat public/data.json; node -e "const f=require('./public/feed.json');const g=require('./public/data/place_photos_index.json');delete g.meta.generatedAt;process.stdout.write(JSON.stringify([f,g]))" ) | shasum -a 256 | cut -d' ' -f1)
 if [ "$content_hash" = "$last_hash" ] && [ "$last_revision" = "$after" ]; then

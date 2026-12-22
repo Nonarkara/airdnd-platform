@@ -12,7 +12,7 @@ function getListingTimestamp(listing) {
 export function parseOpeningHours(hours) {
   const text = String(hours || '').trim();
   if (!text) return null;
-  if (/(?:24\s*(?:hours?|hrs?)|เปิด24ชม|เปิด\s*24)/i.test(text)) {
+  if (/(?:24\s*(?:hours?|hrs?|ชม|ชั่วโมง|\/\s*7)|เปิด\s*24(?!\s*[:.]))/i.test(text)) {
     return { startMinutes: 0, endMinutes: 24 * 60 };
   }
 

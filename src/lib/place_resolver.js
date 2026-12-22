@@ -118,6 +118,15 @@ export function prepareAdminIndex(raw) {
 
 // ── address parsing ─────────────────────────────────────────────────────────
 
+// Short names hide inside longer words: น่าน (Nan) is in เสนานิคม, and พร้าว, a
+// district of Chiang Mai, is in ลาดพร้าว. They count only as a word of their own
+// or straight after จ./จังหวัด/อ./อำเภอ.
+const SHORT_NAME = 5;
+function standsAlone(text, key) {
+  const spaced = String(text).normalize('NFC').replace(INVISIBLES, ' ').replace(THAI_MARKS, '');
+  return new RegExp(`(?:^|[^\\u0E00-\\u0E7F]|จ\\.|จังหวัด|อ\\.|อำเภอ|เมือง)${key}(?![\\u0E00-\\u0E7F])`).test(spaced);
+}
+
 /** Rightmost occurrence wins: addresses run small-to-large, so the province is
  *  written last. "Rangsit-Nakhon Nayok 34/1, Pathum Thani" names a road, then
  *  the province — longest-match would pick the road. */
@@ -130,7 +139,7 @@ function findProvince(text, index) {
   };
   for (const p of index.provinces.values()) {
     const ti = th.lastIndexOf(p.thK);
-    if (ti >= 0) consider(p, (ti + p.thK.length) / th.length, p.thK.length);
+    if (ti >= 0 && (p.thK.length > SHORT_NAME || standsAlone(text, p.thK))) consider(p, (ti + p.thK.length) / th.length, p.thK.length);
     // Posters drop a trailing vowel ("พิกัดสระบุร", "ปทุมธาน"). Accept the
     // truncated name only where nothing Thai follows it.
     if (ti < 0 && p.thK.length >= 6 && /[\u0E31\u0E34-\u0E3A]$/.test(p.thK)) {
@@ -184,6 +193,7 @@ function matchBare(text, candidates, { exclude = null } = {}) {
   let best = null;
   for (const c of candidates) {
     if (c.thK.length < 4) continue;
+    if (c.thK.length <= SHORT_NAME && !standsAlone(text, c.thK)) continue;
     // Mueang districts often contain a subdistrict carrying the province's own
     // name; "นครปฐม" in an address means the province, never that subdistrict.
     if (exclude && c.thK === exclude) continue;
