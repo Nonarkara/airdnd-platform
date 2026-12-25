@@ -49,7 +49,11 @@ if [ $((now - last)) -lt "$MIN_DEPLOY_INTERVAL" ]; then exit 0; fi
 if [ -f "$STATE_DIR/publish.paused" ]; then watch unchanged; exit 0; fi
 
 cd "$REPO" || { log "deploy dir missing: $REPO"; exit 1; }
-git checkout -q -- public/data.json public/feed.json public/feed_meta.json public/funnel.json public/data/market.json public/research.json public/patterns.json public/sociology.json 2>/dev/null
+# Put back every file this job rewrites, one path at a time: given one path git
+# does not know, a single checkout restores nothing, and then the update below fails.
+for path in data.json feed.json feed_meta.json funnel.json data research.json patterns.json sociology.json; do
+  git checkout -q -- "public/$path" 2>/dev/null
+done
 before=$(git rev-parse HEAD)
 git fetch -q origin main && git merge -q --ff-only origin/main || fail "could not fast-forward to origin/main"
 after=$(git rev-parse HEAD)
