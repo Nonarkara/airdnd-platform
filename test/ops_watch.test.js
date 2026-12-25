@@ -22,6 +22,12 @@ test('two failures stay quiet, the third alerts once with the failing step', () 
   assert.deepEqual(out.messages, [], 'no repeat inside the 6h window');
 });
 
+test('an intake left on old code is reported after an hour, with the reason', () => {
+  const now = 100 * H;
+  assert.deepEqual(run({}, { event: 'ok', intakeBehindMs: now - H / 2, intakeBehindWhy: 'npm ci failed' }, now).messages, []);
+  assert.match(run({}, { event: 'ok', intakeBehindMs: now - 2 * H, intakeBehindWhy: 'npm ci failed' }, now).messages[0], /old code: npm ci failed/);
+});
+
 test('a lasting alarm repeats after 6h and clears with one recovery message', () => {
   let { state } = run({}, { event: 'fail' }, 0);
   ({ state } = run(state, { event: 'fail' }, 1));

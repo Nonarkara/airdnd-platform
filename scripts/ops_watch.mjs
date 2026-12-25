@@ -10,12 +10,13 @@
  * went missing and the publisher failed silently for 11 days), so it imports
  * nothing outside Node itself: .env is parsed by hand, Telegram is plain fetch.
  *
- * Four alarms, each sent once when it starts, repeated every 6 h while it
+ * Five alarms, each sent once when it starts, repeated every 6 h while it
  * lasts, and cleared with one "recovered" message:
  *   publish_failing — 3+ runs in a row failed
  *   content_stale   — newest listing in public/data.json older than STALE_HOURS
  *   intake_silent   — the intake log has not been written for INTAKE_SILENT_MIN
  *   site_replaced   — someone deployed another build over the published one
+ *   intake_behind   — update_intake.sh has failed for over an hour
  * Every alarm is also appended to $STATE_DIR/alerts.log, sent or not.
  */
 import fs from 'fs';
@@ -56,6 +57,10 @@ export function evaluate(prev, facts, now, rules = RULES) {
   if (Number.isFinite(facts.intakeLogMs) && now - facts.intakeLogMs > rules.intakeSilentMin * 60_000) {
     const m = Math.floor((now - facts.intakeLogMs) / 60_000);
     active.intake_silent = `Intake has written nothing for ${m} min. The intake job is down.`;
+  }
+
+  if (Number.isFinite(facts.intakeBehindMs) && now - facts.intakeBehindMs > HOUR) {
+    active.intake_behind = `The intake is still running old code: ${facts.intakeBehindWhy || 'its update keeps failing'}.`;
   }
 
   // Dec 2026: an unpushed build was deployed by hand over the published one and
@@ -116,11 +121,14 @@ function mtimeMs(file) {
   try { return fs.statSync(file).mtimeMs; } catch { return NaN; }
 }
 
+const readText = (file) => { try { return fs.readFileSync(file, 'utf8').trim(); } catch { return ''; } };
+
 async function main() {
   const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
   const stateDir = process.env.AIRDND_STATE_DIR || '/Volumes/Data/AirDnD/state';
   const stateFile = path.join(stateDir, 'ops_watch.json');
   const intakeLog = process.env.INTAKE_LOG || path.join(os.homedir(), 'Library/Logs/airdnd-intake.log');
+  const behind = path.join(stateDir, 'intake_behind'); // written by update_intake.sh
   const envFiles = [
     process.env.AIRDND_ENV_FILE,
     path.join(root, '.env'),
@@ -136,6 +144,8 @@ async function main() {
     detail: arg('detail'),
     latestMs: newestListingMs(path.join(root, 'public', 'data.json')),
     intakeLogMs: mtimeMs(intakeLog),
+    intakeBehindMs: mtimeMs(behind),
+    intakeBehindWhy: readText(behind),
   }, now);
   if (process.argv.includes('--test')) messages.push('test: alarms from this Mac reach this chat');
 

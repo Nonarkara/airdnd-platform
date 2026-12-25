@@ -42,12 +42,41 @@ CREATE INDEX IF NOT EXISTS idx_photo_archive_sha ON photo_archive (sha256);
 CREATE INDEX IF NOT EXISTS idx_photo_archive_photo_id ON photo_archive (photo_telegram_id);
 `;
 
+/** True when the table, both columns and the indexes are all there. */
+export async function photoLibraryExists(client) {
+  const { rows: [row] } = await client.pool.query(`
+    SELECT to_regclass('photo_files') IS NOT NULL AND to_regclass('idx_photo_files_picture') IS NOT NULL
+       AND to_regclass('idx_photo_archive_sha') IS NOT NULL AND to_regclass('idx_photo_archive_photo_id') IS NOT NULL
+       AND (SELECT count(*) FROM information_schema.columns WHERE table_schema = current_schema()
+            AND table_name = 'photo_archive' AND column_name IN ('sha256', 'file_missing_at')) = 2 AS ok`);
+  return row.ok;
+}
+
 const ready = new WeakMap();
-/** Adds the tables and columns once per process. Only ever adds. */
+/**
+ * Adds the tables and columns if they are missing. Only ever adds.
+ * ALTER TABLE takes an exclusive lock even when it has nothing to do, so it is
+ * not run at all once they exist, and gives up after three seconds rather than
+ * queue behind a long read and hold up the intake.
+ */
 export function ensurePhotoLibrary(client) {
   if (!ready.has(client)) {
-    ready.set(client, client.pool.query(SCHEMA).then(() => { client.types.delete('photo_archive'); return true; })
-      .catch((error) => { ready.delete(client); throw error; }));
+    const add = async () => {
+      if (await photoLibraryExists(client)) return true;
+      const connection = await client.pool.connect();
+      try {
+        await connection.query("BEGIN; SET LOCAL lock_timeout = '3s'");
+        await connection.query("SELECT pg_advisory_xact_lock(hashtext('airdnd photo library'))");
+        await connection.query(SCHEMA);
+        await connection.query('COMMIT');
+      } catch (error) {
+        await connection.query('ROLLBACK').catch(() => {});
+        throw error;
+      } finally { connection.release(); }
+      client.types.delete('photo_archive');
+      return true;
+    };
+    ready.set(client, add().catch((error) => { ready.delete(client); throw error; }));
   }
   return ready.get(client);
 }
@@ -149,7 +178,11 @@ function place(key, buffer, linkFrom) {
   fs.mkdirSync(path.dirname(file), { recursive: true });
   const temporary = `${file}.${process.pid}.${crypto.randomUUID()}.tmp`;
   // A link costs no space. Drives that cannot link get a copy.
-  try { if (!linkFrom) throw new Error('no source'); fs.linkSync(linkFrom, temporary); } catch { fs.writeFileSync(temporary, buffer); }
+  try { if (!linkFrom) throw new Error('no source'); fs.linkSync(linkFrom, temporary); } catch {
+    // On the disk before it gets its name: this may be the only copy.
+    const handle = fs.openSync(temporary, 'w');
+    try { fs.writeFileSync(handle, buffer); fs.fsyncSync(handle); } finally { fs.closeSync(handle); }
+  }
   fs.renameSync(temporary, file);
   return true;
 }
@@ -177,7 +210,9 @@ export async function storePhoto(client, buffer, { mime = 'image/jpeg', linkFrom
   return { ...result, pictureId: row.picture_id };
 }
 
-/** The stored file for a Telegram photo id, if we already have it on disk. */
+const isWhole = (row) => { try { return fs.statSync(filePath(row.storage_key)).size === row.bytes; } catch { return false; } };
+
+/** The stored file for a Telegram photo id, if we already have all of it on disk. */
 export async function findByTelegramId(client, photoId) {
   if (!photoId) return null;
   await ensurePhotoLibrary(client);
@@ -185,35 +220,41 @@ export async function findByTelegramId(client, photoId) {
     `SELECT f.sha256, f.storage_key, f.bytes, f.picture_id FROM photo_archive a JOIN photo_files f USING (sha256)
      WHERE a.photo_telegram_id = $1 LIMIT 1`, [photoId],
   );
-  if (!rows.length || !fs.existsSync(filePath(rows[0].storage_key))) return null;
+  if (!rows.length || !isWhole(rows[0])) return null;
   return { sha256: rows[0].sha256, key: rows[0].storage_key, url: publicUrl(rows[0].storage_key), bytes: rows[0].bytes, pictureId: rows[0].picture_id, isNewFile: false };
 }
 
+// Telegram photo ids have 19 digits and must fit a BIGINT.
+const isPhotoId = (key) => /^\d{6,19}$/.test(key) && BigInt(key) <= 9223372036854775807n;
+
 /**
- * The one address of the picture each URL shows: Map(url → { url, picture }).
- * When a picture has several versions the most recently posted one is used: a
- * shop that reposts a photo with the face covered has said which it wants shown.
- * URLs the library does not know yet are left out; the caller keeps them as they are.
+ * What the library knows about each URL: Map(url → { url, picture, posted }).
+ *   url      the stored file with exactly these bytes
+ *   picture  shared by resized and re-saved copies
+ *   posted   when that file was last posted, in ms
+ * A picture_id is a likeness, not an identity: two shops using one poster
+ * template can share it. So it may drop a repeat inside one shop (see
+ * finish_snapshot.js) and never swaps one shop's file for another's.
+ * URLs the library does not know yet are left out.
  */
 export async function canonicalPhotos(client, urls) {
   await ensurePhotoLibrary(client);
   const keys = new Map(urls.map((url) => [url, pictureKey(url)]));
-  const ids = [...keys.values()].filter((key) => /^\d{6,18}$/.test(key));
+  const ids = [...keys.values()].filter(isPhotoId);
   const shas = [...keys.values()].filter((key) => /^[0-9a-f]{64}$/.test(key));
   const { rows } = await client.pool.query(
     `WITH wanted AS (
-       SELECT k.key, f.picture_id FROM (
-         SELECT DISTINCT photo_telegram_id::text AS key, sha256 FROM photo_archive WHERE photo_telegram_id = ANY($1::bigint[]) AND sha256 IS NOT NULL
-         UNION SELECT sha256, sha256 FROM photo_files WHERE sha256 = ANY($2)
-       ) k JOIN photo_files f USING (sha256)
-     ), newest AS (
-       SELECT DISTINCT ON (f.picture_id) f.picture_id, f.storage_key FROM photo_files f LEFT JOIN photo_archive a USING (sha256)
-       WHERE f.picture_id IN (SELECT picture_id FROM wanted) ORDER BY f.picture_id, a.message_date DESC NULLS LAST, f.sha256
+       SELECT photo_telegram_id::text AS key, sha256 FROM photo_archive WHERE photo_telegram_id = ANY($1::bigint[]) AND sha256 IS NOT NULL
+       UNION SELECT sha256, sha256 FROM photo_files WHERE sha256 = ANY($2)
+     ), dated AS (
+       SELECT sha256, max(message_date) AS posted FROM photo_archive WHERE sha256 IN (SELECT sha256 FROM wanted) GROUP BY sha256
      )
-     SELECT DISTINCT ON (key) key, picture_id, storage_key FROM wanted JOIN newest USING (picture_id)`, [ids, shas],
+     SELECT DISTINCT ON (key) key, f.picture_id, f.storage_key, f.bytes, dated.posted
+     FROM wanted JOIN photo_files f USING (sha256) LEFT JOIN dated USING (sha256) ORDER BY key, f.sha256`, [ids, shas],
   );
-  const byKey = new Map(rows.filter((row) => fs.existsSync(filePath(row.storage_key)))
-    .map((row) => [row.key, { url: publicUrl(row.storage_key), picture: row.picture_id }]));
+  const byKey = new Map(rows.filter(isWhole).map((row) => [row.key, {
+    url: publicUrl(row.storage_key), picture: row.picture_id, posted: row.posted ? new Date(row.posted).getTime() : 0,
+  }]));
   return new Map([...keys].filter(([, key]) => byKey.has(key)).map(([url, key]) => [url, byKey.get(key)]));
 }
 

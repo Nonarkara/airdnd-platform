@@ -4,11 +4,12 @@ import { buildAdminIndex } from '../scripts/lib/geo_index.js';
 import { finishSnapshot } from '../scripts/lib/finish_snapshot.js';
 import { linkKey, readEmbedPage, readMapsUrl } from '../src/lib/maps_link.js';
 import { linksToOpen, resolveLink } from '../scripts/resolve_map_links.js';
+import { betterOf } from '../scripts/lib/map_links.js';
 import { prepareAdminIndex } from '../src/lib/place_resolver.js';
 import { pictureKey, uniquePhotos } from '../src/lib/photo_identity.js';
 import { buildShops, cleanName, phonesOf } from '../src/lib/shops.js';
 import { entryOf, liveBuildIsOurs } from '../scripts/verify_live_build.js';
-import { shopActivity } from '../src/lib/market_stats.js';
+import { priceStats, shopActivity } from '../src/lib/market_stats.js';
 
 const index = prepareAdminIndex(buildAdminIndex());
 const CID = '11591304539148004311';
@@ -124,4 +125,62 @@ test('activity is counted per shop, whichever of its numbers the advert used', (
     post(1, '2026-12-01T03:00:00Z', 'โทร 081-111-1111'), post(2, '2026-12-02T03:00:00Z', 'โทร 0822222222'), post(3, '2026-12-02T04:00:00Z', 'โทร 0899999999'),
   ]);
   assert.deepEqual(activity, { 7: { posts: 2, days: 2, channels: 1, last: '2026-12-02T03:00:00.000Z' } });
+});
+
+test('a link to the nearest station lends its point, not its name, and joins no shops', () => {
+  const asok = { lat: 13.7370, lng: 100.5604, name: 'Asok', nameTh: 'สถานีบีทีเอสอโศก', address: 'Bangkok, Thailand', addressTh: 'กรุงเทพมหานคร ไทย' };
+  const { shops } = buildShops([
+    advert(1, { name: 'Lotus Spa', phone: '0811111111', mapsPlace: asok }), advert(2, { name: 'Golden Hand Massage', phone: '0822222222', mapsPlace: asok }),
+  ], index);
+  assert.deepEqual(shops.map((shop) => shop.name).sort(), ['Golden Hand Massage', 'Lotus Spa']);
+  assert.ok(shops.every((shop) => shop.geoPrecision === 'exact' && !shop.address));
+});
+
+test('a short name with one LINE account is one shop', () => {
+  const row = (id, line) => advert(id, { name: 'A5 Massage', lineUrl: `https://line.me/ti/p/${line}` });
+  assert.equal(buildShops([row(1, '~@348bhknk'), row(2, '@348bhknk')], index).shops.length, 1);
+  assert.equal(buildShops([row(1, '@one'), row(2, '@two')], index).shops.length, 2);
+});
+
+test('photos of a flagged shop are not published at all', () => {
+  const url = 'https://airdnd-media.pages.dev/listing-photos/telegram/c/2026-12-01/p1_photo1234567.jpg';
+  const { listings } = finishSnapshot([advert(1, { name: 'A shop', phone: '0810000010', isSafeImage: false, imageUrl: url, allPhotoUrls: [url] })], { links: {} });
+  assert.deepEqual([listings[0].isSafeImage, listings[0].imageUrl, listings[0].allPhotoUrls], [false, null, []]);
+});
+
+test('two shops on one poster template keep their own posters', () => {
+  const file = (n) => `https://airdnd-media.pages.dev/listing-photos/library/${n}${n}/${n.repeat(64)}.jpg`;
+  const [a, aCovered, b] = ['a', 'b', 'c'].map(file);
+  const canonical = new Map([[a, { url: a, picture: 'template', posted: 1 }], [aCovered, { url: aCovered, picture: 'template', posted: 2 }], [b, { url: b, picture: 'template', posted: 3 }]]);
+  const { listings } = finishSnapshot([
+    advert(1, { name: 'Shop A', phone: '0810000010', allPhotoUrls: [a, aCovered] }), advert(2, { name: 'Shop B', phone: '0810000020', allPhotoUrls: [b] }),
+  ], { links: {}, canonical });
+  assert.deepEqual(listings.find((shop) => shop.id === 1).allPhotoUrls, [aCovered], 'its own latest version');
+  assert.deepEqual(listings.find((shop) => shop.id === 2).allPhotoUrls, [b]);
+});
+
+test('only Google is asked, and its error pages are not answers', async () => {
+  const asked = [];
+  const to = (location) => async (url) => { asked.push(String(url)); return new Response(null, { status: 302, headers: { location } }); };
+  assert.equal((await resolveLink('https://maps.app.goo.gl/x', { fetchImpl: to('http://127.0.0.1:5432/') })).reason, 'not a Google link');
+  assert.equal((await resolveLink('https://google.com.evil.example/x', { fetchImpl: to('/') })).reason, 'not a Google link');
+  assert.deepEqual(asked, ['https://maps.app.goo.gl/x']);
+
+  const long = 'https://www.google.com/maps/place/QQ/data=!1s0x30e28399745c40f9:0xa0dc9610a34a2bd7!3d13.9382767!4d100.5544354';
+  assert.equal((await resolveLink(long, { fetchImpl: async () => new Response('busy', { status: 503 }) })).reason, 'unreachable');
+  const unread = await resolveLink(long, { fetchImpl: async () => new Response('<html>new layout</html>') });
+  assert.deepEqual([unread.ok, unread.partial], [true, true]);
+  const now = Date.now();
+  const at = new Date(now).toISOString();
+  assert.equal(linksToOpen(['https://a', 'https://b', 'https://c'], {
+    'https://a': { ok: false, reason: 'timeout', checkedAt: at }, 'https://b': { ok: true, partial: true, checkedAt: at }, 'https://c': { ok: true, checkedAt: at },
+  }, now + 2 * 3_600_000).length, 1);
+  const known = { ok: true, name: 'QQ' };
+  assert.equal(betterOf(known, unread), known);
+});
+
+test('a shop with two numbers has one vote on prices', () => {
+  const post = (messageId, text) => ({ channel: '@a', messageId, date: `2026-12-0${messageId}T03:00:00Z`, text });
+  const stats = priceStats([{ id: 7, phone: '0811111111 0822222222' }], [post(1, 'โทร 0811111111 นวด 60 นาที 400 บาท'), post(2, 'โทร 0822222222 นวด 60 นาที 400 บาท')]);
+  assert.deepEqual([stats.businesses, stats.statingAPrice], [1, 1]);
 });

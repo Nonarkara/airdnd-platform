@@ -13,7 +13,7 @@ import 'dotenv/config';
 import fs from 'node:fs';
 import path from 'node:path';
 import { closeDataClient, createDataClient, MEDIA_BASE_URL, PHOTO_ROOT } from './lib/local_db.js';
-import { ensurePhotoLibrary, libraryTotals, storePhoto } from './lib/photo_library.js';
+import { ensurePhotoLibrary, libraryTotals, photoLibraryExists, storePhoto } from './lib/photo_library.js';
 
 const option = (name, fallback) => { const i = process.argv.indexOf(`--${name}`); return i < 0 ? fallback : Number(process.argv[i + 1]); };
 const seconds = option('seconds', 60);
@@ -33,34 +33,50 @@ function sourceFile(row) {
 const db = createDataClient();
 const { pool } = db;
 try {
+  const report = process.argv.includes('--report');
+  if (report && !(await photoLibraryExists(db))) throw new Error('the photo library has not been built yet');
   await ensurePhotoLibrary(db);
   // A repost of a photo already filed needs no disk work at all.
   const inherit = `UPDATE photo_archive a SET sha256 = k.sha256, file_missing_at = NULL
     FROM (SELECT DISTINCT ON (photo_telegram_id) photo_telegram_id, sha256 FROM photo_archive WHERE sha256 IS NOT NULL AND photo_telegram_id IS NOT NULL) k
     WHERE a.sha256 IS NULL AND a.photo_telegram_id = k.photo_telegram_id`;
-  if (!process.argv.includes('--report')) {
+  if (!report) {
     let filed = 0;
     let missing = 0;
+    let inARow = 0;
+    const unreadable = [];
     await pool.query(inherit);
     while (Date.now() < deadline) {
       const { rows } = await pool.query(`
-        SELECT DISTINCT ON (coalesce(photo_telegram_id, -id)) id, photo_telegram_id, supabase_url, local_path, mime_type FROM photo_archive
-        WHERE sha256 IS NULL AND file_missing_at IS NULL ORDER BY coalesce(photo_telegram_id, -id), message_date DESC NULLS LAST LIMIT 200`);
+        SELECT DISTINCT ON (coalesce(photo_telegram_id, -id)) id, photo_telegram_id::text AS photo_id, supabase_url, local_path, mime_type FROM photo_archive
+        WHERE sha256 IS NULL AND file_missing_at IS NULL AND id <> ALL($1::bigint[])
+        ORDER BY coalesce(photo_telegram_id, -id), message_date DESC NULLS LAST LIMIT 200`, [unreadable]);
       if (!rows.length) break;
       for (const row of rows) {
         if (Date.now() >= deadline) break;
-        const file = sourceFile(row);
-        if (!file) {
-          await pool.query('UPDATE photo_archive SET file_missing_at = now() WHERE id = $1', [row.id]);
-          missing += 1;
-          continue;
+        try {
+          const file = sourceFile(row);
+          if (!file) {
+            await pool.query('UPDATE photo_archive SET file_missing_at = now() WHERE id = $1', [row.id]);
+            missing += 1;
+            continue;
+          }
+          const stored = await storePhoto(db, fs.readFileSync(file), { mime: row.mime_type || 'image/jpeg', linkFrom: file });
+          // The id stays text: it has 19 digits, and a JavaScript number would
+          // round it to the id of the next photo in the album.
+          await pool.query('UPDATE photo_archive SET sha256 = $1, file_missing_at = NULL WHERE id = $2 OR (photo_telegram_id = $3::bigint AND sha256 IS NULL)', [stored.sha256, row.id, row.photo_id]);
+          filed += 1;
+          inARow = 0;
+        } catch (error) {
+          // One bad file must not stop the rest. It is tried again next run.
+          console.warn(`[photo-library] skipped row ${row.id}: ${error.message}`);
+          unreadable.push(row.id);
+          inARow += 1;
+          if (inARow >= 20) throw new Error(`20 failures in a row, last: ${error.message}`, { cause: error });
         }
-        const stored = await storePhoto(db, fs.readFileSync(file), { mime: row.mime_type || 'image/jpeg', linkFrom: file });
-        await pool.query('UPDATE photo_archive SET sha256 = $1, file_missing_at = NULL WHERE id = $2 OR (photo_telegram_id = $3 AND sha256 IS NULL)', [stored.sha256, row.id, row.photo_telegram_id]);
-        filed += 1;
       }
     }
-    console.log(`[photo-library] filed ${filed}, no file on disk for ${missing}`);
+    console.log(`[photo-library] filed ${filed}, no file on disk for ${missing}, unreadable ${unreadable.length}`);
   }
   const t = await libraryTotals(db);
   console.log(`[photo-library] posted ${t.posted} times · ${t.pictures} different pictures in ${t.files} files (${(t.bytes / 1e9).toFixed(2)} GB) · ${t.posted - t.filed - t.missing} still to file · ${t.missing} without a file`);

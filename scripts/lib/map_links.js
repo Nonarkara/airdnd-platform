@@ -9,12 +9,15 @@ export const STATE_FILE = path.join(process.env.AIRDND_STATE_DIR || '/Volumes/Da
 
 const read = (file) => { try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch { return {}; } };
 
+const worth = (entry) => (!entry ? 0 : !entry.ok ? 1 : entry.partial ? 2 : 3);
+/** The later answer, unless it knows less: Google being down never erases a place. */
+export const betterOf = (before, after) => (worth(after) >= worth(before) ? after : before);
+
 export function readMapLinks() {
   const seed = read(SEED_FILE);
   const state = read(STATE_FILE);
-  // A later failure (Google down for an hour) never erases a known place.
   return Object.fromEntries([...new Set([...Object.keys(seed), ...Object.keys(state)])]
-    .map((key) => [key, state[key]?.ok || !seed[key]?.ok ? state[key] || seed[key] : seed[key]]));
+    .map((key) => [key, betterOf(seed[key], state[key])]));
 }
 
 /** Adds mapsPlace to every listing whose link has been opened. */

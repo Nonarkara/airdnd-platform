@@ -31,14 +31,22 @@ export function cleanName(name) {
 const bare = (value) => String(value || '').normalize('NFKC').toLowerCase()
   .replace(/นวดเพื่อสุขภาพ|นวดแผนไทย|massage|สาขา|ร้าน|\bspa\b|สปา|นวด/g, '').replace(/[^\p{L}\p{N}]/gu, '');
 
-/** Does the shop's link lead to the shop? Its phone or its name must agree, or at least its area must not disagree. */
-function linkIsItsOwn(listing, place, named) {
+const MASSAGE = /นวด|สปา|massage|\bspa\b|sauna|ซาวน่า|onsen|ออนเซ็น|wellness|เพื่อสุขภาพ|therap/i;
+
+/**
+ * Where does the shop's link lead?
+ *   'shop'  to the shop: the phone or name agrees, or it is a massage business in the right area
+ *   'spot'  to something else in the right area, often the nearest station: the point helps, the name is not the shop's
+ *   null    to a place the advert contradicts
+ */
+function linkLeadsTo(listing, place, named) {
   const phones = phonesOf(listing.phone);
-  if (phonesOf(place.phone).some((phone) => phones.includes(phone))) return true;
+  if (phonesOf(place.phone).some((phone) => phones.includes(phone))) return 'shop';
   const posted = bare(listing.name);
   const google = bare(`${place.nameTh || ''}${place.name || ''}`);
-  if (posted.length >= 3 && google.includes(posted)) return true;
-  return assessPoint([place.lat, place.lng], named) !== 'contradicted';
+  if (posted.length >= 3 && google.includes(posted)) return 'shop';
+  if (assessPoint([place.lat, place.lng], named) === 'contradicted') return null;
+  return MASSAGE.test(`${place.name || ''} ${place.nameTh || ''}`) ? 'shop' : 'spot';
 }
 
 const unitOf = (place) => (place ? Object.fromEntries(['province', 'district', 'tambon']
@@ -70,9 +78,15 @@ function placeShop(listing, index, fallback) {
   const place = listing.mapsPlace;
   const base = { ...listing, name: cleanName(listing.name), phone: phonesOf(listing.phone).join(' ') || null, ...fallback };
   delete base.mapsPlace;
-  if (!place || !linkIsItsOwn(listing, place, resolveListingPlace(listing, index))) return base;
+  const leads = place && linkLeadsTo(listing, place, resolveListingPlace(listing, index));
+  if (!leads) return base;
   const written = resolvePlace(place.addressTh || place.address || '', index);
   const unit = written?.district ? written : nearestPlace([place.lat, place.lng], index) || written;
+  const door = {
+    latitude: place.lat, longitude: place.lng,
+    geoPrecision: 'exact', geoRadiusKm: 0.02, geoSource: leads === 'shop' ? 'maps-place' : 'maps-spot', geoUnit: unitOf(unit) || base.geoUnit, geoNote: null,
+  };
+  if (leads === 'spot') return { ...base, ...door };
   return {
     ...base,
     name: place.nameTh || place.name || base.name,
@@ -80,8 +94,7 @@ function placeShop(listing, index, fallback) {
     address: tidyAddress(place.addressTh || place.address, place.nameTh || place.name),
     addressEn: tidyAddress(place.address, place.name),
     phone: phonesOf(listing.phone).join(' ') || phonesOf(place.phone).join(' ') || null,
-    latitude: place.lat, longitude: place.lng,
-    geoPrecision: 'exact', geoRadiusKm: 0.02, geoSource: 'maps-place', geoUnit: unitOf(unit) || base.geoUnit, geoNote: null,
+    ...door,
   };
 }
 
@@ -118,7 +131,10 @@ export function buildShops(listings, index) {
     const phone = phonesOf(shop.phone)[0];
     // No door and no phone: the name is the only thing left to match on.
     const name = bare(shop.name);
-    const key = door || (phone ? `phone:${phone}` : name.length >= 3 ? doorByName.get(name) || `name:${name}` : `id:${shop.id}`);
+    const line = String(shop.lineUrl || '').match(/ti\/p\/~?([^/?#]+)/)?.[1];
+    const key = door || (phone ? `phone:${phone}`
+      : name.length >= 3 ? doorByName.get(name) || `name:${name}`
+        : line && shop.name ? `line:${line}:${shop.name.toLowerCase()}` : `id:${shop.id}`);
     if (!groups.has(key)) groups.set(key, []);
     groups.get(key).push(shop);
   }

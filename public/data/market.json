@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-25T03:30:57.856Z",
+ "generatedAt": "2026-12-25T04:00:31.240Z",
  "source": "snapshot",
  "posting": {
   "from": "2026-12-14T17:53:42.000Z",
@@ -115,7 +115,7 @@
  },
  "directory": {
   "asOf": "2026-12-20T19:01:11.000Z",
-  "venues": 116,
+  "venues": 115,
   "activeLast7Days": 48,
   "activeLast30Days": 63,
   "hours": {
@@ -151,7 +151,7 @@
   },
   "contact": {
    "phone": 113,
-   "line": 100,
+   "line": 99,
    "maps": 94,
    "telegram": 67
   },
@@ -367,7 +367,7 @@
    {
     "name": "Bangkok",
     "nameTh": "กรุงเทพมหานคร",
-    "venues": 69
+    "venues": 68
    },
    {
     "name": "Nonthaburi",
@@ -432,16 +432,16 @@
   ]
  },
  "prices": {
-  "businesses": 127,
+  "businesses": 125,
   "statingAPrice": 6,
-  "share": 4.7,
+  "share": 4.8,
   "hourly": null,
   "hourlyKnown": 2
  },
  "placement": {
   "door": 86,
   "area": 7,
-  "province": 23
+  "province": 22
  },
  "shops": {
   "325": {

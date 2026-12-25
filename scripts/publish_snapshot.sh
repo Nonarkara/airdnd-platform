@@ -12,6 +12,8 @@
 #   6. exits quietly if nothing changed and the live site is still this build
 #   7. publishes newly referenced photos to airdnd-media (pruning any it cannot serve)
 #   8. builds behind guard:no-supabase and deploys with wrangler (Direct Upload)
+# To stop publishing for a while (after rolling the site back by hand, say):
+#   touch "$AIRDND_STATE_DIR/publish.paused"     and delete it to go on
 # Deploys are spaced at least MIN_DEPLOY_INTERVAL seconds apart (default 600).
 set -uo pipefail
 export PATH="/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:$PATH"
@@ -43,6 +45,8 @@ read -r last last_revision last_hash 2>/dev/null < "$RECEIPT" || {
   last_hash=
 }
 if [ $((now - last)) -lt "$MIN_DEPLOY_INTERVAL" ]; then exit 0; fi
+# The watchdog still runs, so a forgotten pause turns into a "listings are old" alert.
+if [ -f "$STATE_DIR/publish.paused" ]; then watch unchanged; exit 0; fi
 
 cd "$REPO" || { log "deploy dir missing: $REPO"; exit 1; }
 git checkout -q -- public/data.json public/feed.json public/feed_meta.json public/funnel.json public/data/market.json public/research.json public/patterns.json public/sociology.json 2>/dev/null

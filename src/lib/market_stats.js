@@ -214,8 +214,13 @@ export function directoryStats(listings) {
   };
 }
 
+/** Every number a shop gives leads to that shop: two numbers are not two businesses. */
+const shopByPhone = (listings) => new Map(listings.flatMap((listing) => String(listing.phone || '').split(/[\s,/]+/)
+  .map(normalizePhone).filter(Boolean).map((phone) => [phone, listing.id])));
+
 /** One vote per business: each business's median hourly rate. */
 export function priceStats(listings, rawPosts) {
+  const shopOf = shopByPhone(listings);
   const byBusiness = new Map();
   const add = (key, text) => {
     if (!key) return;
@@ -223,9 +228,12 @@ export function priceStats(listings, rawPosts) {
     byBusiness.get(key).push(...extractRates(text));
   };
   for (const listing of listings) {
-    add(normalizePhone(listing.phone) || `id:${listing.id}`, `${listing.priceLabel || ''} ${listing.description || ''}`);
+    add(`id:${listing.id}`, `${listing.priceLabel || ''} ${listing.description || ''}`);
   }
-  for (const post of collapseAlbums(rawPosts)) add(phoneInText(post.text), post.text);
+  for (const post of collapseAlbums(rawPosts)) {
+    const phone = phoneInText(post.text);
+    add(shopOf.has(phone) ? `id:${shopOf.get(phone)}` : phone, post.text);
+  }
 
   const hourly = [];
   let stating = 0;
@@ -248,8 +256,7 @@ export function priceStats(listings, rawPosts) {
 
 /** How often each shop on the site was advertised in the window: { id: { posts, days, channels, last } }. */
 export function shopActivity(listings, rawPosts) {
-  const idByPhone = new Map(listings.flatMap((listing) => String(listing.phone || '').split(/[\s,/]+/)
-    .map(normalizePhone).filter(Boolean).map((phone) => [phone, listing.id])));
+  const idByPhone = shopByPhone(listings);
   const seen = new Map();
   for (const post of collapseAlbums(rawPosts)) {
     const id = idByPhone.get(phoneInText(post.text));

@@ -269,18 +269,8 @@
       "Thailand",
       "Massage"
     ],
-    "imageUrl": "https://airdnd-media.pages.dev/listing-photos/telegram/The_nicha_spa/2026-05-24/The_nicha_spa_43759_photo6077703776014897607.jpg",
-    "allPhotoUrls": [
-      "https://airdnd-media.pages.dev/listing-photos/telegram/The_nicha_spa/2026-05-24/The_nicha_spa_43759_photo6077703776014897607.jpg",
-      "https://airdnd-media.pages.dev/listing-photos/telegram/The_nicha_spa/2026-05-24/The_nicha_spa_43754_photo6071375644215415702.jpg",
-      "https://airdnd-media.pages.dev/listing-photos/telegram/The_nicha_spa/2026-05-28/The_nicha_spa_45904_photo6334873189200105144.jpg",
-      "https://airdnd-media.pages.dev/listing-photos/telegram/The_nicha_spa/2026-05-28/The_nicha_spa_45903_photo6102794236223754503.jpg",
-      "https://airdnd-media.pages.dev/listing-photos/telegram/The_nicha_spa/2026-05-28/The_nicha_spa_45902_photo6215392022273658900.jpg",
-      "https://airdnd-media.pages.dev/listing-photos/telegram/The_nicha_spa/2026-05-28/The_nicha_spa_45901_photo6102794236223754501.jpg",
-      "https://airdnd-media.pages.dev/listing-photos/telegram/The_nicha_spa/2026-05-28/The_nicha_spa_45900_photo6339126413708955891.jpg",
-      "https://airdnd-media.pages.dev/listing-photos/telegram/The_nicha_spa/2026-05-28/The_nicha_spa_45899_photo6102794236223754495.jpg",
-      "https://airdnd-media.pages.dev/listing-photos/telegram/relaxsociety2020/2026-11-17/relaxsociety2020_2175897_photo6303099789943443961.jpg"
-    ],
+    "imageUrl": null,
+    "allPhotoUrls": [],
     "updatedAt": "2026-12-20T17:07:08.831Z",
     "postedAt": "2026-12-20T17:06:48.000Z",
     "createdAt": "2026-05-02T12:02:52.774Z",
@@ -3430,12 +3420,9 @@
       "tambon": null
     },
     "geoPrecision": "exact",
-    "geoSource": "maps-place",
+    "geoSource": "maps-spot",
     "geoRadiusKm": 0.02,
-    "geoNote": null,
-    "nameEn": null,
-    "address": null,
-    "addressEn": null
+    "geoNote": null
   },
   {
     "id": 775,
@@ -3490,12 +3477,9 @@
       "tambon": null
     },
     "geoPrecision": "exact",
-    "geoSource": "maps-place",
+    "geoSource": "maps-spot",
     "geoRadiusKm": 0.02,
-    "geoNote": null,
-    "nameEn": null,
-    "address": null,
-    "addressEn": null
+    "geoNote": null
   },
   {
     "id": 777,
@@ -4058,7 +4042,7 @@
   },
   {
     "id": 781,
-    "name": "อุ่น โฮเทล กรุงเทพ",
+    "name": "POOL CLUB",
     "location": "โรงแรมอุ่น, Bangkok",
     "city": "Bangkok",
     "priceLabel": "Rate on request",
@@ -4109,12 +4093,9 @@
       }
     },
     "geoPrecision": "exact",
-    "geoSource": "maps-place",
+    "geoSource": "maps-spot",
     "geoRadiusKm": 0.02,
-    "geoNote": null,
-    "nameEn": "Oun Hotel Bangkok",
-    "address": "364 ซ. โยธินพัฒนา 3 แขวงคลองจั่น บางกะปิ กรุงเทพมหานคร 10240",
-    "addressEn": "364 ซ. โยธินพัฒนา 3 Khlong Chan, Bang Kapi, Bangkok 10240"
+    "geoNote": null
   },
   {
     "id": 735,
@@ -4128,16 +4109,8 @@
       "Massage",
       "Bangkok"
     ],
-    "imageUrl": "https://airdnd-media.pages.dev/listing-photos/telegram/relaxsociety2020/2026-09-12/relaxsociety2020_2084700_photo6131677942828962572.jpg",
-    "allPhotoUrls": [
-      "https://airdnd-media.pages.dev/listing-photos/telegram/relaxsociety2020/2026-09-12/relaxsociety2020_2084700_photo6131677942828962572.jpg",
-      "https://airdnd-media.pages.dev/listing-photos/telegram/relaxsociety2020/2026-09-12/relaxsociety2020_2084701_photo6131677942828962573.jpg",
-      "https://airdnd-media.pages.dev/listing-photos/telegram/relaxsociety2020/2026-09-12/relaxsociety2020_2084702_photo6131677942828962574.jpg",
-      "https://airdnd-media.pages.dev/listing-photos/telegram/relaxsociety2020/2026-09-12/relaxsociety2020_2084703_photo6131677942828962576.jpg",
-      "https://airdnd-media.pages.dev/listing-photos/telegram/relaxsociety2020/2026-09-12/relaxsociety2020_2084704_photo6131677942828962575.jpg",
-      "https://airdnd-media.pages.dev/listing-photos/telegram/relaxsociety2020/2026-11-10/relaxsociety2020_2163735_photo6312325856436622316.jpg",
-      "https://airdnd-media.pages.dev/listing-photos/telegram/relaxsocietymassage/2026-11-10/relaxsocietymassage_1860929_photo6312325856436622318.jpg"
-    ],
+    "imageUrl": null,
+    "allPhotoUrls": [],
     "updatedAt": "2026-11-10T01:27:50.857Z",
     "postedAt": "2026-11-10T01:26:36.000Z",
     "createdAt": "2026-09-11T20:55:19.709Z",
@@ -4150,7 +4123,7 @@
     "mapsUrl": "https://maps.app.goo.gl/i7YQ3AGxaHkR7GA98",
     "latitude": 13.8592723,
     "longitude": 100.6110612,
-    "isSafeImage": true,
+    "isSafeImage": false,
     "mentionCount": 4,
     "aliasNames": [],
     "aliasCount": 1,
@@ -4861,12 +4834,9 @@
       "tambon": null
     },
     "geoPrecision": "exact",
-    "geoSource": "maps-place",
+    "geoSource": "maps-spot",
     "geoRadiusKm": 0.02,
-    "geoNote": null,
-    "nameEn": null,
-    "address": null,
-    "addressEn": null
+    "geoNote": null
   },
   {
     "id": 752,
@@ -5909,12 +5879,9 @@
       "tambon": null
     },
     "geoPrecision": "exact",
-    "geoSource": "maps-place",
+    "geoSource": "maps-spot",
     "geoRadiusKm": 0.02,
-    "geoNote": null,
-    "nameEn": null,
-    "address": null,
-    "addressEn": null
+    "geoNote": null
   },
   {
     "id": 694,
@@ -6086,17 +6053,14 @@
       "tambon": null
     },
     "geoPrecision": "exact",
-    "geoSource": "maps-place",
+    "geoSource": "maps-spot",
     "geoRadiusKm": 0.02,
     "geoNote": null,
     "geoEvidence": {
       "address": "1511 Town In Town Soi 3, Wang Thonglang, Bangkok",
       "source": "https://www.waze.com/fil/live-map/directions/th/krung-thep-maha-nakhon/bella-spa?to=place.ChIJE4WPbRif4jARGyJF2T_7GUQ",
       "reviewedOn": "2026-12-21"
-    },
-    "nameEn": null,
-    "address": null,
-    "addressEn": null
+    }
   },
   {
     "id": 445,
@@ -6174,7 +6138,8 @@
       "https://airdnd-media.pages.dev/listing-photos/telegram/relaxsocietymassage/2026-05-05/relaxsocietymassage_1612911_photo6309827916342170014.jpg",
       "https://airdnd-media.pages.dev/listing-photos/telegram/relaxsocietymassage/2026-05-05/relaxsocietymassage_1612912_photo6323067359190520503.jpg",
       "https://airdnd-media.pages.dev/listing-photos/telegram/relaxsociety2020/2026-05-22/relaxsociety2020_1917702_photo6334448966690345108.jpg",
-      "https://airdnd-media.pages.dev/listing-photos/telegram/relaxsociety2020/2026-05-22/relaxsociety2020_1917701_photo6332197166876660268.jpg"
+      "https://airdnd-media.pages.dev/listing-photos/telegram/relaxsociety2020/2026-05-22/relaxsociety2020_1917701_photo6332197166876660268.jpg",
+      "https://airdnd-media.pages.dev/listing-photos/telegram/relaxsociety2020/2026-05-25/relaxsociety2020_1922605_photo6253346905966448061.jpg"
     ],
     "updatedAt": "2026-05-29T06:58:03.119Z",
     "postedAt": "2026-05-29T03:46:47.000Z",
@@ -6844,8 +6809,10 @@
       "Japanese Massage",
       "Spa"
     ],
-    "imageUrl": null,
-    "allPhotoUrls": [],
+    "imageUrl": "https://airdnd-media.pages.dev/listing-photos/telegram/relaxsociety2020/2026-04-14/relaxsociety2020_1854392_photo6253346905966448061.jpg",
+    "allPhotoUrls": [
+      "https://airdnd-media.pages.dev/listing-photos/telegram/relaxsociety2020/2026-04-14/relaxsociety2020_1854392_photo6253346905966448061.jpg"
+    ],
     "updatedAt": "2026-05-25T17:33:05.170Z",
     "postedAt": "2026-04-14T00:45:10.000Z",
     "createdAt": "2026-04-11T00:45:45.071Z",
@@ -6859,7 +6826,7 @@
     "latitude": 13.7563,
     "longitude": 100.5018,
     "isSafeImage": true,
-    "mentionCount": 2,
+    "mentionCount": 3,
     "aliasNames": [],
     "aliasCount": 1,
     "credibility": 44.6,
@@ -6875,7 +6842,10 @@
     "geoPrecision": "province",
     "geoSource": "address",
     "geoRadiusKm": 22.5,
-    "geoNote": null
+    "geoNote": null,
+    "aliasIds": [
+      651
+    ]
   },
   {
     "id": 588,
@@ -6995,53 +6965,6 @@
     "nameEn": null,
     "address": "HONEY69 MASSAGE 627/1 ถ. หลวงแพ่ง แขวงทับยาว เขตลาดกระบัง กรุงเทพมหานคร 10520",
     "addressEn": "HONEY69 MASSAGE 627/1 Luang Phaeng Rd, Thap Yao, Lat Krabang, Bangkok 10520"
-  },
-  {
-    "id": 651,
-    "name": "A5 Massage",
-    "location": "สุขุมวิท 22, กรุงเทพฯ",
-    "city": "Bangkok",
-    "priceLabel": "Rate on request",
-    "priceValue": null,
-    "description": "A5 Massage is a premium Japanese-style Pretty Spa located in Sukhumvit 22, near BTS Phrom Phong. Services involve massage without the need to undress.",
-    "tags": [
-      "Massage",
-      "Bangkok",
-      "Pretty Spa",
-      "Japanese Style Massage"
-    ],
-    "imageUrl": null,
-    "allPhotoUrls": [],
-    "updatedAt": "2026-05-25T17:33:03.226Z",
-    "postedAt": "2026-04-11T00:45:06.000Z",
-    "createdAt": "2026-04-11T00:45:45.735Z",
-    "serviceTags": [],
-    "sourceChannel": "@relaxsocietymassage",
-    "phone": null,
-    "hours": null,
-    "lineUrl": "https://line.me/ti/p/@348bhknk",
-    "telegramUrl": null,
-    "mapsUrl": null,
-    "latitude": 13.7563,
-    "longitude": 100.5018,
-    "isSafeImage": true,
-    "mentionCount": 1,
-    "aliasNames": [],
-    "aliasCount": 1,
-    "credibility": 39,
-    "geoUnit": {
-      "province": {
-        "code": "10",
-        "th": "กรุงเทพมหานคร",
-        "en": "Bangkok"
-      },
-      "district": null,
-      "tambon": null
-    },
-    "geoPrecision": "province",
-    "geoSource": "address",
-    "geoRadiusKm": 22.5,
-    "geoNote": null
   },
   {
     "id": 600,

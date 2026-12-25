@@ -17,6 +17,8 @@ const picture = (seed, quality = 90, width = 320) => sharp(Buffer.from(`<svg xml
   Array.from({ length: 14 }, (_, i) => { const r = (n) => Math.abs(Math.sin(seed * 97 + i * 13 + n) * 10_000) % 1; return `<circle cx="${r(1) * 320}" cy="${r(2) * 400}" r="${60 + r(3) * 90}" fill="url(#${i % 2 ? 'w' : 'k'})"/>`; }).join('')}</svg>`))
   .resize(width).jpeg({ quality }).toBuffer();
 
+test.after(closeDataClient);
+
 test('a recompressed, resized copy is the same picture; another photo is not', async () => {
   const [a, copy, other] = await Promise.all([picture(1), picture(1, 45, 200), picture(2)]);
   const [pa, pc, po] = await Promise.all([a, copy, other].map(library.fingerprint));
@@ -33,10 +35,9 @@ test('a blank image never matches another blank image', async () => {
   assert.equal((await library.fingerprint(blank)).fingerprint, null);
 });
 
-test('intake stores a picture once, records every post, and skips known downloads', { skip: !process.env.TEST_DATABASE_URL }, async (t) => {
+test('intake stores a picture once, records every post, and skips known downloads', { skip: !process.env.TEST_DATABASE_URL }, async () => {
   const db = createDataClient();
   await db.pool.query('DROP TABLE IF EXISTS photo_files; TRUNCATE photo_archive; ALTER TABLE photo_archive DROP COLUMN IF EXISTS sha256, DROP COLUMN IF EXISTS file_missing_at');
-  t.after(closeDataClient);
   const store = await import('../scripts/photo_storage.js');
   const [first, copy, other] = await Promise.all([picture(1), picture(1, 45, 200), picture(2)]);
   let downloads = 0;
@@ -61,7 +62,68 @@ test('intake stores a picture once, records every post, and skips known download
 
   const canonical = await library.canonicalPhotos(db, [a.supabaseUrl, smaller.supabaseUrl, b.supabaseUrl, 'https://x/old_photo5300000001.jpg', 'https://x/unknown_photo5399999999.jpg']);
   assert.equal(canonical.size, 4);
-  assert.equal(canonical.get(a.supabaseUrl).url, smaller.supabaseUrl, 'the version posted last is shown');
-  assert.equal(canonical.get('https://x/old_photo5300000001.jpg').url, smaller.supabaseUrl);
-  assert.equal(canonical.get(b.supabaseUrl).url, b.supabaseUrl);
+  assert.equal(canonical.get('https://x/old_photo5300000001.jpg').url, a.supabaseUrl, 'an old address leads to its own file');
+  assert.equal(canonical.get(a.supabaseUrl).picture, canonical.get(smaller.supabaseUrl).picture, 'two saves of one picture');
+  assert.equal(canonical.get(a.supabaseUrl).url, a.supabaseUrl, 'a likeness never replaces the file itself');
+  assert.ok(canonical.get(smaller.supabaseUrl).posted > canonical.get(a.supabaseUrl).posted);
+  assert.notEqual(canonical.get(b.supabaseUrl).picture, canonical.get(a.supabaseUrl).picture);
+
+  // A half-written file is not "already have it".
+  const key = b.supabaseUrl.replace(/^.*?listing-photos/, 'listing-photos');
+  fs.truncateSync(library.filePath(key), 10);
+  assert.equal(await library.findByTelegramId(db, '5300000004'), null);
+  await intake(6, '5300000004', other);
+  assert.equal(fs.statSync(library.filePath(key)).size, other.length, 'and it is repaired');
+});
+
+test('an album of real 19-digit ids is filed without mixing neighbours, past a bad row', { skip: !process.env.TEST_DATABASE_URL }, async () => {
+  const { default: pg } = await import('pg');
+  const pool = new pg.Pool({ connectionString: process.env.TEST_DATABASE_URL });
+  try {
+    await pool.query('TRUNCATE photo_archive, photo_files');
+    const ids = ['5298765432109281999', '5298765432109282000', '5298765432109282001'];
+    const pictures = await Promise.all([11, 12, 13].map((seed) => picture(seed)));
+    const folder = path.join(process.env.PHOTO_ROOT, 'listing-photos/telegram/a');
+    fs.mkdirSync(folder, { recursive: true });
+    let message = 0;
+    const post = (id, url) => { message += 1; return pool.query("INSERT INTO photo_archive (telegram_message_id, channel_id, stored_filename, supabase_url, photo_telegram_id) VALUES ($1, '1', $2, $3, $4)", [message, `f${message}`, url, id]); };
+    await post('5298765432109000001', 'https://m/listing-photos/telegram/a/%E0%A4%A.jpg'); // malformed address, first in the order
+    for (let round = 0; round < 3; round += 1) {
+      for (const [i, id] of ids.entries()) {
+        fs.writeFileSync(path.join(folder, `${round}_${i}.jpg`), pictures[i]);
+        await post(id, `https://m/listing-photos/telegram/a/${round}_${i}.jpg`);
+      }
+    }
+    const { spawnSync } = await import('node:child_process');
+    const done = spawnSync(process.execPath, ['scripts/build_photo_library.js', '--seconds', '20'], { encoding: 'utf8', env: { ...process.env, DATABASE_URL: process.env.TEST_DATABASE_URL } });
+    assert.equal(done.status, 0, done.stderr);
+    assert.match(done.stdout, /filed 3, no file on disk for 0, unreadable 1/, 'each picture is read once');
+    const { rows } = await pool.query('SELECT photo_telegram_id::text AS id, array_agg(DISTINCT sha256) AS shas, count(sha256)::int AS n FROM photo_archive WHERE sha256 IS NOT NULL GROUP BY 1 ORDER BY 1');
+    assert.deepEqual(rows, ids.map((id, i) => ({ id, shas: [library.sha256(pictures[i])], n: 3 })));
+    const db = createDataClient();
+    const found = await library.canonicalPhotos(db, [`https://x/y_photo${ids[1]}.jpg`, 'https://x/y_photo9999999999999999999.jpg']);
+    assert.equal(found.size, 1, 'a real id is recognised, an impossible one is ignored');
+  } finally { await pool.end(); }
+});
+
+test('once the tables exist a long read does not hold anything up', { skip: !process.env.TEST_DATABASE_URL }, async () => {
+  const { default: pg } = await import('pg');
+  const pool = new pg.Pool({ connectionString: process.env.TEST_DATABASE_URL });
+  const reader = await pool.connect();
+  try {
+    await reader.query('BEGIN; SELECT count(*) FROM photo_archive');
+    const started = Date.now();
+    await library.ensurePhotoLibrary({ pool, types: new Map() });
+    assert.ok(Date.now() - started < 1500);
+    // With a column missing it gives up instead of queueing for ever.
+    await reader.query('COMMIT');
+    await reader.query('ALTER TABLE photo_archive RENAME COLUMN file_missing_at TO parked');
+    await reader.query('BEGIN; SELECT count(*) FROM photo_archive');
+    await assert.rejects(library.ensurePhotoLibrary({ pool, types: new Map() }), /lock timeout/);
+  } finally {
+    await reader.query('ROLLBACK');
+    await reader.query('ALTER TABLE photo_archive RENAME COLUMN parked TO file_missing_at').catch(() => {});
+    reader.release();
+    await pool.end();
+  }
 });
