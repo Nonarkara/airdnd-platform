@@ -5,12 +5,13 @@
 # Run every few minutes by the M3 LaunchAgent org.nonarkara.airdnd-publish
 # (see scripts/launchd/). Each run:
 #   1. fast-forwards the deploy checkout to origin/main (code changes ship too)
-#   2. rebuilds public/data.json + feed.json from local Postgres
-#      (+ the Firestore delta while the cloud intake still writes there)
-#   3. recomputes the statistics from the archive (research files once a day)
-#   4. exits quietly if the listings/feed content did not change
-#   5. publishes newly referenced photos to airdnd-media (pruning any it cannot serve)
-#   6. builds behind guard:no-supabase and deploys with wrangler (Direct Upload)
+#   2. brings the intake's own checkout to the same revision
+#   3. opens new Google Maps links, files another slice of old photos
+#   4. rebuilds public/data.json + feed.json from local Postgres
+#   5. recomputes the statistics from the archive (research files once a day)
+#   6. exits quietly if nothing changed and the live site is still this build
+#   7. publishes newly referenced photos to airdnd-media (pruning any it cannot serve)
+#   8. builds behind guard:no-supabase and deploys with wrangler (Direct Upload)
 # Deploys are spaced at least MIN_DEPLOY_INTERVAL seconds apart (default 600).
 set -uo pipefail
 export PATH="/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:$PATH"
@@ -44,8 +45,7 @@ read -r last last_revision last_hash 2>/dev/null < "$RECEIPT" || {
 if [ $((now - last)) -lt "$MIN_DEPLOY_INTERVAL" ]; then exit 0; fi
 
 cd "$REPO" || { log "deploy dir missing: $REPO"; exit 1; }
-git checkout -q -- public/data.json public/feed.json public/feed_meta.json public/funnel.json public/data/market.json public/research.json public/patterns.json public/sociology.json public/data/place_photos public/data/place_photos_index.json 2>/dev/null
-git clean -fdq -- public/data/place_photos 2>/dev/null
+git checkout -q -- public/data.json public/feed.json public/feed_meta.json public/funnel.json public/data/market.json public/research.json public/patterns.json public/sociology.json 2>/dev/null
 before=$(git rev-parse HEAD)
 git fetch -q origin main && git merge -q --ff-only origin/main || fail "could not fast-forward to origin/main"
 after=$(git rev-parse HEAD)
@@ -60,14 +60,16 @@ if ! install_ok || ! git diff --quiet "$before" "$after" -- package-lock.json; t
   install_ok || fail "npm ci finished but dotenv/vite are still missing (see publish-npm-ci.log)"
 fi
 
+# The intake runs from its own checkout. Nothing used to update it, so fixes to
+# the scraper never reached the job that needed them.
+bash scripts/update_intake.sh "$after" >> "$LOG_DIR/intake-update.log" 2>&1 || log "warn: intake checkout not updated (see intake-update.log)"
+
+# Each step is short and picks up where it stopped; neither blocks a release.
+node scripts/resolve_map_links.js >> "$LOG_DIR/publish-refresh.log" 2>&1 || log "warn: map links not opened this run"
+node scripts/build_photo_library.js --seconds 60 >> "$LOG_DIR/publish-photos.log" 2>&1 || log "warn: photo library step failed (see publish-photos.log)"
+
 node scripts/refresh_public_snapshot.js > "$LOG_DIR/publish-refresh.log" 2>&1 || fail "snapshot refresh failed (see publish-refresh.log)"
 node scripts/refresh_feed_snapshot.js >> "$LOG_DIR/publish-refresh.log" 2>&1 || log "warn: feed refresh failed — keeping previous feed.json"
-if ! node scripts/build_place_photos.js >> "$LOG_DIR/publish-refresh.log" 2>&1 \
-  || node -e "process.exit(require('./public/data/place_photos_index.json').meta?.degraded ? 0 : 1)"; then
-  log "warn: place galleries failed — keeping committed shards"
-  git clean -fdq -- public/data/place_photos 2>/dev/null
-  git checkout -q -- public/data/place_photos public/data/place_photos_index.json
-fi
 
 # Statistics. A failed build never blocks a release: the last good files are
 # kept in the state folder and carry their own dates.
@@ -94,10 +96,17 @@ for name in research patterns sociology; do
   [ -f "$STATS/$name.json" ] && cp "$STATS/$name.json" "public/$name.json"
 done
 
-content_hash=$( (cat public/data.json; node -e "const f=require('./public/feed.json');const g=require('./public/data/place_photos_index.json');delete g.meta.generatedAt;process.stdout.write(JSON.stringify([f,g]))" ) | shasum -a 256 | cut -d' ' -f1)
+content_hash=$( (cat public/data.json; node -e "process.stdout.write(JSON.stringify(require('./public/feed.json')))" ) | shasum -a 256 | cut -d' ' -f1)
+# "Already published" is only true if the live site still serves this build.
+# Two misses in a row, because one can be the network.
+live_is_ours() { node scripts/verify_live_build.js "$SITE_URL" "$STATE_DIR/live_entry" >> "$LOG_DIR/publish-deploy.log" 2>&1; }
 if [ "$content_hash" = "$last_hash" ] && [ "$last_revision" = "$after" ]; then
-  watch unchanged
-  exit 0
+  if live_is_ours || { sleep 20; live_is_ours; }; then
+    watch unchanged
+    exit 0
+  fi
+  log "the live site is not the build of $after — publishing it again"
+  watch replaced
 fi
 latest=$(node -e "const d=require('./public/data.json');console.log(d.map(x=>x.postedAt||x.updatedAt||'').sort().pop())")
 log "new content (latest listing $latest) — publishing"
@@ -119,6 +128,7 @@ for attempt in 1 2 3 4; do
 done
 [ "$verified" = true ] || fail "live verification failed for $after (see publish-deploy.log)"
 
+node scripts/verify_live_build.js --record dist "$STATE_DIR/live_entry"
 printf '%s %s %s\n' "$(date +%s)" "$after" "$content_hash" > "$RECEIPT.tmp" &&
   mv "$RECEIPT.tmp" "$RECEIPT" || fail "could not save verified release"
 log "deployed and verified $after · latest listing $latest"

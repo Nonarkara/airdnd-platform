@@ -16,7 +16,7 @@ test('release verification detects an old feed or a missing browser entry', asyn
     '/data.json': '[{"id":1}]',
     '/feed.json': '[{"id":2}]',
     '/feed_meta.json': '{"cards":1}',
-    '/data/place_photos_index.json': '{"venues":[]}',
+    '/data/market.json': '{}',
   };
   await Promise.all(Object.entries(files).map(([path, body]) => writeFile(join(dist, path), body)));
 

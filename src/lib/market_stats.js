@@ -187,7 +187,8 @@ export function directoryStats(listings) {
 
   const thaiNames = new Map(listings.map((listing) => [listing.geoUnit?.province?.en, listing.geoUnit?.province?.th]));
   const place = (listing) => listing.geoUnit?.district?.en || listing.geoUnit?.district?.th || null;
-  const districts = countBy(listings, place).map(([name, count]) => ({ name, venues: count }));
+  const thaiDistricts = new Map(listings.map((listing) => [listing.geoUnit?.district?.en, listing.geoUnit?.district?.th]));
+  const districts = countBy(listings, place).map(([name, count]) => ({ name, nameTh: thaiDistricts.get(name) || null, venues: count }));
 
   return {
     asOf: newest ? new Date(newest).toISOString() : null,
@@ -245,6 +246,32 @@ export function priceStats(listings, rawPosts) {
   };
 }
 
+/** How often each shop on the site was advertised in the window: { id: { posts, days, channels, last } }. */
+export function shopActivity(listings, rawPosts) {
+  const idByPhone = new Map(listings.flatMap((listing) => String(listing.phone || '').split(/[\s,/]+/)
+    .map(normalizePhone).filter(Boolean).map((phone) => [phone, listing.id])));
+  const seen = new Map();
+  for (const post of collapseAlbums(rawPosts)) {
+    const id = idByPhone.get(phoneInText(post.text));
+    if (id == null) continue;
+    if (!seen.has(id)) seen.set(id, { posts: 0, days: new Set(), channels: new Set(), last: 0 });
+    const row = seen.get(id);
+    row.posts += 1;
+    row.days.add(bangkokDay(post.at));
+    row.channels.add(post.channel);
+    row.last = Math.max(row.last, post.at);
+  }
+  return Object.fromEntries([...seen].map(([id, row]) => [id, {
+    posts: row.posts, days: row.days.size, channels: row.channels.size, last: new Date(row.last).toISOString(),
+  }]));
+}
+
+/** How precisely the site knows where its shops are. */
+export function placementStats(listings) {
+  const count = (...levels) => listings.filter((listing) => levels.includes(listing.geoPrecision)).length;
+  return { door: count('exact'), area: count('tambon', 'district'), province: count('province', 'none') };
+}
+
 export function computeMarketStats({ listings = [], posts = [], archive = null, history = null, source, generatedAt }) {
   return {
     generatedAt,
@@ -252,6 +279,8 @@ export function computeMarketStats({ listings = [], posts = [], archive = null, 
     posting: postingStats(posts),
     directory: directoryStats(listings),
     prices: priceStats(listings, posts),
+    placement: placementStats(listings),
+    shops: shopActivity(listings, posts),
     archive,
     history,
   };

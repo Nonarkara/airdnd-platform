@@ -19,10 +19,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { computeMarketStats } from '../src/lib/market_stats.js';
-import { applyPlacement } from '../src/lib/listing_contract.js';
-import { normalizeListings } from '../src/lib/listings.js';
-import { prepareAdminIndex } from '../src/lib/place_resolver.js';
 import { closeDataClient, createDataClient } from './lib/local_db.js';
+import { libraryTotals } from './lib/photo_library.js';
 
 const PUBLIC = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'public');
 const OUT = path.join(PUBLIC, 'data', 'market.json');
@@ -33,17 +31,16 @@ const readJson = (file) => JSON.parse(fs.readFileSync(path.join(PUBLIC, file), '
 function loadListings() {
   // The same rows the site shows, so /insights and the directory never disagree
   // on how many venues there are.
-  const listings = normalizeListings(readJson('data.json'), { source: 'snapshot' });
-  if (listings.every((listing) => listing.geoPrecision)) return listings;
-  const placed = applyPlacement(listings, prepareAdminIndex(readJson('geo/admin_index.json')));
-  return listings.map((listing, i) => (listing.geoPrecision ? listing : placed[i]));
+  return readJson('data.json');
 }
 
 function fromSnapshot() {
   const posts = readJson('feed.json').map((card) => ({
-    channel: card.channel, messageId: card.telegramMessageId, groupId: card.groupedId, date: card.messageDate, text: card.description,
+    channel: card.channel, messageId: card.telegramMessageId, groupId: card.groupedId, date: card.messageDate, text: `${card.description || ''} ${card.phone || ''}`,
   }));
-  return { source: 'snapshot', posts, archive: null, history: null };
+  // The archive cannot be counted from here, so its last counts stay, with their date.
+  const last = fs.existsSync(OUT) ? JSON.parse(fs.readFileSync(OUT, 'utf8')) : {};
+  return { source: 'snapshot', posts, archive: last.archive || null, history: last.history || null };
 }
 
 async function must(query, what) {
@@ -85,7 +82,13 @@ async function fromDatabase() {
   const { count: messages } = await must(db.from('channel_messages').select('id', { count: 'exact', head: true }), 'message count');
   const { count: photos } = await must(db.from('photo_archive').select('id', { count: 'exact', head: true }), 'photo count');
 
-  return { source: 'archive', posts, archive: { messages, photos, since: monthly[0]?.month || null }, history: monthly };
+  const { rows: sources } = await db.pool.query(`
+    SELECT coalesce(channel_name, channel_id) AS name, max(message_date) AS last,
+           count(*) FILTER (WHERE message_date > now() - interval '24 hours') AS day
+    FROM channel_messages WHERE message_date > now() - interval '30 days' GROUP BY 1 ORDER BY 3 DESC, 1`);
+  const library = await libraryTotals(db).catch((error) => { console.warn(`[market] no photo library figures: ${error.message}`); return null; });
+
+  return { source: 'archive', posts, archive: { asOf: new Date().toISOString(), messages, photos, since: monthly[0]?.month || null, sources, library }, history: monthly };
 }
 
 try {

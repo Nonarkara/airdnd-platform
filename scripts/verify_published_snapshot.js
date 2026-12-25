@@ -10,7 +10,7 @@ export async function verifyPublishedSnapshot(buildDir, siteUrl, fetchAsset = fe
   const entry = html.toString().match(/<script\s+type="module"[^>]*\ssrc="(\/assets\/[^"]+\.js)"/)?.[1];
   if (!entry) throw new Error('Built index has no Vite entry script.');
 
-  const paths = ['/index.html', '/data.json', '/feed.json', '/feed_meta.json', '/data/place_photos_index.json', entry];
+  const paths = ['/index.html', '/data.json', '/feed.json', '/feed_meta.json', '/data/market.json', entry];
   const checked = await Promise.allSettled(paths.map(async (path) => {
     const expected = path === '/index.html' ? html : await readFile(resolve(buildDir, '.' + path));
     const url = new URL(path === '/index.html' ? '/' : path, siteUrl);

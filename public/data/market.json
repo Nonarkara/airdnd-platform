@@ -1,277 +1,388 @@
 {
- "generatedAt": "2026-12-22T11:49:58.773Z",
+ "generatedAt": "2026-12-25T03:30:57.856Z",
  "source": "snapshot",
  "posting": {
-  "from": "2026-10-05T07:05:52.000Z",
-  "to": "2026-10-11T08:54:12.000Z",
-  "posts": 178,
-  "days": 6,
+  "from": "2026-12-14T17:53:42.000Z",
+  "to": "2026-12-20T19:00:33.000Z",
+  "posts": 872,
+  "days": 7,
   "byHour": [
+   35,
+   9,
+   4,
+   5,
    0,
    0,
-   3,
+   4,
    0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   17,
-   14,
-   13,
-   15,
-   13,
-   20,
-   16,
-   13,
-   14,
-   3,
-   8,
-   12,
-   7,
-   6,
-   4
+   2,
+   52,
+   71,
+   69,
+   45,
+   56,
+   43,
+   50,
+   46,
+   52,
+   82,
+   80,
+   30,
+   64,
+   49,
+   24
   ],
   "byWeekday": [
-   14,
-   37,
-   43,
-   28,
-   17,
-   0,
-   39
+   185,
+   5,
+   93,
+   82,
+   195,
+   127,
+   185
   ],
   "byDay": [
    {
-    "day": "2026-10-05",
-    "posts": 37
+    "day": "2026-12-15",
+    "posts": 93
    },
    {
-    "day": "2026-10-06",
-    "posts": 43
+    "day": "2026-12-16",
+    "posts": 82
    },
    {
-    "day": "2026-10-07",
-    "posts": 28
+    "day": "2026-12-17",
+    "posts": 195
    },
    {
-    "day": "2026-10-08",
-    "posts": 17
+    "day": "2026-12-18",
+    "posts": 127
    },
    {
-    "day": "2026-10-10",
-    "posts": 39
+    "day": "2026-12-19",
+    "posts": 185
    },
    {
-    "day": "2026-10-11",
-    "posts": 14
+    "day": "2026-12-20",
+    "posts": 185
+   },
+   {
+    "day": "2026-12-21",
+    "posts": 5
    }
   ],
   "busiest": {
-   "startHour": 13,
-   "endHour": 16,
-   "posts": 49,
-   "share": 27.5
+   "startHour": 17,
+   "endHour": 20,
+   "posts": 214,
+   "share": 24.5
   },
   "businesses": {
-   "identified": 17,
-   "medianPosts": 5,
-   "maxPosts": 27,
-   "topTenShare": 85.7,
-   "postsWithPhone": 105
+   "identified": 37,
+   "medianPosts": 6,
+   "maxPosts": 66,
+   "topTenShare": 69.2,
+   "postsWithPhone": 507
   },
   "repetition": {
-   "postsCompared": 178,
-   "repeatShare": 77.5,
-   "distinctTexts": 40,
-   "crossPostedShare": 20
+   "postsCompared": 0,
+   "repeatShare": null,
+   "distinctTexts": 0,
+   "crossPostedShare": null
   },
   "channels": [
    {
     "name": "@relaxsocietymassage",
-    "posts": 85,
-    "share": 47.8
+    "posts": 607,
+    "share": 69.6
    },
    {
     "name": "@relaxsociety2020",
-    "posts": 83,
-    "share": 46.6
+    "posts": 232,
+    "share": 26.6
    },
    {
     "name": "@chanelmassage",
-    "posts": 6,
-    "share": 3.4
+    "posts": 17,
+    "share": 1.9
    },
    {
     "name": "Baannine Massage Spa",
-    "posts": 4,
-    "share": 2.2
+    "posts": 16,
+    "share": 1.8
    }
   ]
  },
  "directory": {
-  "asOf": "2026-10-11T08:54:12.000Z",
-  "venues": 106,
-  "activeLast7Days": 52,
-  "activeLast30Days": 68,
+  "asOf": "2026-12-20T19:01:11.000Z",
+  "venues": 116,
+  "activeLast7Days": 48,
+  "activeLast30Days": 63,
   "hours": {
-   "stated": 71,
+   "stated": 87,
    "openByHour": [
-    14,
-    14,
-    7,
+    16,
+    15,
+    8,
     1,
     1,
     1,
     1,
     1,
     1,
-    5,
-    43,
-    66,
-    70,
-    70,
-    70,
-    70,
-    70,
-    70,
-    70,
-    71,
-    69,
-    68,
-    43,
-    25
+    6,
+    53,
+    81,
+    85,
+    85,
+    85,
+    87,
+    87,
+    87,
+    87,
+    87,
+    86,
+    84,
+    56,
+    32
    ],
-   "pastMidnight": 13,
+   "pastMidnight": 15,
    "allDay": 1
   },
   "contact": {
-   "phone": 100,
-   "line": 84,
-   "maps": 79,
-   "telegram": 51
+   "phone": 113,
+   "line": 100,
+   "maps": 94,
+   "telegram": 67
   },
   "districts": [
    {
-    "name": "Bung Kum",
-    "venues": 4
-   },
-   {
-    "name": "Wang Thong Lang",
-    "venues": 4
-   },
-   {
-    "name": "Bang Na",
-    "venues": 3
-   },
-   {
     "name": "Lat Phrao",
-    "venues": 3
+    "nameTh": "ลาดพร้าว",
+    "venues": 7
+   },
+   {
+    "name": "Bang Khun Thian",
+    "nameTh": "บางขุนเทียน",
+    "venues": 6
    },
    {
     "name": "Pak Kret",
+    "nameTh": "ปากเกร็ด",
+    "venues": 6
+   },
+   {
+    "name": "Thanyaburi",
+    "nameTh": "ธัญบุรี",
+    "venues": 5
+   },
+   {
+    "name": "Wang Thong Lang",
+    "nameTh": "วังทองหลาง",
+    "venues": 5
+   },
+   {
+    "name": "Bang Na",
+    "nameTh": "บางนา",
+    "venues": 4
+   },
+   {
+    "name": "Bung Kum",
+    "nameTh": "บึงกุ่ม",
+    "venues": 4
+   },
+   {
+    "name": "Huai Khwang",
+    "nameTh": "ห้วยขวาง",
+    "venues": 4
+   },
+   {
+    "name": "Bang Kruai",
+    "nameTh": "บางกรวย",
+    "venues": 3
+   },
+   {
+    "name": "Khanna Yao",
+    "nameTh": "คันนายาว",
+    "venues": 3
+   },
+   {
+    "name": "Khlong Sam Wa",
+    "nameTh": "คลองสามวา",
+    "venues": 3
+   },
+   {
+    "name": "Mueang Nonthaburi",
+    "nameTh": "เมืองนนทบุรี",
     "venues": 3
    },
    {
     "name": "Bang Bua Thong",
+    "nameTh": "บางบัวทอง",
     "venues": 2
    },
    {
-    "name": "Bang Kruai",
+    "name": "Bang Khen",
+    "nameTh": "บางเขน",
     "venues": 2
    },
    {
-    "name": "Huai Khwang",
+    "name": "Bang Yai",
+    "nameTh": "บางใหญ่",
     "venues": 2
    },
    {
-    "name": "Khlong Sam Wa",
+    "name": "Krathum Baen",
+    "nameTh": "กระทุ่มแบน",
+    "venues": 2
+   },
+   {
+    "name": "Lam Luk Ka",
+    "nameTh": "ลำลูกกา",
+    "venues": 2
+   },
+   {
+    "name": "Mae Sai",
+    "nameTh": "แม่สาย",
     "venues": 2
    },
    {
     "name": "Min Buri",
+    "nameTh": "มีนบุรี",
+    "venues": 2
+   },
+   {
+    "name": "Mueang Chiang Rai",
+    "nameTh": "เมืองเชียงราย",
     "venues": 2
    },
    {
     "name": "Mueang Nakhon Pathom",
+    "nameTh": "เมืองนครปฐม",
     "venues": 2
    },
    {
     "name": "Mueang Samut Sakhon",
+    "nameTh": "เมืองสมุทรสาคร",
     "venues": 2
    },
    {
+    "name": "Mueang Saraburi",
+    "nameTh": "เมืองสระบุรี",
+    "venues": 2
+   },
+   {
+    "name": "Bang Kapi",
+    "nameTh": "บางกะปิ",
+    "venues": 1
+   },
+   {
     "name": "Bang Khae",
+    "nameTh": "บางแค",
     "venues": 1
    },
    {
-    "name": "Bang Khen",
-    "venues": 1
-   },
-   {
-    "name": "Bang Khun Thian",
+    "name": "Bang Phli",
+    "nameTh": "บางพลี",
     "venues": 1
    },
    {
     "name": "Bang Sao Thong",
-    "venues": 1
-   },
-   {
-    "name": "Bang Yai",
-    "venues": 1
-   },
-   {
-    "name": "Khanna Yao",
+    "nameTh": "บางเสาธง",
     "venues": 1
    },
    {
     "name": "Khlong Luang",
-    "venues": 1
-   },
-   {
-    "name": "Krathum Baen",
+    "nameTh": "คลองหลวง",
     "venues": 1
    },
    {
     "name": "Lat Krabang",
+    "nameTh": "ลาดกระบัง",
+    "venues": 1
+   },
+   {
+    "name": "Mueang Chiang Mai",
+    "nameTh": "เมืองเชียงใหม่",
     "venues": 1
    },
    {
     "name": "Mueang Chon Buri",
+    "nameTh": "เมืองชลบุรี",
     "venues": 1
    },
    {
-    "name": "Mueang Khon Kaen",
+    "name": "Mueang Nakhon Ratchasima",
+    "nameTh": "เมืองนครราชสีมา",
     "venues": 1
    },
    {
-    "name": "Mueang Saraburi",
+    "name": "Mueang Rayong",
+    "nameTh": "เมืองระยอง",
     "venues": 1
    },
    {
     "name": "Nong Chok",
+    "nameTh": "หนองจอก",
+    "venues": 1
+   },
+   {
+    "name": "Nong Khaem",
+    "nameTh": "หนองแขม",
     "venues": 1
    },
    {
     "name": "Phra Pradaeng",
+    "nameTh": "พระประแดง",
     "venues": 1
    },
    {
-    "name": "Phutthamonthon",
+    "name": "Prawet",
+    "nameTh": "ประเวศ",
+    "venues": 1
+   },
+   {
+    "name": "Sam Phran",
+    "nameTh": "สามพราน",
+    "venues": 1
+   },
+   {
+    "name": "Saphan Sung",
+    "nameTh": "สะพานสูง",
+    "venues": 1
+   },
+   {
+    "name": "Suan Luang",
+    "nameTh": "สวนหลวง",
+    "venues": 1
+   },
+   {
+    "name": "Taling Chan",
+    "nameTh": "ตลิ่งชัน",
     "venues": 1
    }
   ],
-  "districtNamed": 46,
+  "districtNamed": 93,
   "provinces": [
    {
     "name": "Bangkok",
     "nameTh": "กรุงเทพมหานคร",
-    "venues": 79
+    "venues": 69
    },
    {
     "name": "Nonthaburi",
     "nameTh": "นนทบุรี",
-    "venues": 9
+    "venues": 17
+   },
+   {
+    "name": "Pathum Thani",
+    "nameTh": "ปทุมธานี",
+    "venues": 8
+   },
+   {
+    "name": "Chiang Rai",
+    "nameTh": "เชียงราย",
+    "venues": 4
    },
    {
     "name": "Samut Sakhon",
@@ -284,23 +395,18 @@
     "venues": 3
    },
    {
-    "name": "Pathum Thani",
-    "nameTh": "ปทุมธานี",
-    "venues": 3
-   },
-   {
     "name": "Samut Prakan",
     "nameTh": "สมุทรปราการ",
-    "venues": 2
+    "venues": 3
    },
    {
     "name": "Saraburi",
     "nameTh": "สระบุรี",
-    "venues": 2
+    "venues": 3
    },
    {
-    "name": "Chiang Rai",
-    "nameTh": "เชียงราย",
+    "name": "Chiang Mai",
+    "nameTh": "เชียงใหม่",
     "venues": 1
    },
    {
@@ -309,8 +415,13 @@
     "venues": 1
    },
    {
-    "name": "Khon Kaen",
-    "nameTh": "ขอนแก่น",
+    "name": "Nakhon Nayok",
+    "nameTh": "นครนายก",
+    "venues": 1
+   },
+   {
+    "name": "Nakhon Ratchasima",
+    "nameTh": "นครราชสีมา",
     "venues": 1
    },
    {
@@ -321,12 +432,240 @@
   ]
  },
  "prices": {
-  "businesses": 107,
-  "statingAPrice": 5,
+  "businesses": 127,
+  "statingAPrice": 6,
   "share": 4.7,
   "hourly": null,
   "hourlyKnown": 2
  },
- "archive": null,
- "history": null
+ "placement": {
+  "door": 86,
+  "area": 7,
+  "province": 23
+ },
+ "shops": {
+  "325": {
+   "posts": 19,
+   "days": 5,
+   "channels": 2,
+   "last": "2026-12-20T17:09:52.000Z"
+  },
+  "424": {
+   "posts": 10,
+   "days": 5,
+   "channels": 2,
+   "last": "2026-12-20T09:05:15.000Z"
+  },
+  "529": {
+   "posts": 2,
+   "days": 1,
+   "channels": 1,
+   "last": "2026-12-17T09:36:01.000Z"
+  },
+  "584": {
+   "posts": 6,
+   "days": 6,
+   "channels": 1,
+   "last": "2026-12-20T03:21:20.000Z"
+  },
+  "591": {
+   "posts": 3,
+   "days": 3,
+   "channels": 1,
+   "last": "2026-12-20T07:17:23.000Z"
+  },
+  "598": {
+   "posts": 12,
+   "days": 6,
+   "channels": 1,
+   "last": "2026-12-20T13:29:52.000Z"
+  },
+  "602": {
+   "posts": 13,
+   "days": 7,
+   "channels": 1,
+   "last": "2026-12-20T17:59:20.000Z"
+  },
+  "606": {
+   "posts": 23,
+   "days": 6,
+   "channels": 2,
+   "last": "2026-12-20T10:37:55.000Z"
+  },
+  "614": {
+   "posts": 6,
+   "days": 6,
+   "channels": 1,
+   "last": "2026-12-20T02:35:19.000Z"
+  },
+  "623": {
+   "posts": 56,
+   "days": 6,
+   "channels": 2,
+   "last": "2026-12-20T14:57:49.000Z"
+  },
+  "630": {
+   "posts": 5,
+   "days": 5,
+   "channels": 1,
+   "last": "2026-12-20T02:23:09.000Z"
+  },
+  "704": {
+   "posts": 125,
+   "days": 7,
+   "channels": 2,
+   "last": "2026-12-20T17:06:45.000Z"
+  },
+  "721": {
+   "posts": 8,
+   "days": 4,
+   "channels": 2,
+   "last": "2026-12-20T10:19:26.000Z"
+  },
+  "727": {
+   "posts": 16,
+   "days": 6,
+   "channels": 1,
+   "last": "2026-12-20T14:38:40.000Z"
+  },
+  "729": {
+   "posts": 61,
+   "days": 6,
+   "channels": 2,
+   "last": "2026-12-20T14:59:22.000Z"
+  },
+  "730": {
+   "posts": 4,
+   "days": 4,
+   "channels": 1,
+   "last": "2026-12-20T03:21:20.000Z"
+  },
+  "731": {
+   "posts": 6,
+   "days": 6,
+   "channels": 1,
+   "last": "2026-12-20T03:21:22.000Z"
+  },
+  "743": {
+   "posts": 19,
+   "days": 6,
+   "channels": 1,
+   "last": "2026-12-20T04:16:03.000Z"
+  },
+  "754": {
+   "posts": 2,
+   "days": 1,
+   "channels": 2,
+   "last": "2026-12-18T11:04:13.000Z"
+  },
+  "756": {
+   "posts": 6,
+   "days": 1,
+   "channels": 1,
+   "last": "2026-12-15T11:32:41.000Z"
+  },
+  "757": {
+   "posts": 5,
+   "days": 4,
+   "channels": 1,
+   "last": "2026-12-20T19:00:33.000Z"
+  },
+  "758": {
+   "posts": 2,
+   "days": 2,
+   "channels": 1,
+   "last": "2026-12-16T06:09:43.000Z"
+  },
+  "769": {
+   "posts": 4,
+   "days": 2,
+   "channels": 2,
+   "last": "2026-12-20T03:34:01.000Z"
+  },
+  "777": {
+   "posts": 8,
+   "days": 3,
+   "channels": 1,
+   "last": "2026-12-20T04:08:24.000Z"
+  },
+  "779": {
+   "posts": 6,
+   "days": 6,
+   "channels": 1,
+   "last": "2026-12-20T03:21:21.000Z"
+  },
+  "781": {
+   "posts": 1,
+   "days": 1,
+   "channels": 1,
+   "last": "2026-12-20T04:44:07.000Z"
+  }
+ },
+ "archive": {
+  "asOf": "2026-12-20T19:45:00.000Z",
+  "messages": 214377,
+  "photos": 192469,
+  "since": "2025-12",
+  "library": {
+   "posted": 192469,
+   "telegram_photos": 30184
+  }
+ },
+ "history": [
+  {
+   "month": "2025-12",
+   "messages": 119,
+   "posts": 6
+  },
+  {
+   "month": "2026-01",
+   "messages": 396,
+   "posts": 41
+  },
+  {
+   "month": "2026-02",
+   "messages": 274,
+   "posts": 25
+  },
+  {
+   "month": "2026-03",
+   "messages": 2982,
+   "posts": 219
+  },
+  {
+   "month": "2026-04",
+   "messages": 30150,
+   "posts": 1791
+  },
+  {
+   "month": "2026-05",
+   "messages": 45319,
+   "posts": 3320
+  },
+  {
+   "month": "2026-06",
+   "messages": 29,
+   "posts": 2
+  },
+  {
+   "month": "2026-09",
+   "messages": 42937,
+   "posts": 4832
+  },
+  {
+   "month": "2026-10",
+   "messages": 32426,
+   "posts": 3591
+  },
+  {
+   "month": "2026-11",
+   "messages": 32105,
+   "posts": 3451
+  },
+  {
+   "month": "2026-12",
+   "messages": 25658,
+   "posts": 2822
+  }
+ ]
 }

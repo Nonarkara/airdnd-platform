@@ -1,24 +1,23 @@
 {
-  "generatedAt": "2026-12-12T17:35:05.284Z",
+  "generatedAt": "2026-12-25T03:44:57.221Z",
   "shown": {
-    "cards": 107,
-    "withPhoto": 103,
-    "deployablePhotoCards": 103,
-    "photoFilesTracked": 1,
+    "cards": 116,
+    "withPhoto": 109,
+    "deployablePhotoCards": 109,
+    "photoFilesTracked": 0,
     "photoFilesMissing": 0,
-    "unverifiedLocation": 13,
-    "channelsRepresented": 5,
+    "unverifiedLocation": 0,
+    "channelsRepresented": 4,
     "channels": [
-      "@chanelmassage",
       "@keawjaojormmassage",
       "@relaxsociety2020",
       "@relaxsocietymassage",
-      "dialog:2381945815"
+      "Baannine Massage Spa"
     ]
   },
   "snapshot": {
-    "newestPostAt": "2026-10-11T08:54:12.000Z",
-    "ageDays": 62
+    "newestPostAt": "2026-12-20T19:01:11.000Z",
+    "ageDays": 4
   },
   "intake": {
     "channelsConfigured": 12
@@ -35,7 +34,6 @@
     "builtAt": "2026-10-11T15:39:42.568Z"
   },
   "warnings": [
-    "newest post in snapshot is 62 days old",
-    "5 of 12 configured channels are represented"
+    "4 of 12 configured channels are represented"
   ]
 }

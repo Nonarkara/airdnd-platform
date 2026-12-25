@@ -60,3 +60,12 @@ test('the watchdog imports nothing outside Node, so a broken install cannot sile
   const imports = [...src.matchAll(/^import .* from '([^']+)';$/gm)].map((m) => m[1]);
   assert.deepEqual(imports.filter((m) => !['fs', 'os', 'path', 'url'].includes(m)), []);
 });
+
+test('a site deployed over by another build raises its own alarm and clears after an hour', () => {
+  let out = run({}, { event: 'replaced' }, 10 * H);
+  assert.match(out.messages[0], /Something else deployed over it/);
+  out = run(out.state, { event: 'ok' }, 10 * H + 60_000);
+  assert.deepEqual(out.messages, []);
+  out = run(out.state, { event: 'unchanged' }, 12 * H);
+  assert.match(out.messages[0], /recovered: site replaced/);
+});

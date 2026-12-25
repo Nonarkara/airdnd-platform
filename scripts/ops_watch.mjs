@@ -3,18 +3,19 @@
  * ops_watch.mjs — the M3's alarm. Called by publish_snapshot.sh at the end of
  * every run that gets past its rate limit, with the run's outcome.
  *
- *   node scripts/ops_watch.mjs --event ok|unchanged|fail [--detail "<what failed>"]
+ *   node scripts/ops_watch.mjs --event ok|unchanged|fail|replaced [--detail "<what failed>"]
  *   node scripts/ops_watch.mjs --event unchanged --test   (sends a test message)
  *
  * It must work when the rest of the install is broken (Oct 2026: node_modules
  * went missing and the publisher failed silently for 11 days), so it imports
  * nothing outside Node itself: .env is parsed by hand, Telegram is plain fetch.
  *
- * Three alarms, each sent once when it starts, repeated every 6 h while it
+ * Four alarms, each sent once when it starts, repeated every 6 h while it
  * lasts, and cleared with one "recovered" message:
  *   publish_failing — 3+ runs in a row failed
  *   content_stale   — newest listing in public/data.json older than STALE_HOURS
  *   intake_silent   — the intake log has not been written for INTAKE_SILENT_MIN
+ *   site_replaced   — someone deployed another build over the published one
  * Every alarm is also appended to $STATE_DIR/alerts.log, sent or not.
  */
 import fs from 'fs';
@@ -34,7 +35,9 @@ export const RULES = {
 // next state and the messages to send. Unit-tested; no I/O.
 export function evaluate(prev, facts, now, rules = RULES) {
   const state = { failStreak: 0, alarms: {}, ...prev, alarms: { ...(prev?.alarms || {}) } };
-  if (facts.event === 'fail') {
+  if (facts.event === 'replaced') {
+    state.replacedAt = now;
+  } else if (facts.event === 'fail') {
     state.failStreak += 1;
     state.lastError = facts.detail || 'unknown step';
   } else {
@@ -53,6 +56,12 @@ export function evaluate(prev, facts, now, rules = RULES) {
   if (Number.isFinite(facts.intakeLogMs) && now - facts.intakeLogMs > rules.intakeSilentMin * 60_000) {
     const m = Math.floor((now - facts.intakeLogMs) / 60_000);
     active.intake_silent = `Intake has written nothing for ${m} min. The intake job is down.`;
+  }
+
+  // Dec 2026: an unpushed build was deployed by hand over the published one and
+  // stayed up for days while every other check was green.
+  if (state.replacedAt && now - state.replacedAt < HOUR) {
+    active.site_replaced = 'The live site was not the build of main. Something else deployed over it. Main has been published again; push the other work or it stays offline.';
   }
 
   const messages = [];
