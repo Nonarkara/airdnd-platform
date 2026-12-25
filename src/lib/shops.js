@@ -1,6 +1,7 @@
 // From cleaned adverts to shops: the shop's own map link decides its name,
 // address and position; two entries at one door become one; an entry nobody
 // could call, message or visit is an advert, not a shop. Pure.
+import { extractRates } from './market_stats.js';
 import { assessPoint, haversineKm, placeListings, resolveListingPlace, resolvePlace } from './place_resolver.js';
 import { isPlaceholderName } from './listing_contract.js';
 import { uniquePhotos } from './photo_identity.js';
@@ -116,6 +117,12 @@ function merge(group) {
   };
 }
 
+/** A price is shown only if the advert's own words state it, by the rule the statistics use. */
+function withPrintedPrice(shop) {
+  if (!shop.priceValue || extractRates(shop.description).some((rate) => rate.baht === shop.priceValue)) return shop;
+  return { ...shop, priceValue: null, priceLabel: null };
+}
+
 /**
  * A LINE link that three or more shops carry belongs to whoever posts for them,
  * and /ti/g links invite to a group chat. Neither reaches the shop.
@@ -149,7 +156,7 @@ export function buildShops(listings, index) {
     if (!groups.has(key)) groups.set(key, []);
     groups.get(key).push(shop);
   }
-  const shops = withoutSharedLine([...groups.values()].map(merge));
+  const shops = withoutSharedLine([...groups.values()].map(merge)).map(withPrintedPrice);
   const reachable = (shop) => shop.geoSource === 'maps-place' || phonesOf(shop.phone).length > 0 || (shop.lineUrl && shop.name);
   return { shops: shops.filter(reachable), dropped: shops.filter((shop) => !reachable(shop)) };
 }

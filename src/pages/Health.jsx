@@ -33,7 +33,7 @@ function buildTopics({ matrix, services, sti, shops, directory, text, num, langu
   add('care', num(matrix.nationalTotal), { year, province: place(most), most: num(most.newCases2566), total: num(matrix.nationalTotal) }, [fill(text.care.body, { year }), text.care.why],
     <Bars format={num} rows={matrix.topCases.map((row, i) => ({ label: place(row), value: row.newCases2566, mark: i === 0 }))} />);
   if (directory) add('certified', num(matrix.hssNational), { certified: num(matrix.hssNational), shops: num(shops.length) }, [fill(text.certified.body, { shops: num(shops.length) })],
-    <Table heads={[text.province, text.shops, text.certs, text.cases]} rows={[...matrix.provinces].sort((a, b) => b.venueCount - a.venueCount || b.certifiedProviders - a.certifiedProviders).map((row) => [place(row), row.venueCount, row.certifiedProviders, row.newCases2566])} />);
+    <Table heads={[text.province, text.shops, text.certs]} rows={[...matrix.provinces].sort((a, b) => b.venueCount - a.venueCount || b.certifiedProviders - a.certifiedProviders).map((row) => [place(row), row.venueCount, row.certifiedProviders])} />);
   // The year a dataset was fetched in is unfinished, so it is shown as part of a year and never headlined.
   const whole = (series) => [...(series || [])].reverse().find((row) => row.yearGregorian < FETCHED);
   const yearLabel = (row) => (row.yearGregorian < FETCHED ? era(row.yearGregorian) : fill(text.part, { year: era(row.yearGregorian) }));

@@ -49,8 +49,8 @@ function Methodology() {
             {/* Telegram Sources */}
             <rect x="20" y="120" width="140" height="80" stroke="var(--mango)" strokeWidth="1" fill="none" />
             <text x="90" y="155" textAnchor="middle" fill="var(--ink)" fontSize="11" fontWeight="700">TELEGRAM</text>
-            <text x="90" y="175" textAnchor="middle" fill="var(--ink-3)" fontSize="9">12 configured channels</text>
-            <text x="90" y="190" textAnchor="middle" fill="var(--ink-3)" fontSize="9">80,000+ records</text>
+            <text x="90" y="175" textAnchor="middle" fill="var(--ink-3)" fontSize="10">12 configured channels</text>
+            <text x="90" y="190" textAnchor="middle" fill="var(--ink-3)" fontSize="10">80,000+ records</text>
 
             {/* Arrow */}
             <line x1="160" y1="160" x2="220" y2="160" stroke="var(--line-2)" strokeWidth="1" />
@@ -59,8 +59,8 @@ function Methodology() {
             {/* Gemini AI */}
             <rect x="230" y="120" width="140" height="80" stroke="var(--navy)" strokeWidth="1" fill="none" />
             <text x="300" y="155" textAnchor="middle" fill="var(--ink)" fontSize="11" fontWeight="700">GEMINI AI</text>
-            <text x="300" y="175" textAnchor="middle" fill="var(--ink-3)" fontSize="9">Extract, classify,</text>
-            <text x="300" y="190" textAnchor="middle" fill="var(--ink-3)" fontSize="9">enrich listings</text>
+            <text x="300" y="175" textAnchor="middle" fill="var(--ink-3)" fontSize="10">Extract, classify,</text>
+            <text x="300" y="190" textAnchor="middle" fill="var(--ink-3)" fontSize="10">enrich listings</text>
 
             {/* Arrow */}
             <line x1="370" y1="160" x2="430" y2="160" stroke="var(--line-2)" strokeWidth="1" />
@@ -69,10 +69,10 @@ function Methodology() {
             {/* Supabase */}
             <rect x="440" y="100" width="140" height="120" stroke="var(--mango)" strokeWidth="1" fill="none" />
             <text x="510" y="135" textAnchor="middle" fill="var(--ink)" fontSize="11" fontWeight="700">SUPABASE</text>
-            <text x="510" y="155" textAnchor="middle" fill="var(--ink-3)" fontSize="9">listings</text>
-            <text x="510" y="170" textAnchor="middle" fill="var(--ink-3)" fontSize="9">channel_messages</text>
-            <text x="510" y="185" textAnchor="middle" fill="var(--ink-3)" fontSize="9">photo_archive</text>
-            <text x="510" y="200" textAnchor="middle" fill="var(--ink-3)" fontSize="9">page_views</text>
+            <text x="510" y="155" textAnchor="middle" fill="var(--ink-3)" fontSize="10">listings</text>
+            <text x="510" y="170" textAnchor="middle" fill="var(--ink-3)" fontSize="10">channel_messages</text>
+            <text x="510" y="185" textAnchor="middle" fill="var(--ink-3)" fontSize="10">photo_archive</text>
+            <text x="510" y="200" textAnchor="middle" fill="var(--ink-3)" fontSize="10">page_views</text>
 
             {/* Arrow */}
             <line x1="580" y1="160" x2="640" y2="160" stroke="var(--line-2)" strokeWidth="1" />
@@ -81,8 +81,8 @@ function Methodology() {
             {/* Frontend */}
             <rect x="650" y="120" width="130" height="80" stroke="var(--navy)" strokeWidth="1" fill="none" />
             <text x="715" y="155" textAnchor="middle" fill="var(--ink)" fontSize="11" fontWeight="700">FRONTEND</text>
-            <text x="715" y="175" textAnchor="middle" fill="var(--ink-3)" fontSize="9">Real-time directory</text>
-            <text x="715" y="190" textAnchor="middle" fill="var(--ink-3)" fontSize="9">Interactive map</text>
+            <text x="715" y="175" textAnchor="middle" fill="var(--ink-3)" fontSize="10">Real-time directory</text>
+            <text x="715" y="190" textAnchor="middle" fill="var(--ink-3)" fontSize="10">Interactive map</text>
 
             {/* Side outputs */}
             <line x1="510" y1="220" x2="510" y2="270" stroke="var(--line-2)" strokeWidth="1" />
@@ -190,7 +190,7 @@ function Methodology() {
             <line x1="120" y1="300" x2="120" y2="325" stroke="var(--line-2)" markerEnd="url(#arrow-orange)" />
             <text x="138" y="318" fill="var(--ink-3)" fontFamily="JetBrains Mono, monospace" fontSize="10">distinct</text>
             <rect x="20" y="330" width="200" height="20" stroke="var(--mango)" strokeWidth="1" fill="none" />
-            <text x="120" y="345" textAnchor="middle" fill="var(--mango)" fontFamily="JetBrains Mono, monospace" fontSize="11" letterSpacing="0.1em">LAYER 3 — FUZZY (≥ 10 char substring)</text>
+            <text x="120" y="345" textAnchor="middle" fill="var(--mango)" fontFamily="JetBrains Mono, monospace" fontSize="11" letterSpacing="0.1em">LAYER 3 — FUZZY NAME</text>
 
             {/* Right column: outcomes */}
             <rect x="320" y="120" width="220" height="60" stroke="var(--navy)" strokeWidth="1" fill="none" />
@@ -203,7 +203,7 @@ function Methodology() {
             <text x="430" y="270" textAnchor="middle" fill="var(--ink-3)" fontFamily="JetBrains Mono, monospace" fontSize="10">same shop, different scribes</text>
 
             {/* Far right: scoring formula */}
-            <rect x="580" y="80" width="220" height="240" stroke="var(--line-2)" strokeWidth="1" fill="none" />
+            <rect x="580" y="80" width="220" height="252" stroke="var(--line-2)" strokeWidth="1" fill="none" />
             <text x="690" y="105" textAnchor="middle" fill="var(--mango)" fontFamily="JetBrains Mono, monospace" fontWeight="700" fontSize="11" letterSpacing="0.12em">CANONICAL SCORE</text>
             <text x="600" y="135" fill="var(--ink)" fontFamily="JetBrains Mono, monospace" fontSize="11">score(L) =</text>
             <text x="610" y="155" fill="var(--navy)" fontFamily="JetBrains Mono, monospace" fontSize="11">  35 · I[maps]</text>
@@ -318,7 +318,7 @@ function Methodology() {
             {/* Input Node */}
             <rect x="20" y="80" width="140" height="60" stroke="var(--mango)" strokeWidth="1" fill="none" />
             <text x="90" y="110" textAnchor="middle" fill="var(--ink)" fontSize="11" fontWeight="700">TELEGRAM WEBHOOK</text>
-            <text x="90" y="125" textAnchor="middle" fill="var(--ink-3)" fontSize="9">Raw Cluster</text>
+            <text x="90" y="125" textAnchor="middle" fill="var(--ink-3)" fontSize="10">Raw Cluster</text>
 
             <line x1="160" y1="110" x2="220" y2="110" stroke="var(--line-2)" strokeWidth="1" />
             <polygon points="220,105 230,110 220,115" fill="var(--mango)" />
@@ -329,21 +329,21 @@ function Methodology() {
 
             {/* LLM Steps */}
             <rect x="250" y="80" width="80" height="40" stroke="var(--navy)" strokeWidth="1" fill="rgba(52, 211, 153, 0.1)" />
-            <text x="290" y="103" textAnchor="middle" fill="var(--ink)" fontSize="9">Tokenize</text>
+            <text x="290" y="103" textAnchor="middle" fill="var(--ink)" fontSize="10">Tokenize</text>
 
             <line x1="330" y1="100" x2="350" y2="100" stroke="var(--line-2)" strokeWidth="1" />
             <polygon points="350,97 355,100 350,103" fill="var(--navy)" />
 
             <rect x="355" y="80" width="80" height="40" stroke="var(--navy)" strokeWidth="1" fill="rgba(52, 211, 153, 0.1)" />
-            <text x="395" y="98" textAnchor="middle" fill="var(--ink)" fontSize="9">Sentiment</text>
-            <text x="395" y="110" textAnchor="middle" fill="var(--ink-3)" fontSize="8">Extraction</text>
+            <text x="395" y="98" textAnchor="middle" fill="var(--ink)" fontSize="10">Sentiment</text>
+            <text x="395" y="110" textAnchor="middle" fill="var(--ink-3)" fontSize="10">Extraction</text>
 
             <line x1="435" y1="100" x2="455" y2="100" stroke="var(--line-2)" strokeWidth="1" />
             <polygon points="455,97 460,100 455,103" fill="var(--navy)" />
 
             <rect x="460" y="80" width="60" height="40" stroke="var(--navy)" strokeWidth="1" fill="rgba(52, 211, 153, 0.1)" />
-            <text x="490" y="98" textAnchor="middle" fill="var(--ink)" fontSize="9">Temporal</text>
-            <text x="490" y="110" textAnchor="middle" fill="var(--ink-3)" fontSize="8">Scoring</text>
+            <text x="490" y="98" textAnchor="middle" fill="var(--ink)" fontSize="10">Temporal</text>
+            <text x="490" y="110" textAnchor="middle" fill="var(--ink-3)" fontSize="10">Scoring</text>
 
             {/* Output Arrow */}
             <line x1="530" y1="110" x2="590" y2="110" stroke="var(--line-2)" strokeWidth="1" />
@@ -352,7 +352,7 @@ function Methodology() {
             {/* Heatmap Node */}
             <rect x="600" y="80" width="140" height="60" stroke="var(--mango)" strokeWidth="1" fill="none" />
             <text x="670" y="110" textAnchor="middle" fill="var(--ink)" fontSize="11" fontWeight="700">ACTIVITY HEATMAP</text>
-            <text x="670" y="125" textAnchor="middle" fill="var(--ink-3)" fontSize="9">Predictive Indicator</text>
+            <text x="670" y="125" textAnchor="middle" fill="var(--ink-3)" fontSize="10">Predictive Indicator</text>
           </svg>
         </div>
         <p style={{ marginTop: '1.5rem' }}>
@@ -699,7 +699,7 @@ function Methodology() {
             className="meth-svg" role="img" aria-label="Thailand GDP per capita 1996–2024">
 
             {/* Title */}
-            <text x="390" y="18" textAnchor="middle" fill="var(--ink-4)" fontSize="9"
+            <text x="390" y="18" textAnchor="middle" fill="var(--ink-4)" fontSize="10"
               fontWeight="500" letterSpacing="3">THAILAND GDP PER CAPITA (USD) · 1996–2024</text>
 
             {/* Y-axis grid lines & labels */}
@@ -708,7 +708,7 @@ function Methodology() {
               return (
                 <g key={val}>
                   <line x1="60" y1={y} x2="760" y2={y} stroke="var(--line)" strokeWidth="1" />
-                  <text x="52" y={y + 4} textAnchor="end" fill="var(--ink)50" fontSize="8"
+                  <text x="52" y={y + 4} textAnchor="end" fill="var(--ink)50" fontSize="10"
                     fontFamily="monospace">${(val / 1000).toFixed(0)}k</text>
                 </g>
               );
@@ -716,43 +716,43 @@ function Methodology() {
 
             {/* TIP Tier bands at bottom */}
             <rect x="183" y="205" width="77" height="10" fill="var(--mango)40" />
-            <text x="221" y="219" textAnchor="middle" fill="var(--mango)" fontSize="7"
+            <text x="221" y="219" textAnchor="middle" fill="var(--mango)" fontSize="10"
               fontFamily="monospace">TIER 3</text>
 
             <rect x="260" y="205" width="175" height="10" fill="#f59e0b30" />
-            <text x="347" y="219" textAnchor="middle" fill="#f59e0b" fontSize="7"
+            <text x="347" y="219" textAnchor="middle" fill="var(--ink)" fontSize="10"
               fontFamily="monospace">TIER 2 WATCH</text>
 
             <rect x="435" y="205" width="75" height="10" fill="var(--navy)30" />
-            <text x="472" y="219" textAnchor="middle" fill="var(--navy)" fontSize="7"
+            <text x="472" y="219" textAnchor="middle" fill="var(--navy)" fontSize="10"
               fontFamily="monospace">T2</text>
 
             <rect x="510" y="205" width="25" height="10" fill="var(--mango)40" />
 
             <rect x="535" y="205" width="200" height="10" fill="#f59e0b30" />
-            <text x="635" y="219" textAnchor="middle" fill="#f59e0b" fontSize="7"
+            <text x="635" y="219" textAnchor="middle" fill="var(--ink)" fontSize="10"
               fontFamily="monospace">TIER 2 WATCH LIST / TIER 2</text>
 
             {/* TIP axis label */}
-            <text x="52" y="213" textAnchor="end" fill="var(--ink)50" fontSize="7"
+            <text x="52" y="213" textAnchor="end" fill="var(--ink)50" fontSize="10"
               fontFamily="monospace">TIP</text>
 
             {/* Crisis event lines */}
             <line x1="85" y1="30" x2="85" y2="202" stroke="var(--mango)" strokeWidth="1"
               strokeDasharray="3 3" opacity="0.5" />
-            <text x="87" y="40" fill="var(--mango)" fontSize="8" fontFamily="monospace">1997 CRISIS</text>
+            <text x="87" y="40" fill="var(--mango)" fontSize="10" fontFamily="monospace">1997 CRISIS</text>
 
             <line x1="385" y1="30" x2="385" y2="202" stroke="#f59e0b" strokeWidth="1"
               strokeDasharray="3 3" opacity="0.4" />
-            <text x="387" y="40" fill="#f59e0b" fontSize="8" fontFamily="monospace">GFC</text>
+            <text x="387" y="40" fill="var(--ink)" fontSize="10" fontFamily="monospace">GFC</text>
 
             <line x1="510" y1="30" x2="510" y2="202" stroke="#f59e0b" strokeWidth="1"
               strokeDasharray="3 3" opacity="0.4" />
-            <text x="512" y="40" fill="#f59e0b" fontSize="8" fontFamily="monospace">COUP</text>
+            <text x="512" y="40" fill="var(--ink)" fontSize="10" fontFamily="monospace">COUP</text>
 
             <line x1="660" y1="30" x2="660" y2="202" stroke="var(--mango)" strokeWidth="1"
               strokeDasharray="3 3" opacity="0.5" />
-            <text x="662" y="40" fill="var(--mango)" fontSize="8" fontFamily="monospace">COVID</text>
+            <text x="662" y="40" fill="var(--mango)" fontSize="10" fontFamily="monospace">COVID</text>
 
             {/* GDP line */}
             <polyline
@@ -766,11 +766,11 @@ function Methodology() {
 
             {/* Key annotations */}
             <circle cx="85" cy="145" r="3" fill="var(--mango)" />
-            <text x="76" y="158" textAnchor="middle" fill="var(--ink-3)" fontSize="8"
+            <text x="76" y="158" textAnchor="middle" fill="var(--ink-3)" fontSize="10"
               fontFamily="monospace">$2.2k</text>
 
             <circle cx="635" cy="41" r="3" fill="var(--navy)" />
-            <text x="635" y="35" textAnchor="middle" fill="var(--ink-3)" fontSize="8"
+            <text x="635" y="35" textAnchor="middle" fill="var(--ink-3)" fontSize="10"
               fontFamily="monospace">$7.8k</text>
 
             <circle cx="660" cy="60" r="3" fill="var(--mango)" />
@@ -779,7 +779,7 @@ function Methodology() {
             {[1996, 2000, 2005, 2010, 2015, 2020, 2024].map(yr => {
               const x = 60 + (yr - 1996) / 28 * 700;
               return (
-                <text key={yr} x={x} y="230" textAnchor="middle" fill="var(--ink)40" fontSize="8"
+                <text key={yr} x={x} y="230" textAnchor="middle" fill="var(--ink)40" fontSize="10"
                   fontFamily="monospace">{yr}</text>
               );
             })}
@@ -871,7 +871,7 @@ function Methodology() {
           <svg viewBox="0 0 700 240" fill="none" xmlns="http://www.w3.org/2000/svg"
             className="meth-svg" role="img" aria-label="Trafficking victim nationalities — Thailand">
 
-            <text x="350" y="18" textAnchor="middle" fill="var(--ink-4)" fontSize="9"
+            <text x="350" y="18" textAnchor="middle" fill="var(--ink-4)" fontSize="10"
               fontWeight="500" letterSpacing="3">IDENTIFIED TRAFFICKING VICTIMS IN THAILAND · NATIONALITY BREAKDOWN</text>
 
             {[
@@ -895,7 +895,7 @@ function Methodology() {
               );
             })}
 
-            <text x="350" y="230" textAnchor="middle" fill="var(--ink-4)" fontSize="8"
+            <text x="350" y="230" textAnchor="middle" fill="var(--ink-4)" fontSize="10"
               fontFamily="monospace">SOURCE: THAI DEPARTMENT OF SPECIAL INVESTIGATION (DSI) MULTI-YEAR AVERAGE · ILLUSTRATIVE</text>
           </svg>
         </div>
@@ -971,21 +971,21 @@ function Methodology() {
           <svg viewBox="0 0 780 220" fill="none" xmlns="http://www.w3.org/2000/svg"
             className="meth-svg" role="img" aria-label="Two entry pipelines into the massage economy">
 
-            <text x="390" y="18" textAnchor="middle" fill="var(--ink-4)" fontSize="9"
+            <text x="390" y="18" textAnchor="middle" fill="var(--ink-4)" fontSize="10"
               fontWeight="500" letterSpacing="3">TWO ENTRY PIPELINES · SAME VISIBLE INDUSTRY</text>
 
             {/* Pipeline 1 — Thai women */}
             <rect x="20" y="35" width="280" height="150" stroke="#f59e0b" strokeWidth="1" fill="none" />
-            <text x="160" y="54" textAnchor="middle" fill="#f59e0b" fontSize="10"
+            <text x="160" y="54" textAnchor="middle" fill="var(--ink)" fontSize="10"
               fontFamily="monospace" fontWeight="700" letterSpacing="0.1em">PIPELINE 1 · ECONOMIC ACTOR</text>
             <text x="160" y="74" textAnchor="middle" fill="var(--ink)" fontSize="11"
               fontWeight="700">Thai women, primarily Isan</text>
-            <text x="160" y="96" textAnchor="middle" fill="var(--ink-3)" fontSize="9">Rural-urban migration</text>
-            <text x="160" y="112" textAnchor="middle" fill="var(--ink-3)" fontSize="9">Wage gap vs. Bangkok cost of living</text>
-            <text x="160" y="128" textAnchor="middle" fill="var(--ink-3)" fontSize="9">Luxury consumption aspiration</text>
-            <text x="160" y="144" textAnchor="middle" fill="var(--ink-3)" fontSize="9">Voluntary entry, exit possible</text>
-            <text x="160" y="163" textAnchor="middle" fill="#f59e0b" fontSize="9">Economic coercion via inequality</text>
-            <text x="160" y="176" textAnchor="middle" fill="#f59e0b" fontSize="9">not trafficking per se</text>
+            <text x="160" y="96" textAnchor="middle" fill="var(--ink-3)" fontSize="10">Rural-urban migration</text>
+            <text x="160" y="112" textAnchor="middle" fill="var(--ink-3)" fontSize="10">Wage gap vs. Bangkok cost of living</text>
+            <text x="160" y="128" textAnchor="middle" fill="var(--ink-3)" fontSize="10">Luxury consumption aspiration</text>
+            <text x="160" y="144" textAnchor="middle" fill="var(--ink-3)" fontSize="10">Voluntary entry, exit possible</text>
+            <text x="160" y="163" textAnchor="middle" fill="var(--ink)" fontSize="10">Economic coercion via inequality</text>
+            <text x="160" y="176" textAnchor="middle" fill="var(--ink)" fontSize="10">not trafficking per se</text>
 
             {/* Pipeline 2 — Migrant workers */}
             <rect x="480" y="35" width="280" height="150" stroke="var(--mango)" strokeWidth="1" fill="none" />
@@ -993,12 +993,12 @@ function Methodology() {
               fontFamily="monospace" fontWeight="700" letterSpacing="0.1em">PIPELINE 2 · COERCIVE</text>
             <text x="620" y="74" textAnchor="middle" fill="var(--ink)" fontSize="11"
               fontWeight="700">Myanmar, Lao, Cambodian migrants</text>
-            <text x="620" y="96" textAnchor="middle" fill="var(--ink-3)" fontSize="9">Broker recruitment with false promises</text>
-            <text x="620" y="112" textAnchor="middle" fill="var(--ink-3)" fontSize="9">Document confiscation on arrival</text>
-            <text x="620" y="128" textAnchor="middle" fill="var(--ink-3)" fontSize="9">Debt bondage ($2k–$10k fees)</text>
-            <text x="620" y="144" textAnchor="middle" fill="var(--ink-3)" fontSize="9">Language barrier as control</text>
-            <text x="620" y="163" textAnchor="middle" fill="var(--mango)" fontSize="9">Forced labor / trafficking</text>
-            <text x="620" y="176" textAnchor="middle" fill="var(--mango)" fontSize="9">exit requires external intervention</text>
+            <text x="620" y="96" textAnchor="middle" fill="var(--ink-3)" fontSize="10">Broker recruitment with false promises</text>
+            <text x="620" y="112" textAnchor="middle" fill="var(--ink-3)" fontSize="10">Document confiscation on arrival</text>
+            <text x="620" y="128" textAnchor="middle" fill="var(--ink-3)" fontSize="10">Debt bondage ($2k–$10k fees)</text>
+            <text x="620" y="144" textAnchor="middle" fill="var(--ink-3)" fontSize="10">Language barrier as control</text>
+            <text x="620" y="163" textAnchor="middle" fill="var(--mango)" fontSize="10">Forced labor / trafficking</text>
+            <text x="620" y="176" textAnchor="middle" fill="var(--mango)" fontSize="10">exit requires external intervention</text>
 
             {/* Converging arrows */}
             <line x1="300" y1="110" x2="355" y2="110" stroke="var(--line-2)" strokeWidth="1" />
@@ -1009,9 +1009,9 @@ function Methodology() {
 
             {/* Convergence box */}
             <rect x="365" y="88" width="50" height="44" stroke="var(--ink)40" strokeWidth="1" fill="none" />
-            <text x="390" y="107" textAnchor="middle" fill="var(--ink-3)" fontSize="8"
+            <text x="390" y="107" textAnchor="middle" fill="var(--ink-3)" fontSize="10"
               fontFamily="monospace">SAME</text>
-            <text x="390" y="120" textAnchor="middle" fill="var(--ink-3)" fontSize="8"
+            <text x="390" y="120" textAnchor="middle" fill="var(--ink-3)" fontSize="10"
               fontFamily="monospace">VENUE</text>
           </svg>
         </div>

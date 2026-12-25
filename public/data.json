@@ -497,8 +497,8 @@
     "name": "ชโนทัยนวดเพื่อสุขภาพ สาขาบางใหญ่",
     "location": "บางใหญ",
     "city": "Nonthaburi",
-    "priceLabel": "690 THB",
-    "priceValue": 690,
+    "priceLabel": null,
+    "priceValue": null,
     "description": "สาขาบางใหญ่ อัพเดทหมอค่ะ ร้านชโนทัยนวดเพื่อสุขภาพ บางใหญ่",
     "tags": [
       "โปรโมชั่น",
@@ -1883,8 +1883,8 @@
     "name": "Memeda Nuru Massage",
     "location": "Bangkok, Thailand",
     "city": "Bangkok",
-    "priceLabel": "2500 THB",
-    "priceValue": 2500,
+    "priceLabel": null,
+    "priceValue": null,
     "description": "We are currently closed for renovations. We apologize for any inconvenience. We will reopen tomorrow with special promotions for all customers from April 5th to 15th. 30 minutes/1 s..x Regular price 2500, reduced to 1999",
     "tags": [
       "Bangkok"
@@ -2756,8 +2756,8 @@
     "name": "Marina Pakkret (มารีน่า ปากเกร็ด)",
     "location": "95 Marina Pakkret 221 ถ. ติวานนท์ ตำบล ปากเกร็ด อำเภอปากเกร็ด นนทบุรี 11120",
     "city": "Nonthaburi",
-    "priceLabel": "600 THB",
-    "priceValue": 600,
+    "priceLabel": null,
+    "priceValue": null,
     "description": "🌿 Marina spa 🌿 พริตตี้สปา น้องๆ น่ารัก วัยใสๆ อบอุ่น สดใส ดูแลอย่างใส่ใจ ฟิวแฟน เพื่อช่วงเวลาผ่อนคลายที่เป็นของคุณโดยเฉพาะ 💕",
     "tags": [
       "Massage"
@@ -6278,8 +6278,8 @@
     "name": "area51 spa",
     "location": "Bangkok, Thailand",
     "city": "Bangkok",
-    "priceLabel": "9000 THB",
-    "priceValue": 9000,
+    "priceLabel": null,
+    "priceValue": null,
     "description": "Professional aroma massage with high-quality, beautiful, skilled, and unique staff. Non-repetitive staff selections are available.",
     "tags": [
       "Massage",

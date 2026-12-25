@@ -191,3 +191,9 @@ test('a LINE account three shops share, or a group invite, is not a shop contact
   assert.deepEqual(lines([11, 22, 33].map((id) => line(id, 'https://line.me/ti/p/~agent'))), [null, null, null]);
   assert.deepEqual(lines([line(44, 'https://line.me/ti/g/abc'), line(55, 'https://line.me/ti/p/~own')]).filter(Boolean), ['https://line.me/ti/p/~own']);
 });
+
+test('a price is shown only when the advert states it, not when it is the old price', () => {
+  const priced = (id, priceValue, description) => advert(id, { name: `Spa number ${id}`, phone: `081222${id}${id}`, priceValue, priceLabel: `${priceValue} THB`, description });
+  const out = buildShops([priced(11, 600, '1 ชั่วโมง 600 บาท'), priced(22, 2500, 'Regular price 2500 baht, reduced to 1999 baht'), priced(33, 9000, 'Oil massage near the BTS')], index).shops;
+  assert.deepEqual(Object.fromEntries(out.map((shop) => [shop.name, shop.priceValue])), { 'Spa number 11': 600, 'Spa number 22': null, 'Spa number 33': null });
+});

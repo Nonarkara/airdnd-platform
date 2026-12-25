@@ -325,4 +325,16 @@ h1:focus-visible { outline: 0; }
   .find { padding-top: 8px; }
   .find ~ .list { overflow: visible; flex: none; }
   .count__new { display: none; }
+  .figure:has(.table) { display: block; }
+  .figure:has(.table) > * + * { margin-top: 12px; }
+  .figure .table { overflow: visible; }
+  .spare { display: none; }
+  .table th, .table th.n { white-space: normal; }
+}
+/* Too narrow for the key and the map credit side by side: the credit moves above. */
+@media (max-width: 1100px) { .map .leaflet-bottom { bottom: 36px; } }
+@media (max-width: 360px) {
+  .map .leaflet-bottom { bottom: 60px; }
+  .table th, .table th.n, .table td:first-child { white-space: normal; }
+  .table th, .table td { padding-right: 6px; }
 }

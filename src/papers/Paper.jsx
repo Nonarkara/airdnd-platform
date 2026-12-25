@@ -63,7 +63,7 @@ function HourFig({ hourly, peak }) {
         return (
           <g key={hour}>
             <rect x={x} y={H - bh} width={(W / 24) - 3} height={bh} fill={inPeak(hour) ? 'var(--mango)' : 'var(--ink-4)'} />
-            {hour % 6 === 0 && <text x={x} y={H + 13} fontSize="9" fontFamily="var(--font-mono)" fill="var(--ink-3)">{String(hour).padStart(2, '0')}</text>}
+            {hour % 6 === 0 && <text x={x} y={H + 13} fontSize="10" fontFamily="var(--font-mono)" fill="var(--ink-3)">{String(hour).padStart(2, '0')}</text>}
           </g>
         );
       })}
@@ -109,26 +109,26 @@ function EconomicFlowDiagram() {
           </defs>
           <rect x="20" y="80" width="120" height="60" rx="4" fill="var(--surface-2)" stroke="var(--line-2)" />
           <text x="80" y="105" textAnchor="middle" fill="var(--ink)" fontSize="11" fontWeight="bold">RURAL ORIGIN</text>
-          <text x="80" y="122" textAnchor="middle" fill="var(--ink-3)" fontSize="9">Isan, Shan State, Laos</text>
-          <text x="80" y="132" textAnchor="middle" fill="var(--ink-3)" fontSize="8">(Debt, Agrarian Collapse)</text>
+          <text x="80" y="122" textAnchor="middle" fill="var(--ink-3)" fontSize="10">Isan, Shan State, Laos</text>
+          <text x="80" y="132" textAnchor="middle" fill="var(--ink-3)" fontSize="10">(Debt, Agrarian Collapse)</text>
           <rect x="260" y="80" width="160" height="80" rx="4" fill="var(--surface-2)" stroke="var(--line-2)" />
           <text x="340" y="102" textAnchor="middle" fill="var(--ink)" fontSize="11" fontWeight="bold">BANGKOK THRESHOLD</text>
           <text x="340" y="118" textAnchor="middle" fill="var(--mango)" fontSize="10">Massage Uniform (Alibi)</text>
-          <text x="340" y="134" textAnchor="middle" fill="var(--ink-2)" fontSize="9">Base Fee (Rooms / Scrubs)</text>
-          <text x="340" y="148" textAnchor="middle" fill="var(--ink-3)" fontSize="8">฿500 - ฿800</text>
+          <text x="340" y="134" textAnchor="middle" fill="var(--ink-2)" fontSize="10">Base Fee (Rooms / Scrubs)</text>
+          <text x="340" y="148" textAnchor="middle" fill="var(--ink-3)" fontSize="10">฿500 - ฿800</text>
           <rect x="520" y="80" width="160" height="80" rx="4" fill="var(--surface-3)" stroke="var(--mango)" strokeDasharray="3 3" />
           <text x="600" y="102" textAnchor="middle" fill="var(--ink)" fontSize="11" fontWeight="bold">THE ADD-ON ECONOMY</text>
           <text x="600" y="118" textAnchor="middle" fill="var(--mango)" fontSize="10" fontWeight="bold">Negotiated intimacy</text>
-          <text x="600" y="134" textAnchor="middle" fill="var(--ink-2)" fontSize="9">Direct Tip to Worker</text>
-          <text x="600" y="148" textAnchor="middle" fill="var(--ink-3)" fontSize="8">฿1,500 - ฿3,000</text>
+          <text x="600" y="134" textAnchor="middle" fill="var(--ink-2)" fontSize="10">Direct Tip to Worker</text>
+          <text x="600" y="148" textAnchor="middle" fill="var(--ink-3)" fontSize="10">฿1,500 - ฿3,000</text>
           <path d="M 140 100 L 250 100" fill="none" stroke="var(--sky)" strokeWidth="1.5" markerEnd="url(#arrow-sky)" />
-          <text x="195" y="92" textAnchor="middle" fill="var(--sky)" fontSize="9">Migration Flow</text>
+          <text x="195" y="92" textAnchor="middle" fill="var(--ink)" fontSize="10">Migration Flow</text>
           <path d="M 420 100 L 510 100" fill="none" stroke="var(--mango)" strokeWidth="1.5" markerEnd="url(#arrow)" />
-          <text x="465" y="92" textAnchor="middle" fill="var(--mango)" fontSize="9">Negotiated Step</text>
+          <text x="465" y="92" textAnchor="middle" fill="var(--mango)" fontSize="10">Negotiated Step</text>
           <path d="M 600 160 L 600 210 L 80 210 L 80 150" fill="none" stroke="var(--sky)" strokeWidth="1.5" markerEnd="url(#arrow-sky)" />
-          <text x="340" y="202" textAnchor="middle" fill="var(--sky)" fontSize="9">Katanyu Remittance (฿15k - ฿40k/mo to parents &amp; village school fees)</text>
+          <text x="340" y="202" textAnchor="middle" fill="var(--ink)" fontSize="10">Katanyu Remittance (฿15k - ฿40k/mo to parents &amp; village school fees)</text>
           <path d="M 340 80 L 340 30" fill="none" stroke="var(--line-2)" strokeWidth="1.2" markerEnd="url(#arrow)" />
-          <text x="340" y="22" textAnchor="middle" fill="var(--ink-3)" fontSize="9">Rent Extraction: Parlor Cut &amp; Protection Fees</text>
+          <text x="340" y="22" textAnchor="middle" fill="var(--ink-3)" fontSize="10">Rent Extraction: Parlor Cut &amp; Protection Fees</text>
         </svg>
       </div>
       <p className="paper-fig-note">
@@ -162,14 +162,14 @@ function WageComparisonChart() {
                 <text x={LEFT - 8} y={y + BAR_H / 2 + 4} textAnchor="end" fill="var(--ink-2)" fontSize="10">{b.label}</text>
                 <rect x={LEFT} y={y} width={bw} height={BAR_H} fill={b.color} />
                 <text x={LEFT + bw + 6} y={y + BAR_H / 2 + 4} fill="var(--ink)" fontSize="10" fontWeight="700">฿{(b.monthly).toLocaleString()}</text>
-                <text x={LEFT + bw + 6} y={y + BAR_H / 2 + 16} fill="var(--ink-4)" fontSize="8">{b.note}</text>
+                <text x={LEFT + bw + 6} y={y + BAR_H / 2 + 16} fill="var(--ink-4)" fontSize="10">{b.note}</text>
               </g>
             );
           })}
           <line x1={LEFT} y1={bars.length * ROW + 10} x2={W - 60} y2={bars.length * ROW + 10} stroke="var(--line)" strokeWidth="1" />
-          <text x={LEFT} y={bars.length * ROW + 22} fill="var(--ink-4)" fontSize="8">฿0</text>
-          <text x={LEFT + Math.round((30000 / max) * RIGHT) - 10} y={bars.length * ROW + 22} fill="var(--ink-4)" fontSize="8">฿30k</text>
-          <text x={LEFT + Math.round((60000 / max) * RIGHT) - 10} y={bars.length * ROW + 22} fill="var(--ink-4)" fontSize="8">฿60k</text>
+          <text x={LEFT} y={bars.length * ROW + 22} fill="var(--ink-4)" fontSize="10">฿0</text>
+          <text x={LEFT + Math.round((30000 / max) * RIGHT) - 10} y={bars.length * ROW + 22} fill="var(--ink-4)" fontSize="10">฿30k</text>
+          <text x={LEFT + Math.round((60000 / max) * RIGHT) - 10} y={bars.length * ROW + 22} fill="var(--ink-4)" fontSize="10">฿60k</text>
         </svg>
       </div>
       <p className="paper-fig-note">The mango bars are not a ceiling — they are a floor. The premium compounds with frequency. A full-time informal worker at median rates outearns a senior Bangkok office manager in year three of employment.</p>
@@ -251,9 +251,9 @@ function PlatformPivotDiagram() {
           ].map((s) => (
             <g key={s.x}>
               <rect x={s.x} y={70} width={100} height={50} fill="var(--surface)" stroke="var(--line-2)" />
-              <text x={s.x + 50} y={91} textAnchor="middle" fill="var(--ink)" fontSize="9" fontWeight="700">{s.label}</text>
-              <text x={s.x + 50} y={104} textAnchor="middle" fill="var(--ink-3)" fontSize="8">{s.sub}</text>
-              <text x={s.x + 50} y={115} textAnchor="middle" fill="var(--sky)" fontSize="7">UNCHANGED</text>
+              <text x={s.x + 50} y={91} textAnchor="middle" fill="var(--ink)" fontSize="10" fontWeight="700">{s.label}</text>
+              <text x={s.x + 50} y={104} textAnchor="middle" fill="var(--ink-3)" fontSize="10">{s.sub}</text>
+              <text x={s.x + 50} y={115} textAnchor="middle" fill="var(--ink)" fontSize="10">UNCHANGED</text>
             </g>
           ))}
           {/* Arrows between stages */}
@@ -262,25 +262,25 @@ function PlatformPivotDiagram() {
           ))}
           {/* Variable: source */}
           <rect x={10} y={25} width={130} height={40} fill="var(--surface-2)" stroke="var(--mango)" />
-          <text x={75} y={42} textAnchor="middle" fill="var(--mango)" fontSize="9" fontWeight="700">CONFIG A</text>
-          <text x={75} y={56} textAnchor="middle" fill="var(--ink-2)" fontSize="8">12 massage channels</text>
+          <text x={75} y={42} textAnchor="middle" fill="var(--mango)" fontSize="10" fontWeight="700">CONFIG A</text>
+          <text x={75} y={56} textAnchor="middle" fill="var(--ink-2)" fontSize="10">12 massage channels</text>
           <rect x={10} y={120} width={130} height={40} fill="var(--surface-2)" stroke="var(--sky)" />
-          <text x={75} y={137} textAnchor="middle" fill="var(--sky)" fontSize="9" fontWeight="700">CONFIG B</text>
-          <text x={75} y={151} textAnchor="middle" fill="var(--ink-2)" fontSize="8">12 OTOP producer channels</text>
+          <text x={75} y={137} textAnchor="middle" fill="var(--ink)" fontSize="10" fontWeight="700">CONFIG B</text>
+          <text x={75} y={151} textAnchor="middle" fill="var(--ink-2)" fontSize="10">12 OTOP producer channels</text>
           <path d="M 140 45 L 170 95" fill="none" stroke="var(--mango)" strokeWidth="1.2" strokeDasharray="3 2" markerEnd="url(#arrow-p)" />
           <path d="M 140 140 L 170 100" fill="none" stroke="var(--sky)" strokeWidth="1.2" strokeDasharray="3 2" />
           {/* Variable: prompt */}
-          <text x={350} y={18} textAnchor="middle" fill="var(--ink-4)" fontSize="8">↑ ONLY TWO COMPONENTS CHANGE ↑</text>
-          <rect x={285} y={22} width={130} height={30} fill="none" stroke="var(--mango)" strokeDasharray="2 2" />
-          <text x={350} y={36} textAnchor="middle" fill="var(--ink-3)" fontSize="8">AI extraction prompt</text>
-          <text x={350} y={47} textAnchor="middle" fill="var(--ink-4)" fontSize="7">(domain knowledge in one text block)</text>
+          <text x={350} y={18} textAnchor="middle" fill="var(--ink-4)" fontSize="10">↑ ONLY TWO COMPONENTS CHANGE ↑</text>
+          <rect x={245} y={22} width={210} height={30} fill="none" stroke="var(--mango)" strokeDasharray="2 2" />
+          <text x={350} y={36} textAnchor="middle" fill="var(--ink-3)" fontSize="10">AI extraction prompt</text>
+          <text x={350} y={47} textAnchor="middle" fill="var(--ink-4)" fontSize="10">(domain knowledge in one text block)</text>
           {/* Output */}
           <rect x={650} y={65} width={44} height={60} fill="var(--surface-2)" stroke="var(--line)" />
-          <text x={672} y={90} textAnchor="middle" fill="var(--ink-2)" fontSize="8">DIR-</text>
-          <text x={672} y={102} textAnchor="middle" fill="var(--ink-2)" fontSize="8">ECTORY</text>
-          <text x={672} y={118} textAnchor="middle" fill="var(--mango)" fontSize="8">ANY</text>
+          <text x={672} y={90} textAnchor="middle" fill="var(--ink-2)" fontSize="10">DIR-</text>
+          <text x={672} y={102} textAnchor="middle" fill="var(--ink-2)" fontSize="10">ECTORY</text>
+          <text x={672} y={118} textAnchor="middle" fill="var(--mango)" fontSize="10">ANY</text>
           <path d="M 640 95 L 648 95" fill="none" stroke="var(--line-2)" strokeWidth="1.2" markerEnd="url(#arrow-p)" />
-          <text x={350} y={175} textAnchor="middle" fill="var(--ink-4)" fontSize="8">The pipeline does not know its domain. The prompt does. Change the prompt; the pipeline follows.</text>
+          <text x={350} y={175} textAnchor="middle" fill="var(--ink-4)" fontSize="10">The pipeline does not know its domain. The prompt does. Change the prompt; the pipeline follows.</text>
         </svg>
       </div>
     </div>
@@ -295,40 +295,40 @@ function GlobalPhenomenonDiagram() {
       <div className="paper-diagram-scroll">
         <svg viewBox="0 0 760 220" className="paper-diagram-svg">
           <rect x={10} y={10} width={235} height={195} fill="var(--surface)" stroke="var(--line-2)" />
-          <text x={127} y={32} textAnchor="middle" fill="#ff7440" fontSize="11" fontWeight="700">TOKYO · KABUKI-CHO</text>
-          <text x={127} y={48} textAnchor="middle" fill="var(--ink-3)" fontSize="8">Physical Muryo Annaisho → X / Telegram</text>
+          <text x={127} y={32} textAnchor="middle" fill="var(--ink)" fontSize="11" fontWeight="700">TOKYO · KABUKI-CHO</text>
+          <text x={127} y={48} textAnchor="middle" fill="var(--ink-3)" fontSize="10">Physical Muryo Annaisho → X / Telegram</text>
           <line x1={25} y1={58} x2={230} y2={58} stroke="var(--line)" />
-          <text x={25} y={78} fill="var(--ink-2)" fontSize="8">• Legal: Fueiho (Entertainment Law)</text>
-          <text x={25} y={94} fill="var(--ink-2)" fontSize="8">• Touting: Ban on street touting (Kyobatta)</text>
-          <text x={25} y={110} fill="var(--ink-2)" fontSize="8">• Shift: Street booths → X / LINE brooms</text>
-          <text x={25} y={126} fill="var(--ink-2)" fontSize="8">• Risks: Bottakuri scam bars, debt-bondage</text>
-          <text x={25} y={142} fill="var(--ink-2)" fontSize="8">• Police: Metro Police Dept. raids</text>
+          <text x={25} y={78} fill="var(--ink-2)" fontSize="10">• Legal: Fueiho (Entertainment Law)</text>
+          <text x={25} y={94} fill="var(--ink-2)" fontSize="10">• Touting: Ban on street touting (Kyobatta)</text>
+          <text x={25} y={110} fill="var(--ink-2)" fontSize="10">• Shift: Street booths → X / LINE brooms</text>
+          <text x={25} y={126} fill="var(--ink-2)" fontSize="10">• Risks: Bottakuri scam bars, debt-bondage</text>
+          <text x={25} y={142} fill="var(--ink-2)" fontSize="10">• Police: Metro Police Dept. raids</text>
           <rect x={25} y={155} width={205} height={35} fill="rgba(255, 116, 64, 0.1)" stroke="#ff7440" />
-          <text x={127} y={176} textAnchor="middle" fill="#ff7440" fontSize="8" fontWeight="700">Informal Touting → Digital Broadsheet</text>
+          <text x={127} y={176} textAnchor="middle" fill="var(--ink)" fontSize="10" fontWeight="700">Informal Touting → Digital Broadsheet</text>
 
           <rect x={262} y={10} width={235} height={195} fill="var(--surface)" stroke="var(--line-2)" />
-          <text x={379} y={32} textAnchor="middle" fill="#36C7FF" fontSize="11" fontWeight="700">AMSTERDAM · DE WALLEN</text>
-          <text x={379} y={48} textAnchor="middle" fill="var(--ink-3)" fontSize="8">Window Brothels → Erotic Centre &amp; Web</text>
+          <text x={379} y={32} textAnchor="middle" fill="var(--ink)" fontSize="11" fontWeight="700">AMSTERDAM · DE WALLEN</text>
+          <text x={379} y={48} textAnchor="middle" fill="var(--ink-3)" fontSize="10">Window Brothels → Erotic Centre &amp; Web</text>
           <line x1={277} y1={58} x2={482} y2={58} stroke="var(--line)" />
-          <text x={277} y={78} fill="var(--ink-2)" fontSize="8">• Legal: 2000 Brothel Ban Lift (ZZP-er)</text>
-          <text x={277} y={94} fill="var(--ink-2)" fontSize="8">• Oversight: Municipal Licensing (Project 1012)</text>
-          <text x={277} y={110} fill="var(--ink-2)" fontSize="8">• Shift: Window display → Private online appt</text>
-          <text x={277} y={126} fill="var(--ink-2)" fontSize="8">• Rights: GAATW / ILO labor protection</text>
-          <text x={277} y={142} fill="var(--ink-2)" fontSize="8">• Friction: Tourism nuisance &amp; relocations</text>
+          <text x={277} y={78} fill="var(--ink-2)" fontSize="10">• Legal: 2000 Brothel Ban Lift (ZZP-er)</text>
+          <text x={277} y={94} fill="var(--ink-2)" fontSize="10">• Oversight: Municipal Licensing (Project 1012)</text>
+          <text x={277} y={110} fill="var(--ink-2)" fontSize="10">• Shift: Window display → Private online appt</text>
+          <text x={277} y={126} fill="var(--ink-2)" fontSize="10">• Rights: GAATW / ILO labor protection</text>
+          <text x={277} y={142} fill="var(--ink-2)" fontSize="10">• Friction: Tourism nuisance &amp; relocations</text>
           <rect x={277} y={155} width={205} height={35} fill="rgba(54, 199, 255, 0.1)" stroke="#36C7FF" />
-          <text x={379} y={176} textAnchor="middle" fill="#36C7FF" fontSize="8" fontWeight="700">Municipal Licensing → Web Directories</text>
+          <text x={379} y={176} textAnchor="middle" fill="var(--ink)" fontSize="10" fontWeight="700">Municipal Licensing → Web Directories</text>
 
           <rect x={515} y={10} width={235} height={195} fill="var(--surface)" stroke="var(--line-2)" />
-          <text x={632} y={32} textAnchor="middle" fill="#34d399" fontSize="11" fontWeight="700">BANGKOK · TELEGRAM</text>
-          <text x={632} y={48} textAnchor="middle" fill="var(--ink-3)" fontSize="8">Forum Posts → Real-Time Telegram Pipeline</text>
+          <text x={632} y={32} textAnchor="middle" fill="var(--ink)" fontSize="11" fontWeight="700">BANGKOK · TELEGRAM</text>
+          <text x={632} y={48} textAnchor="middle" fill="var(--ink-3)" fontSize="10">Forum Posts → Real-Time Telegram Pipeline</text>
           <line x1={530} y1={58} x2={735} y2={58} stroke="var(--line)" />
-          <text x={530} y={78} fill="var(--ink-2)" fontSize="8">• Dual: Nuad Thai (UNESCO) vs Grey Spa</text>
-          <text x={530} y={94} fill="var(--ink-2)" fontSize="8">• Law: Prostitution Suppression Act (1996)</text>
-          <text x={530} y={110} fill="var(--ink-2)" fontSize="8">• Alibi: Health Establishment Act (2016)</text>
-          <text x={530} y={126} fill="var(--ink-2)" fontSize="8">• Economy: Monthly protection fees ("Tua")</text>
-          <text x={530} y={142} fill="var(--ink-2)" fontSize="8">• Tech: Zero-cost AI community pipeline</text>
+          <text x={530} y={78} fill="var(--ink-2)" fontSize="10">• Dual: Nuad Thai (UNESCO) vs Grey Spa</text>
+          <text x={530} y={94} fill="var(--ink-2)" fontSize="10">• Law: Prostitution Suppression Act (1996)</text>
+          <text x={530} y={110} fill="var(--ink-2)" fontSize="10">• Alibi: Health Establishment Act (2016)</text>
+          <text x={530} y={126} fill="var(--ink-2)" fontSize="10">• Economy: Monthly protection fees ("Tua")</text>
+          <text x={530} y={142} fill="var(--ink-2)" fontSize="10">• Tech: Zero-cost AI community pipeline</text>
           <rect x={530} y={155} width={205} height={35} fill="rgba(52, 211, 153, 0.1)" stroke="#34d399" />
-          <text x={632} y={176} textAnchor="middle" fill="#34d399" fontSize="8" fontWeight="700">Unstructured Feed → Public Intelligence</text>
+          <text x={632} y={176} textAnchor="middle" fill="var(--ink)" fontSize="10" fontWeight="700">Unstructured Feed → Public Intelligence</text>
         </svg>
       </div>
     </div>
@@ -348,31 +348,31 @@ function GreyEconomyPoliceFlowDiagram() {
             </marker>
           </defs>
           <rect x={15} y={30} width={130} height={50} fill="var(--surface)" stroke="var(--line-2)" />
-          <text x={80} y={52} textAnchor="middle" fill="var(--ink)" fontSize="9" fontWeight="700">CLIENT DEMAND</text>
-          <text x={80} y={67} textAnchor="middle" fill="var(--ink-3)" fontSize="8">Cash / PromptPay</text>
+          <text x={80} y={52} textAnchor="middle" fill="var(--ink)" fontSize="10" fontWeight="700">CLIENT DEMAND</text>
+          <text x={80} y={67} textAnchor="middle" fill="var(--ink-3)" fontSize="10">Cash / PromptPay</text>
 
           <rect x={190} y={30} width={140} height={50} fill="var(--surface)" stroke="#ff7440" />
-          <text x={260} y={52} textAnchor="middle" fill="#ff7440" fontSize="9" fontWeight="700">PARLOUR OPERATOR</text>
-          <text x={260} y={67} textAnchor="middle" fill="var(--ink-3)" fontSize="8">Shophouse / Wellness Spa</text>
+          <text x={260} y={52} textAnchor="middle" fill="var(--ink)" fontSize="10" fontWeight="700">PARLOUR OPERATOR</text>
+          <text x={260} y={67} textAnchor="middle" fill="var(--ink-3)" fontSize="10">Shophouse / Wellness Spa</text>
 
           <rect x={375} y={15} width={140} height={40} fill="var(--surface-2)" stroke="#34d399" />
-          <text x={445} y={34} textAnchor="middle" fill="#34d399" fontSize="9" fontWeight="700">WORKER WAGE</text>
-          <text x={445} y={46} textAnchor="middle" fill="var(--ink-3)" fontSize="7">Commission + Tips</text>
+          <text x={445} y={34} textAnchor="middle" fill="var(--ink)" fontSize="10" fontWeight="700">WORKER WAGE</text>
+          <text x={445} y={46} textAnchor="middle" fill="var(--ink-3)" fontSize="10">Commission + Tips</text>
 
           <rect x={375} y={75} width={140} height={40} fill="var(--surface-2)" stroke="#FFD23D" />
-          <text x={445} y={93} textAnchor="middle" fill="#FFD23D" fontSize="9" fontWeight="700">POLICE "TUA" FEE</text>
-          <text x={445} y={106} textAnchor="middle" fill="var(--ink-3)" fontSize="7">฿5,000–฿50,000 / mo</text>
+          <text x={445} y={93} textAnchor="middle" fill="var(--ink)" fontSize="10" fontWeight="700">POLICE "TUA" FEE</text>
+          <text x={445} y={106} textAnchor="middle" fill="var(--ink-3)" fontSize="10">฿5,000–฿50,000 / mo</text>
 
           <rect x={560} y={30} width={145} height={50} fill="var(--surface)" stroke="#36C7FF" />
-          <text x={632} y={50} textAnchor="middle" fill="#36C7FF" fontSize="9" fontWeight="700">HEALTH MINISTRY ALIBI</text>
-          <text x={632} y={65} textAnchor="middle" fill="var(--ink-3)" fontSize="7">Health Establishment License</text>
+          <text x={632} y={50} textAnchor="middle" fill="var(--ink)" fontSize="10" fontWeight="700">HEALTH MINISTRY ALIBI</text>
+          <text x={632} y={65} textAnchor="middle" fill="var(--ink-3)" fontSize="10">Health Establishment License</text>
 
           <path d="M 145 55 L 185 55" stroke="#ff7440" strokeWidth="1.2" markerEnd="url(#arrow-g)" />
           <path d="M 330 45 L 370 35" stroke="#34d399" strokeWidth="1.2" markerEnd="url(#arrow-g)" />
           <path d="M 330 65 L 370 85" stroke="#FFD23D" strokeWidth="1.2" markerEnd="url(#arrow-g)" />
           <path d="M 515 55 L 555 55" stroke="#36C7FF" strokeWidth="1.2" markerEnd="url(#arrow-g)" />
 
-          <text x={360} y={155} textAnchor="middle" fill="var(--ink-4)" fontSize="8">
+          <text x={360} y={155} textAnchor="middle" fill="var(--ink-4)" fontSize="10">
             The legal alibi of the 2016 Health Act permits parlours to operate bodywork spas while paying monthly protection fees ("Tua") to local precinct inspectors.
           </text>
         </svg>
@@ -625,7 +625,7 @@ export default function Paper() {
           </p>
           <div className="paper-fig">
             <div className="paper-fig-cap">Figure 2 · Broadcasts by hour of day — Bangkok (UTC+7)</div>
-            <HourFig hourly={temporal.hourly} peak={temporal.peakWindow} />
+            <div className="hours-scroll"><HourFig hourly={temporal.hourly} peak={temporal.peakWindow} /></div>
           </div>
         </section>
 

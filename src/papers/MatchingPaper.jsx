@@ -55,47 +55,47 @@ function MatchingStackDiagram() {
 
           {/* Layer 1: Broadcast */}
           <rect x="10" y="40" width="160" height="70" fill="var(--surface)" stroke="var(--mango)" strokeWidth="1" />
-          <text x="90" y="65" textAnchor="middle" fill="var(--mango)" fontSize="9" fontWeight="700" letterSpacing="1">BROADCAST LAYER</text>
-          <text x="90" y="82" textAnchor="middle" fill="var(--ink-3)" fontSize="8">85,632 messages</text>
-          <text x="90" y="95" textAnchor="middle" fill="var(--ink-3)" fontSize="8">77.2% repeats · 9 channels</text>
+          <text x="90" y="65" textAnchor="middle" fill="var(--mango)" fontSize="10" fontWeight="700" letterSpacing="1">BROADCAST LAYER</text>
+          <text x="90" y="82" textAnchor="middle" fill="var(--ink-3)" fontSize="10">85,632 messages</text>
+          <text x="90" y="95" textAnchor="middle" fill="var(--ink-3)" fontSize="10">77.2% repeats · 9 channels</text>
 
           {/* Arrow 1→2 */}
           <path d="M 170 75 L 200 75" fill="none" stroke="var(--line-2)" strokeWidth="1.2" markerEnd="url(#arrow-m)" />
-          <text x="185" y="68" textAnchor="middle" fill="var(--ink-4)" fontSize="7">Filter</text>
+          <text x="185" y="68" textAnchor="middle" fill="var(--ink-4)" fontSize="10">Filter</text>
 
           {/* Layer 2: Channel filter */}
           <rect x="200" y="40" width="160" height="70" fill="var(--surface)" stroke="var(--line-2)" strokeWidth="1" />
-          <text x="280" y="65" textAnchor="middle" fill="var(--ink)" fontSize="9" fontWeight="700" letterSpacing="1">FILTER LAYER</text>
-          <text x="280" y="82" textAnchor="middle" fill="var(--ink-3)" fontSize="8">Channel membership</text>
-          <text x="280" y="95" textAnchor="middle" fill="var(--ink-3)" fontSize="8">self-selects for intent</text>
+          <text x="280" y="65" textAnchor="middle" fill="var(--ink)" fontSize="10" fontWeight="700" letterSpacing="1">FILTER LAYER</text>
+          <text x="280" y="82" textAnchor="middle" fill="var(--ink-3)" fontSize="10">Channel membership</text>
+          <text x="280" y="95" textAnchor="middle" fill="var(--ink-3)" fontSize="10">self-selects for intent</text>
 
           {/* Arrow 2→3 */}
           <path d="M 360 75 L 390 75" fill="none" stroke="var(--line-2)" strokeWidth="1.2" markerEnd="url(#arrow-m)" />
-          <text x="375" y="68" textAnchor="middle" fill="var(--ink-4)" fontSize="7">DM</text>
+          <text x="375" y="68" textAnchor="middle" fill="var(--ink-4)" fontSize="10">DM</text>
 
           {/* Layer 3: Private negotiation */}
           <rect x="390" y="40" width="160" height="70" fill="var(--surface-2)" stroke="var(--line-2)" strokeWidth="1" strokeDasharray="4 2" />
-          <text x="470" y="65" textAnchor="middle" fill="var(--ink-2)" fontSize="9" fontWeight="700" letterSpacing="1">NEGOTIATION LAYER</text>
-          <text x="470" y="82" textAnchor="middle" fill="var(--ink-4)" fontSize="8">Private DM — invisible</text>
-          <text x="470" y="95" textAnchor="middle" fill="var(--ink-4)" fontSize="8">to corpus</text>
+          <text x="470" y="65" textAnchor="middle" fill="var(--ink-2)" fontSize="10" fontWeight="700" letterSpacing="1">NEGOTIATION LAYER</text>
+          <text x="470" y="82" textAnchor="middle" fill="var(--ink-4)" fontSize="10">Private DM — invisible</text>
+          <text x="470" y="95" textAnchor="middle" fill="var(--ink-4)" fontSize="10">to corpus</text>
 
           {/* Arrow 3→agreement */}
           <path d="M 550 75 L 580 75" fill="none" stroke="var(--mango)" strokeWidth="1.2" markerEnd="url(#arrow-m)" />
 
           {/* Agreement */}
           <rect x="580" y="50" width="110" height="50" fill="var(--surface)" stroke="var(--mango)" strokeWidth="1.5" />
-          <text x="635" y="72" textAnchor="middle" fill="var(--mango)" fontSize="9" fontWeight="700">AGREEMENT</text>
-          <text x="635" y="88" textAnchor="middle" fill="var(--ink-4)" fontSize="7">never observed</text>
+          <text x="635" y="72" textAnchor="middle" fill="var(--mango)" fontSize="10" fontWeight="700">AGREEMENT</text>
+          <text x="635" y="88" textAnchor="middle" fill="var(--ink-4)" fontSize="10">never observed</text>
 
           {/* Corpus boundary line */}
           <line x1="555" y1="20" x2="555" y2="180" stroke="var(--line-2)" strokeWidth="1" strokeDasharray="3 3" />
-          <text x="558" y="18" fill="var(--ink-4)" fontSize="7">corpus boundary</text>
+          <text x="558" y="18" fill="var(--ink-4)" fontSize="10">corpus boundary</text>
 
           {/* Labels below */}
-          <text x="90" y="145" textAnchor="middle" fill="var(--ink-4)" fontSize="7.5">Public · in archive · analysable</text>
-          <text x="280" y="145" textAnchor="middle" fill="var(--ink-4)" fontSize="7.5">Public · implied by membership</text>
-          <text x="470" y="145" textAnchor="middle" fill="var(--ink-4)" fontSize="7.5">Private · by design</text>
-          <text x="635" y="145" textAnchor="middle" fill="var(--ink-4)" fontSize="7.5">Inferred · never seen</text>
+          <text x="90" y="145" textAnchor="middle" fill="var(--ink-4)" fontSize="9">Public · in archive · analysable</text>
+          <text x="280" y="145" textAnchor="middle" fill="var(--ink-4)" fontSize="9">Public · implied by membership</text>
+          <text x="470" y="145" textAnchor="middle" fill="var(--ink-4)" fontSize="9">Private · by design</text>
+          <text x="635" y="145" textAnchor="middle" fill="var(--ink-4)" fontSize="9">Inferred · never seen</text>
         </svg>
       </div>
       <p className="paper-fig-note">

@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-25T04:22:43.400Z",
+ "generatedAt": "2026-12-25T04:42:59.806Z",
  "source": "snapshot",
  "posting": {
   "from": "2026-12-14T17:53:42.000Z",
@@ -433,8 +433,8 @@
  },
  "prices": {
   "businesses": 124,
-  "statingAPrice": 6,
-  "share": 4.8,
+  "statingAPrice": 2,
+  "share": 1.6,
   "hourly": null,
   "hourlyKnown": 2
  },

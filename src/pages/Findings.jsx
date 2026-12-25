@@ -33,7 +33,7 @@ function buildFindings({ market, names, text, num, day, language, locale, nowMs 
         evening: openByHour[21], midnight: directory.hours.pastMidnight, current: openByHour[hour],
         clock: now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Bangkok' }),
       })],
-      <Columns label={text.open.chart} columns={hourly(openByHour)} tick={hourTick} mark={{ key: hour, label: text.now }} />);
+      <Columns label={text.open.chart} columns={hourly(openByHour)} tick={hourTick} mark={{ key: hour, label: text.now }} also={23} />);
   }
   const province = (row) => (language === 'th' && row.nameTh) || row.name;
   const [top] = directory.provinces;

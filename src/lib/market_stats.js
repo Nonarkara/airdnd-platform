@@ -21,7 +21,7 @@ const RATE_RE = new RegExp(
   String.raw`฿\s*(${AMOUNT})(?![\d,])|(?<!\d)(?<!\d[,.\-])(${AMOUNT})\s*(?:฿|บาท|baht|thb|บ\.|บ(?![ก-๙])|\.-|\/\s*(?:ชม|hr|hour))`,
   'gi',
 );
-const NOT_A_PRICE_BEFORE = /(?:ลด(?!เหลือ)|discount|save|คูปอง|coupon|การันตี|รายได้|เงินเดือน|ค่าแรง|มัดจำ|deposit|ทิป|\btips?|ประกัน|รับสมัคร)[^\d฿]{0,14}$/i;
+const NOT_A_PRICE_BEFORE = /(?:ลด(?!เหลือ)|discount|save|คูปอง|coupon|การันตี|รายได้|เงินเดือน|ค่าแรง|มัดจำ|deposit|ทิป|\btips?|ประกัน|รับสมัคร|ปกติ|(?:regular|usual|normal|original)\s+(?:price|rate))[^\d฿]{0,14}$/i;
 const NOT_A_PRICE_AFTER = /^[^\d]{0,6}(?:ต่อวัน|ต่อเดือน|\/\s*(?:วัน|เดือน|day|month)|off\b|ส่วนลด|discount)/i;
 const DURATION_RE = /(\d{1,2})(?:[.:](\d{1,2}))?\s*(ชม|ชั่วโมง|hrs?\b|hours?\b|h\b|นาที|min)/gi;
 
@@ -228,7 +228,7 @@ export function priceStats(listings, rawPosts) {
     byBusiness.get(key).push(...extractRates(text));
   };
   for (const listing of listings) {
-    add(`id:${listing.id}`, `${listing.priceLabel || ''} ${listing.description || ''}`);
+    add(`id:${listing.id}`, listing.description || '');
   }
   for (const post of collapseAlbums(rawPosts)) {
     const phone = phoneInText(post.text);

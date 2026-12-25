@@ -14,7 +14,8 @@ export function Bars({ rows, max = Math.max(...rows.map((row) => row.value), 1),
   );
 }
 
-export function Columns({ label, columns, tick, mark }) {
+/** `also`: the key of a second column whose value is written out, when the title is about it. */
+export function Columns({ label, columns, tick, mark, also }) {
   const max = Math.max(...columns.map((column) => column.value), 1);
   const top = (column) => (100 * column.value) / max;
   const labelled = mark || columns.reduce((best, column) => (column.value > best.value ? column : best), columns[0]);
@@ -26,7 +27,7 @@ export function Columns({ label, columns, tick, mark }) {
       {columns.map((column, i) => (
         <div key={column.label} className={labelled.key === column.key ? 'is-marked' : undefined} title={`${column.label}: ${column.value}`}>
           <i style={{ height: `${(100 * column.value) / max}%` }} />
-          {column.key === labelled.key && (
+          {(column.key === labelled.key || column.key === also) && (
             <span className="columns__value" style={{ bottom: `${top(column)}%` }}>{column.value.toLocaleString()}</span>
           )}
           <span className="columns__tick">{mark ? markTick(column, i) : tick(column, i)}</span>

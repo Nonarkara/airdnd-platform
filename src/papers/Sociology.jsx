@@ -18,7 +18,7 @@ function HourChart({ hourly, peakWindow }) {
   };
 
   return (
-    <svg viewBox={`0 0 ${W} ${H + 20}`} style={{ width: '100%', minWidth: 320 }} aria-label="Posting hour distribution">
+    <svg viewBox={`0 0 ${W} ${H + 20}`} aria-label="Posting hour distribution">
       {hourly.map(({ hour, count }) => {
         const barH = maxCount > 0 ? Math.round((count / maxCount) * H) : 0;
         const x = hour * GAP;
@@ -27,7 +27,7 @@ function HourChart({ hourly, peakWindow }) {
           <g key={hour}>
             <rect x={x} y={H - barH} width={barW} height={barH} fill={isPeak ? 'var(--color-action)' : 'var(--color-data)'} />
             {hour % 3 === 0 && (
-              <text x={x + barW / 2} y={H + 14} textAnchor="middle" fill="var(--color-cream-muted)" fontSize="8" fontFamily="var(--font-mono)">
+              <text x={x + barW / 2} y={H + 14} textAnchor="middle" fill="var(--color-cream-muted)" fontSize="10" fontFamily="var(--font-mono)">
                 {String(hour).padStart(2, '0')}
               </text>
             )}
@@ -139,7 +139,7 @@ export default function Sociology() {
 
         <div className="soc-chart-wrap">
           <div className="soc-chart-label">Posts by hour of day — Bangkok (UTC+7)</div>
-          <HourChart hourly={temporal.hourly} peakWindow={temporal.peakWindow} />
+          <div className="hours-scroll"><HourChart hourly={temporal.hourly} peakWindow={temporal.peakWindow} /></div>
           <div className="soc-legend" style={{ marginTop: '0.75rem' }}>
             <div className="soc-legend-item"><div className="soc-legend-dot accent" /><span>Peak window ({hour12(temporal.peakWindow.startHour)}–{hour12(temporal.peakWindow.endHour)})</span></div>
             <div className="soc-legend-item"><div className="soc-legend-dot data" /><span>Other hours</span></div>
