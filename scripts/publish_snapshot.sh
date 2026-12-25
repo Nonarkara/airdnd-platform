@@ -121,6 +121,9 @@ log "new content (latest listing $latest) — publishing"
 
 node scripts/sync_media.js --prune-snapshots >> "$LOG_DIR/publish-media.log" 2>&1 || fail "media sync failed (see publish-media.log)"
 npm run build > "$LOG_DIR/publish-build.log" 2>&1 || fail "build failed (see publish-build.log)"
+# The Studio's own monitor reads this file to see which build is live and how old its data is.
+node -e 'require("fs").writeFileSync("dist/release.json",JSON.stringify({frontendVersion:process.argv[1].slice(0,7),asOf:new Date().toISOString(),directory:require("./public/data.json").length})+"\n")' "$after" \
+  || fail "could not write release.json"
 node scripts/guard_no_supabase.js --dist >> "$LOG_DIR/publish-build.log" 2>&1 || fail "guard refused dist"
 npx wrangler pages deploy dist --project-name sabaisabai-airdnd --branch main \
   --commit-hash "$after" --commit-message "auto snapshot $latest" >> "$LOG_DIR/publish-deploy.log" 2>&1 \

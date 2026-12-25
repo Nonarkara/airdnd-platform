@@ -18,13 +18,14 @@ function setup() {
   fs.mkdirSync(at('bin'));
   const tool = (name, body) => fs.writeFileSync(at('bin', name), `#!/bin/bash\n${body}\n`, { mode: 0o755 });
   tool('npm', 'mkdir -p node_modules/dotenv; cp package-lock.json node_modules/from');
-  tool('launchctl', `echo restart >> ${at('restarts')}`);
+  const launchctl = (job) => tool('launchctl', `if [ "$1" = print ]; then echo '${job}'; else echo restart >> ${at('restarts')}; fi`);
+  launchctl('node scripts/telegram_scraper.js --watch');
   fs.mkdirSync(at('main'));
   git(at('main'), 'init', '-qb', 'main');
   release({ 'package.json': '{"name":"t"}', 'package-lock.json': 'one', 'scripts/telegram_scraper.js': '1;', 'public/data.json': '[]' });
   execFileSync('git', ['clone', '-q', at('main'), at('intake')]);
   return {
-    at, release, tool, write,
+    at, release, tool, launchctl, write,
     head: () => git(at('intake'), 'rev-parse', 'HEAD'),
     restarts: () => (fs.existsSync(at('restarts')) ? fs.readFileSync(at('restarts'), 'utf8').trim().split('\n').length : 0),
     run: () => spawnSync('bash', [SCRIPT], { encoding: 'utf8', env: { ...process.env, PATH: `${at('bin')}:${process.env.PATH}`, AIRDND_INTAKE_DIR: at('intake'), AIRDND_STATE_DIR: at('state') } }),
@@ -66,11 +67,22 @@ test('a failed restart is not forgotten; local code edits are never discarded', 
   const t = setup();
   t.tool('launchctl', 'exit 1');
   assert.equal(t.run().status, 1);
-  t.tool('launchctl', `echo restart >> ${t.at('restarts')}`);
+  t.launchctl('node scripts/telegram_scraper.js --watch');
   assert.equal(t.run().status, 0);
   assert.equal(t.restarts(), 1);
   t.write('intake', { 'scripts/telegram_scraper.js': 'mine;' });
   t.release({ 'scripts/telegram_scraper.js': '3;' });
   assert.equal(t.run().status, 1);
   assert.equal(fs.readFileSync(t.at('intake/scripts/telegram_scraper.js'), 'utf8'), 'mine;');
+});
+
+test('an intake that runs from another setup is never updated or restarted', () => {
+  const t = setup();
+  t.launchctl('node /elsewhere/run-intake.mjs');
+  const before = t.head();
+  t.release({ 'scripts/telegram_scraper.js': '2;' });
+  const result = t.run();
+  assert.equal(result.status, 0);
+  assert.equal(t.head(), before);
+  assert.equal(t.restarts(), 0);
 });

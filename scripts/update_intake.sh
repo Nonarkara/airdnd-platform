@@ -18,6 +18,13 @@ RUNNING="$STATE_DIR/intake_revision"
 say() { echo "[$(date '+%Y-%m-%d %H:%M:%S %z')] $*"; }
 stop() { say "$1"; [ -f "$BEHIND" ] || echo "$1" > "$BEHIND"; exit 1; }
 
+# On the Studio the intake job starts through a wrapper and its own code, which is
+# not in this repository. A job that does not run our scraper is not ours to touch.
+job=$(launchctl print "gui/$(id -u)/$LABEL" 2>/dev/null)
+if [ -n "$job" ] && [[ "$job" != *scripts/telegram_scraper.js* ]]; then
+  rm -f "$BEHIND"; say "the intake job runs something else; leaving it alone"; exit 0
+fi
+
 [ -d "$INTAKE/.git" ] || { say "no intake checkout at $INTAKE"; exit 0; }
 mkdir -p "$STATE_DIR"
 cd "$INTAKE" || exit 1
