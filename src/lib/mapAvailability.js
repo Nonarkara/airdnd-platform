@@ -106,18 +106,3 @@ export function distanceKm(from, to) {
   return 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
 }
 
-export function formatDistance(km) {
-  if (!Number.isFinite(km)) return '—';
-  if (km < 1) return `${Math.max(1, Math.round(km * 1000))} m`;
-  return `${km.toFixed(km < 10 ? 1 : 0)} km`;
-}
-
-export function formatFreshness(timestamp, now = Date.now()) {
-  if (!timestamp) return 'Waiting for live sync';
-  const ageSeconds = Math.max(0, Math.floor((now - new Date(timestamp).getTime()) / 1000));
-  if (ageSeconds < 15) return 'Updated just now';
-  if (ageSeconds < 60) return `Updated ${ageSeconds}s ago`;
-  const minutes = Math.floor(ageSeconds / 60);
-  if (minutes < 60) return `Updated ${minutes}m ago`;
-  return `Updated ${Math.floor(minutes / 60)}h ago`;
-}
