@@ -198,7 +198,7 @@ function PolicyTable() {
           </tr>
         </thead>
         <tbody>
-          {rows.map((r) => (
+          {rows.map((r, i) => (
             <tr key={r.model} style={{ borderBottom: '1px solid var(--line)' }}>
               <td style={{ padding: '8px 10px', fontWeight: 600, color: 'var(--ink)', whiteSpace: 'nowrap' }}>{r.model}</td>
               <td style={{ padding: '8px 10px', color: 'var(--ink-3)', fontSize: '12px' }}>{r.example}</td>
@@ -580,7 +580,7 @@ export default function Paper() {
           </p>
           {plates.length > 0 && (
             <div className="paper-plates">
-              {plates.map((p, i) => <Plate key={i} entry={p} n={i + 1} />)}
+              {plates.map((p, i) => <Plate key={p.photoUrls?.[0] || `plate ${i + 1}`} entry={p} n={i + 1} />)}
             </div>
           )}
         </section>
