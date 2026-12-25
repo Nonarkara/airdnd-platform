@@ -1,10 +1,6 @@
 /* The reading column. One set of rules for every long document. */
-.doc { font-size: 17px; position: absolute; inset: 0; overflow-y: auto; padding: 24px var(--edge) 64px; scrollbar-width: thin; }
-/* Text keeps to the measure. Beside it, the paper's own contents list stays in view. */
-.doc__page { display: grid; grid-template-columns: minmax(0, var(--measure)) minmax(0, 300px); gap: 0 72px; align-items: start; }
-.doc__contents { position: sticky; top: 24px; max-height: calc(100dvh - 120px); overflow-y: auto; scrollbar-width: thin; font-size: 13px; }
-.doc__contents button { display: block; width: 100%; text-align: left; padding: 5px 0; line-height: 1.45; color: var(--ink-soft); }
-.doc__contents button:hover { color: var(--ink); text-decoration: underline; }
+/* Diagrams use plain ink: amber on light ground cannot be read. */
+.doc { --mango: var(--ink-soft); --navy: var(--ink); font-size: 17px; position: absolute; inset: 0; overflow-y: auto; padding: 24px var(--edge) 64px; scrollbar-width: thin; }
 .how section { display: grid; grid-template-columns: 280px minmax(0, var(--measure)); gap: 40px; margin-top: 28px; }
 .doc .how h2 { font-size: 17px; margin: 0; line-height: 1.65; }
 .doc p, .doc li { line-height: 1.65; max-width: var(--measure); }
@@ -37,12 +33,12 @@
 .doc table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 13px; }
 .doc th { text-align: left; font-weight: 600; padding: 4px 16px 6px 0; }
 .doc td { padding: 5px 16px 5px 0; vertical-align: top; }
-.doc .meth-diagram, .doc .paper-diagram-scroll, .doc .paper-hourfig { overflow-x: auto; margin: 16px 0; }
+.doc .meth-diagram, .doc .paper-diagram-scroll, .doc .paper-hourfig { overflow-x: auto; margin: 24px 0; max-width: 1040px; }
 .doc svg { display: block; width: 100%; height: auto; }
 .doc .meth-diagram svg { min-width: 760px; }
 .doc .paper-diagram-scroll svg { min-width: 600px; }
-.doc .meth-row, .doc .soc-lex-row { display: flex; flex-wrap: wrap; gap: 2px 12px; padding: 3px 0; }
-.doc .meth-row > :first-child { min-width: 180px; font-weight: 600; }
+.doc .soc-lex-row { display: flex; flex-wrap: wrap; gap: 2px 12px; padding: 3px 0; }
+.doc .meth-row > :first-child { font-weight: 600; }
 .doc .paper-bar-row, .doc .soc-bar-row { display: grid; grid-template-columns: 210px 1fr 72px; align-items: center; gap: 12px; padding: 3px 0; font-size: 13px; }
 .doc .paper-bar-track, .doc .soc-bar-track { display: block; height: 14px; }
 .doc .paper-bar-fill, .doc .soc-bar-fill { display: block; height: 100%; background: var(--shut); }
@@ -73,12 +69,21 @@
 .doc .paper-tab-btn.is-active { background: var(--press); color: var(--on-press); }
 .doc .paper-tab-panel { display: none; }
 .doc .paper-tab-panel.is-active { display: block; }
+/* Headings hang in a column of their own, text beside them, diagrams across both. */
+@media (min-width: 1241px) {
+  .doc__paper { padding-left: 300px; }
+  .doc__note:has(+ .doc__paper) { margin-left: 300px; }
+  .doc__paper h2 { float: left; clear: left; width: 260px; margin: 0 0 0 -300px; font-size: 17px; line-height: 1.65; }
+  .doc__paper .meth-num, .doc__paper .paper-num { clear: left; width: 52px; margin: 0 0 0 -300px; font-size: 17px; line-height: 1.65; white-space: nowrap; }
+  .doc__paper .meth-num + h2, .doc__paper .paper-num + h2 { clear: none; width: 212px; margin-left: -248px; }
+  .doc__paper section:has(> h2), .doc section:has(> .meth-num), .doc section:has(> .paper-num) { margin-top: 48px; min-height: 60px; }
+  .doc__paper h2 + p { margin-top: 0; }
+  .doc__paper .meth-diagram, .doc__paper .paper-diagram-scroll { clear: left; margin-left: -300px; }
+}
 @media (max-width: 1240px) {
-  .doc__page { grid-template-columns: minmax(0, var(--measure)); }
-  .doc__contents { display: none; }
   .how section { grid-template-columns: 168px minmax(0, var(--measure)); gap: 24px; }
 }
-@media (max-width: 900px) {
+@media (max-width: 600px), (max-width: 900px) and (orientation: portrait) {
   .doc { font-size: 15px; padding-top: 0; }
   .doc h1 { font-size: 22px; }
   .how section { grid-template-columns: minmax(0, 1fr); gap: 2px; margin-top: 16px; }
@@ -87,3 +92,7 @@
   .doc .paper-bar-row, .doc .soc-bar-row { grid-template-columns: 128px 1fr 56px; }
   .doc .paper-stats-row { grid-template-columns: repeat(2, 1fr); }
 }
+.doc .meth-row { display: grid; grid-template-columns: 9.5em 5em minmax(0, 1fr); gap: 0 16px; padding: 4px 0; font-size: 15px; line-height: 1.6; }
+.doc footer { max-width: var(--measure); }
+.doc .paper-live-case-header span { margin-right: 12px; }
+@media (max-width: 600px) { .doc .meth-row { grid-template-columns: 9.5em minmax(0, 1fr); } .doc .meth-row span:nth-child(3) { grid-column: 1 / -1; } }

@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
-import { Navigate, Route, Routes, useLocation, useParams } from 'react-router-dom';
+import { Navigate, Route, Routes, useLocation, useParams, useSearchParams } from 'react-router-dom';
 import Shell from './components/Shell';
 import Places from './pages/Places';
 import { ErrorBoundary } from './components/ErrorBoundary';
@@ -67,11 +67,14 @@ function OldPlaceLink({ to }) {
   return <Navigate to={`${to}/${id}`} replace />;
 }
 
-/** Links shared before the redesign: /?listing=12 is now /place/12. */
-function Home({ theme }) {
-  const listing = new URLSearchParams(useLocation().search).get('listing');
-  return listing ? <Navigate to={`/place/${listing}`} replace /> : <Places theme={theme} />;
+/** "/" and "/place/:id" are one page, so the map and the filters outlive a visit to a shop. */
+function PlacesPage(props) {
+  // Links shared before the redesign: /?listing=12 is now /place/12.
+  const listing = useSearchParams()[0].get('listing');
+  return listing ? <Navigate to={`/place/${listing}`} replace /> : <Places {...props} />;
 }
+
+const NO_FILTER = { query: '', openOnly: false, area: '', here: null, listOnly: false };
 
 const MOVED = {
   '/map': '/', '/live': '/', '/new': '/', '/public-works': '/', '/places': '/photos',
@@ -90,6 +93,7 @@ export default function App() {
   const [theme, setTheme] = useState(savedTheme);
   const { shops, market, error } = usePublished();
   const now = useNow();
+  const [find, setFind] = useState(NO_FILTER);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -104,7 +108,8 @@ export default function App() {
     return { shops, venues, market, error, loaded: shops !== null, now, newest: Math.max(0, ...venues.map((venue) => venue.postedAt)) || null };
   }, [shops, market, error, now, language]);
 
-  const area = `/${pathname.split('/')[1]}`;
+  const first = `/${pathname.split('/')[1]}`;
+  const area = first === '/place' ? '/' : first; // the list and a shop are one page
   useEffect(() => {
     const key = { '/photos': 'photos', '/insights': 'findings', '/health': 'health', '/about': 'about' }[area] || 'places';
     const shop = pathname.startsWith('/place/') && site.venues.find((venue) => venue.id === pathname.slice(7));
@@ -119,15 +124,17 @@ export default function App() {
         <ErrorBoundary key={area}>
           <Suspense fallback={<main className="wait" id="content">{text.loading}</main>}>
             <Routes>
-              <Route path="/" element={<Home theme={theme} />} />
-              <Route path="/place/:id" element={<Places theme={theme} />} />
+              <Route element={<PlacesPage theme={theme} find={find} setFind={setFind} />}>
+                <Route path="/" element={null} />
+                <Route path="/place/:id" element={null} />
+              </Route>
               <Route path="/photos/:id?" element={<Photos />} />
               <Route path="/insights/:id?" element={<Findings />} />
               <Route path="/health/:id?" element={<Health />} />
               <Route path="/about/:id?" element={<About />} />
               {Object.entries(MOVED).map(([from, to]) => <Route key={from} path={from} element={<Navigate to={to} replace />} />)}
               <Route path="/places/:id" element={<OldPlaceLink to="/photos" />} />
-              <Route path="*" element={<Navigate to="/" replace />} />
+              <Route path="*" element={<Navigate to="/" replace state={{ lost: true }} />} />
             </Routes>
           </Suspense>
         </ErrorBoundary>

@@ -7,6 +7,9 @@ This file beats every generic rule, including Non-Slop's. Ask the owner if a cho
 ## Frame
 - 48 px navy bar, 384 px rail, stage. Phones stack them, with the navigation at the bottom.
 - The page never scrolls. A list, a table or a paper scrolls inside its own pane.
+- On a phone, "List only" hides the map and gives the list the whole screen.
+- The list and an open shop are one page: filters, scroll and map view are kept when a shop closes.
+- In the papers, headings hang in a 260 px column left of the text on wide screens; the contents list is in the rail.
 - Two vertical lines run the full height: the window margin (24 px) and the stage edge. Everything starts on one of them.
 
 ## Type
@@ -18,6 +21,7 @@ This file beats every generic rule, including Non-Slop's. Ask the owner if a cho
 ## Colour
 - Ground #fff, stage #eceff4, ink and bar #0e1e3c.
 - Amber #f59e0b means open now, and marks the chosen pin.
+- A navy disc with a number is several shops too close to draw apart. Pressing it zooms in.
 - Dark colours swap the tokens and nothing else.
 
 ## Devices

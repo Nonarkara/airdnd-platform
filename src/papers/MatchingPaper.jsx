@@ -136,7 +136,7 @@ export default function MatchingPaper() {
 
       {/* Abstract */}
       <div className="paper-abstract">
-        <span className="paper-h">Abstract</span>
+        <h2 className="paper-h">Abstract</h2>
         <p>
           Across 85,632 Telegram messages spanning six years, Bangkok's informal massage and spa economy
           has developed a functional equivalent of every feature that digital platform companies spend

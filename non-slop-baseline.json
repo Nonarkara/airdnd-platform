@@ -193,9 +193,9 @@
       "scope": "file"
     },
     {
-      "key": "fake-proof@src/components/Methodology.jsx",
+      "key": "fake-proof@src/papers/Methodology.jsx",
       "rule": "fake-proof",
-      "file": "src/components/Methodology.jsx",
+      "file": "src/papers/Methodology.jsx",
       "severity": "P1",
       "scope": "file"
     },

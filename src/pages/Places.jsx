@@ -1,31 +1,36 @@
-import { useMemo, useRef, useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { Link, useLocation, useMatch, useNavigate } from 'react-router-dom';
 import Desk from '../components/Desk';
 import PhotoView from '../components/PhotoView';
 import PlaceMap from '../components/PlaceMap';
 import { fill, hoursText } from '../text/site';
 import { useSite, useText } from '../lib/useSite';
-import { areaOptions, inArea, matchesSearch, sortVenues } from '../lib/venueMap';
+import { areaOptions, inArea, matchesSearch, NEAR_KM, sortVenues } from '../lib/venueMap';
+import { usePhoto } from '../lib/usePhoto';
 import { phonesOf } from '../lib/shops';
 import { distanceKm } from '../lib/mapAvailability';
 
+const STALE_MS = 60 * 86_400_000;
+/** Where the advert says the shop is, when that is more than the name of the city. */
+const hintOf = (listing) => (/^(?:[\w\s.]+, )?(?:Thailand|Bangkok|Nonthaburi)$/i.test(listing.location || '') && !/\d/.test(listing.location) ? null : listing.location || null);
 const nice = (phone) => phone.replace(/^(0\d)(\d{3})(\d{4})$/, '$1 $2 $3').replace(/^(\d{3})(\d{3})(\d{4})$/, '$1 $2 $3');
 
-function Row({ venue, active }) {
-  const { text, num } = useText();
+function Row({ venue }) {
+  const { text, num, ago } = useText();
+  const { now } = useSite();
   const where = venue.distance != null ? `${venue.distance < 10 ? venue.distance.toFixed(1) : num(Math.round(venue.distance))} km` : null;
   return (
     <li>
-      <Link className={`row${active ? ' is-on' : ''}`} to={`/place/${venue.id}`}>
+      <Link className="row" to={`/place/${venue.id}`} data-shop={venue.id}>
         <span className={`dot dot--${venue.hours.state}`} aria-hidden="true" />
         <b>{venue.name || text.noName}</b>
-        <span className="row__meta">{[venue.place ? venue.area : `${venue.province}, ${text.noAddress}`, hoursText(venue.hours, text), where].filter(Boolean).join(' · ')}</span>
+        <span className="row__meta">{[where, hoursText(venue.hours, text), now - venue.postedAt > STALE_MS && fill(text.lastAdvert, { when: ago(venue.postedAt) }), venue.place ? venue.area : `${venue.province}, ${text.noAddress}`].filter(Boolean).join(' · ')}</span>
       </Link>
     </li>
   );
 }
 
-function Shop({ venue, market, onPhoto, photo }) {
+function Shop({ venue, market, onPhoto, photo, heading }) {
   const { text, language, day, ago } = useText();
   const { listing } = venue;
   const phones = phonesOf(listing.phone);
@@ -38,7 +43,7 @@ function Shop({ venue, market, onPhoto, photo }) {
   const latest = listing.postedAt || listing.updatedAt;
   const facts = [
     [text.hours, `${hoursText(venue.hours, text)}${listing.hours && venue.hours.state !== 'unknown' && !venue.hours.allDay ? ` (${listing.hours.replace(/\s*น\.?$/, '')})` : ''}`],
-    [text.address, address || venue.area || null],
+    [text.address, address || (!venue.place && hintOf(listing)) || venue.area || null],
     [text.phone, phones.map(nice).join(', ') || null],
     [text.price, listing.priceValue ? `฿${listing.priceValue}` : text.askPrice],
     [text.adverts, activity ? fill(text.week, { posts: activity.posts, when: ago(activity.last) }) : latest && fill(text.latest, { when: ago(latest) })],
@@ -49,7 +54,7 @@ function Shop({ venue, market, onPhoto, photo }) {
   return (
     <article className="shop" key={venue.id}>
       <Link className="back" to="/">{text.back}</Link>
-      <h1>{venue.name || text.noName}</h1>
+      <h1 ref={heading} tabIndex={-1}>{venue.name || text.noName}</h1>
       {listing.nameEn && <p className="shop__alt">{listing.nameEn}</p>}
       <p className="shop__acts">
         {phones[0] && <a className="act act--first" href={`tel:${phones[0]}`}>{text.call}</a>}
@@ -74,18 +79,15 @@ function Shop({ venue, market, onPhoto, photo }) {
   );
 }
 
-export default function Places({ theme }) {
+export default function Places({ theme, find, setFind }) {
   const { venues, market, error, loaded, newest } = useSite();
   const { text, num, ago } = useText();
-  const { id } = useParams();
+  const id = useMatch('/place/:id')?.params.id;
+  const { state } = useLocation();
   const navigate = useNavigate();
-  const [query, setQuery] = useState('');
-  const [openOnly, setOpenOnly] = useState(false);
-  const [area, setArea] = useState('');
-  const [here, setHere] = useState(null);
-  const [message, setMessage] = useState('');
-  const [photo, setPhoto] = useState({ shop: null, index: null });
-  const search = useRef(null);
+  const [denied, setDenied] = useState(false);
+  const { query, openOnly, area, here, listOnly } = find;
+  const change = (part) => { setDenied(false); setFind((now) => ({ ...now, ...part })); };
 
   const areas = useMemo(() => areaOptions(venues), [venues]);
   const shown = useMemo(() => sortVenues(venues
@@ -94,27 +96,60 @@ export default function Places({ theme }) {
   [venues, here, openOnly, area, query]);
   const selected = id ? venues.find((venue) => venue.id === id || venue.listing.aliasIds?.some((alias) => String(alias) === id)) : null;
   const filtered = openOnly || area || query;
-  const photoIndex = photo.shop === selected?.id ? photo.index : null;
+  const pinned = shown.filter((venue) => venue.place).length;
+  const nearest = here ? shown.find((venue) => venue.distance != null) : null;
+  const [photo, openPhoto] = usePhoto(selected?.photos.length || 0);
+
+  // Opening a shop moves the reader to its name; coming back, to the row they left.
+  const search = useRef(null);
+  const list = useRef(null);
+  const heading = useRef(null);
+  const scrolled = useRef(0);
+  const was = useRef(undefined);
+  const shopId = selected?.id || null;
+  useLayoutEffect(() => {
+    if (!loaded) return;
+    const last = was.current;
+    was.current = shopId;
+    if (last === undefined || last === shopId) return;
+    if (shopId) {
+      heading.current?.closest('.rail').scrollTo(0, 0);
+      heading.current?.focus({ preventScroll: true });
+      return;
+    }
+    if (list.current) list.current.scrollTop = scrolled.current;
+    const row = list.current?.querySelector(`[data-shop="${last}"]`);
+    row?.focus({ preventScroll: true });
+    row?.scrollIntoView({ block: 'nearest' });
+  }, [shopId, loaded]);
 
   const locate = () => {
-    if (here) { setHere(null); return; }
-    setMessage('');
-    if (!navigator.geolocation) { setMessage(text.nearDenied); return; }
+    if (here) { change({ here: null }); return; }
+    setDenied(false);
+    if (!navigator.geolocation) { setDenied(true); return; }
     navigator.geolocation.getCurrentPosition(
-      ({ coords }) => setHere([coords.latitude, coords.longitude]),
-      () => setMessage(text.nearDenied), { timeout: 10_000 },
+      ({ coords }) => change({ here: [coords.latitude, coords.longitude] }),
+      () => setDenied(true), { timeout: 10_000 },
     );
   };
-  const reset = () => { setQuery(''); setOpenOnly(false); setArea(''); search.current?.focus(); };
+  const reset = () => { change({ query: '', openOnly: false, area: '' }); search.current?.focus(); };
 
-  const list = (
+  const notes = [
+    denied && text.nearDenied,
+    nearest && nearest.distance > NEAR_KM && fill(text.nothingNear, { km: num(NEAR_KM), nearest: num(Math.round(nearest.distance)) }),
+    id && loaded && !selected && text.notFound,
+    !id && state?.lost && text.lost,
+  ].filter(Boolean);
+
+  const index = (
     <>
+      <h1 className="sr">{text.map}</h1>
       <form className="find" role="search" onSubmit={(event) => event.preventDefault()}>
-        <input ref={search} type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder={text.search} aria-label={text.search} />
+        <input ref={search} type="search" value={query} onChange={(event) => change({ query: event.target.value })} placeholder={text.search} aria-label={text.search} />
         <div className="find__more">
-          <button type="button" aria-pressed={openOnly} onClick={() => setOpenOnly(!openOnly)}>{text.openNow}</button>
+          <button type="button" aria-pressed={openOnly} onClick={() => change({ openOnly: !openOnly })}>{text.openNow}</button>
           <button type="button" aria-pressed={Boolean(here)} onClick={locate}>{text.nearMe}</button>
-          <select value={area} onChange={(event) => setArea(event.target.value)} aria-label={text.allAreas}>
+          <select value={area} onChange={(event) => change({ area: event.target.value })} aria-label={text.allAreas}>
             <option value="">{text.allAreas}</option>
             {areas.map(({ province, count, districts }) => [
               <option key={province} value={province}>{`${province} (${count})`}</option>,
@@ -123,25 +158,29 @@ export default function Places({ theme }) {
           </select>
         </div>
       </form>
-      <p className="count" aria-live="polite">
-        <b>{message || (shown.length === 1 ? text.oneShop : fill(text.shops, { n: num(shown.length) }))}</b>
-        {newest && !filtered && <span>{fill(text.updated, { when: ago(newest) })}</span>}
-      </p>
-      {id && loaded && !selected && <p className="note note--pad">{text.notFound}</p>}
-      <ul className="list">{shown.map((venue) => <Row key={venue.id} venue={venue} />)}</ul>
-      {loaded && !error && shown.length === 0 && <p className="note note--pad">{text.none} <button type="button" className="link" onClick={reset}>{text.reset}</button></p>}
-      {error && <p className="note note--pad" role="alert">{text.failed} <button type="button" className="link" onClick={() => window.location.reload()}>{text.reload}</button></p>}
-      {!loaded && !error && <p className="note note--pad">{text.loading}</p>}
+      {notes.map((note) => <p key={note} className="note note--pad" role="status">{note}</p>)}
+      {error ? <p className="note note--pad" role="alert">{text.failed} <button type="button" className="link" onClick={() => window.location.reload()}>{text.reload}</button></p>
+        : !loaded ? <p className="note note--pad">{text.loading}</p> : (
+          <div className="count">
+            <p aria-live="polite">
+              <b>{shown.length === 1 ? text.oneShop : fill(text.shops, { n: num(shown.length) })}</b>{' '}
+              {pinned < shown.length && <span>{fill(text.onMap, { n: num(pinned) })}</span>}
+            </p>
+            {newest && !filtered && <span className="count__new">{fill(text.updated, { when: ago(newest) })}</span>}
+            <button type="button" className="count__fold link" onClick={() => change({ listOnly: !listOnly })}>{listOnly ? text.showMap : text.listOnly}</button>
+          </div>
+        )}
+      {shown.length > 0
+        ? <ul className="list" ref={list} onScroll={(event) => { scrolled.current = event.currentTarget.scrollTop; }}>{shown.map((venue) => <Row key={venue.id} venue={venue} />)}</ul>
+        : loaded && !error && <p className="note note--pad">{text.none} <button type="button" className="link" onClick={reset}>{text.reset}</button></p>}
     </>
   );
 
   return (
-    <Desk label={selected ? selected.name || text.noName : fill(text.shops, { n: shown.length })}
-      rail={selected
-        ? <Shop key={selected.id} venue={selected} market={market} photo={photoIndex} onPhoto={(index) => setPhoto({ shop: selected.id, index })} />
-        : list}>
+    <Desk label={selected ? selected.name || text.noName : fill(text.shops, { n: shown.length })} listOnly={listOnly && !selected}
+      rail={selected ? <Shop key={selected.id} venue={selected} market={market} photo={photo} onPhoto={openPhoto} heading={heading} /> : index}>
       <PlaceMap venues={shown} selected={selected} here={here} theme={theme} onSelect={(shop) => navigate(shop ? `/place/${shop}` : '/')} />
-      {selected && photoIndex != null && <PhotoView venue={selected} index={photoIndex} onIndex={(index) => setPhoto({ shop: selected.id, index })} onClose={() => setPhoto({ shop: null, index: null })} />}
+      {selected && photo != null && <PhotoView key={selected.id} venue={selected} index={photo} onIndex={openPhoto} onClose={() => openPhoto(null)} />}
     </Desk>
   );
 }

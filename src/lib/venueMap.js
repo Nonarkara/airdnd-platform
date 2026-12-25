@@ -72,16 +72,25 @@ export function toVenue(listing, { now = Date.now(), language = 'en', from = nul
 }
 
 const fold = (value) => String(value || '').normalize('NFKC').toLowerCase().replace(/[-\s]+/g, '');
+/** Thai names have many Latin spellings: Lat Phrao, Lat Prao, Ladprao. */
+const sound = (value) => fold(value).replace(/([pkt])h/g, '$1').replace(/d(?![aeiouy])/g, 't').replace(/([a-z])\1/g, '$1');
 
 /** Every word must match somewhere; a phone number matches with or without dashes. */
 export function matchesSearch(venue, query) {
-  const words = String(query || '').trim().split(/\s+/).filter(Boolean).map(fold);
+  const words = String(query || '').trim().split(/\s+/).filter(Boolean);
   if (!words.length) return true;
   const { listing } = venue;
   const units = ['tambon', 'district', 'province'].flatMap((level) => [listing.geoUnit?.[level]?.en, listing.geoUnit?.[level]?.th]);
-  const hay = fold([listing.name, listing.location, listing.description, listing.phone, listing.city, ...units].filter(Boolean).join(' '));
-  return words.every((word) => hay.includes(word));
+  const parts = [listing.name, listing.nameEn, listing.location, listing.address, listing.addressEn, listing.description, listing.phone, listing.city, ...units].filter(Boolean);
+  const hay = fold(parts.join(' '));
+  if (words.every((word) => hay.includes(fold(word)))) return true;
+  // Whole words only, so a loose match on sound stays inside one word or name.
+  const heard = parts.map((part) => ` ${part.split(/\s+/).map(sound).join(' ')} ${sound(part)} `).join('|');
+  return words.every((word) => sound(word).length >= 3 && heard.includes(sound(word)));
 }
+
+/** Beyond this a shop is not "near". */
+export const NEAR_KM = 50;
 
 const RANK = { open: 0, unknown: 1, closed: 2 };
 

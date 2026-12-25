@@ -116,6 +116,17 @@ function merge(group) {
   };
 }
 
+/**
+ * A LINE link that three or more shops carry belongs to whoever posts for them,
+ * and /ti/g links invite to a group chat. Neither reaches the shop.
+ */
+function withoutSharedLine(shops) {
+  const id = (url) => String(url || '').replace(/[?#].*$/, '').replace(/^.*?\/ti\//, '').replace('~', '');
+  const uses = new Map();
+  shops.forEach((shop) => shop.lineUrl && uses.set(id(shop.lineUrl), (uses.get(id(shop.lineUrl)) || 0) + 1));
+  return shops.map((shop) => (shop.lineUrl && (uses.get(id(shop.lineUrl)) >= 3 || /^g2?\//.test(id(shop.lineUrl))) ? { ...shop, lineUrl: null } : shop));
+}
+
 export function buildShops(listings, index) {
   const verdicts = placeListings(listings, index);
   const placed = listings
@@ -138,7 +149,7 @@ export function buildShops(listings, index) {
     if (!groups.has(key)) groups.set(key, []);
     groups.get(key).push(shop);
   }
-  const shops = [...groups.values()].map(merge);
+  const shops = withoutSharedLine([...groups.values()].map(merge));
   const reachable = (shop) => shop.geoSource === 'maps-place' || phonesOf(shop.phone).length > 0 || (shop.lineUrl && shop.name);
   return { shops: shops.filter(reachable), dropped: shops.filter((shop) => !reachable(shop)) };
 }

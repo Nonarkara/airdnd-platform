@@ -2,10 +2,15 @@ import { useEffect, useRef, useState } from 'react';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { OVERLAYS, addBasemap } from '../lib/mapLayers';
+import { groupPins } from '../lib/pinGroups';
+import { fill } from '../text/site';
+import { NEAR_KM } from '../lib/venueMap';
 import { useSite, useText } from '../lib/useSite';
 
 const BANGKOK = [13.78, 100.58];
-const NAMES_FROM_ZOOM = 13;
+const NAMES_FROM_ZOOM = 14;
+const GROUP_BELOW_ZOOM = 15;
+const APART = 34; // px: closer than this, two pins cannot be told apart or tapped
 const still = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /** The middle of the crowd: the shops near Bangkok when there are any, else all of them. */
@@ -26,8 +31,10 @@ export default function PlaceMap({ venues, selected, here, theme, onSelect }) {
   const [satellite, setSatellite] = useState(false);
   const [layers, setLayers] = useState([]);
   const [failed, setFailed] = useState(null);
-  const signature = venues.map((venue) => venue.id).join();
+  const signature = venues.map((venue) => venue.id).sort().join(); // the order changes as shops open and close
   const fitted = useRef(null);
+  const before = useRef(null); // the view to come back to after a shop
+  const [zoom, setZoom] = useState(11);
 
   useEffect(() => { select.current = onSelect; }, [onSelect]);
 
@@ -36,8 +43,7 @@ export default function PlaceMap({ venues, selected, here, theme, onSelect }) {
     instance.attributionControl.setPrefix(false);
     L.control.zoom({ position: 'bottomright' }).addTo(instance);
     pins.current = L.layerGroup().addTo(instance);
-    const names = () => box.current?.classList.toggle('has-names', instance.getZoom() >= NAMES_FROM_ZOOM);
-    instance.on('zoomend', names);
+    instance.on('zoomend', () => { box.current?.classList.toggle('has-names', instance.getZoom() >= NAMES_FROM_ZOOM); setZoom(instance.getZoom()); });
     const resize = new ResizeObserver(() => instance.invalidateSize({ pan: false }));
     resize.observe(box.current);
     setMap(instance);
@@ -49,40 +55,57 @@ export default function PlaceMap({ venues, selected, here, theme, onSelect }) {
   useEffect(() => {
     if (!map) return;
     pins.current.clearLayers();
-    const drawn = selected && !venues.includes(selected) && !venues.some((venue) => venue.id === selected.id) ? [...venues, selected] : venues;
-    for (const venue of drawn) {
-      if (!venue.place) continue;
-      const on = venue.id === selected?.id;
+    // The list beside the map is the keyboard's way to every shop, so pins are no tab stops.
+    const pin = (venue, on) => {
       const name = venue.name || text.noName;
       const above = on && map.getSize().x < 600; // no room beside the pin on a phone
       if (on && !venue.place.exact) L.circle(venue.place.coords, { radius: Math.max(venue.place.radiusKm, 0.6) * 1000, className: 'zone', interactive: false }).addTo(pins.current);
       const state = venue.place.exact ? venue.hours.state : 'area';
       L.marker(venue.place.coords, {
         icon: L.divIcon({ className: `pin pin--${state}${on ? ' is-on' : ''}`, iconSize: on ? [26, 26] : [16, 16] }),
-        title: name, alt: name, keyboard: true, zIndexOffset: on ? 1000 : venue.hours.state === 'open' ? 100 : 0,
+        title: name, alt: name, keyboard: false, zIndexOffset: on ? 1000 : venue.hours.state === 'open' ? 100 : 0,
       })
         .bindTooltip(name, { permanent: true, direction: above ? 'top' : 'right', offset: above ? [0, -14] : [on ? 14 : 9, 0], className: on ? 'name is-on' : 'name' })
         .on('click', () => select.current(on ? null : venue.id))
         .addTo(pins.current);
+    };
+    const others = venues.filter((venue) => venue.place && venue.id !== selected?.id)
+      .map((venue) => ({ venue, ...map.project(venue.place.coords, zoom) }));
+    for (const { members } of groupPins(others, zoom < GROUP_BELOW_ZOOM ? APART : 0)) {
+      if (members.length === 1) { pin(members[0].venue, false); continue; }
+      const open = members.some(({ venue }) => venue.hours.state === 'open');
+      const label = fill(text.group, { n: members.length });
+      L.marker(members[0].venue.place.coords, {
+        icon: L.divIcon({ className: `group${open ? ' group--open' : ''}`, html: String(members.length), iconSize: [32, 32] }),
+        title: label, alt: label, keyboard: false, zIndexOffset: 200,
+      }).on('click', () => {
+        const bounds = L.latLngBounds(members.map(({ venue }) => venue.place.coords));
+        map.setView(bounds.getCenter(), Math.min(17, Math.max(map.getBoundsZoom(bounds, false, L.point(40, 40)), map.getZoom() + 2)), { animate: !still() });
+      }).addTo(pins.current);
     }
-    if (here) L.marker(here, { icon: L.divIcon({ className: 'here', iconSize: [18, 18] }), interactive: false }).addTo(pins.current);
-  }, [map, venues, selected, here, text]);
+    if (selected?.place) pin(selected, true);
+    if (here) L.marker(here, { icon: L.divIcon({ className: 'here', iconSize: [18, 18] }), interactive: false, keyboard: false }).addTo(pins.current);
+  }, [map, venues, selected, here, text, zoom]);
 
   // Move only for a reason: a shop was opened, the search changed, or the reader asked "near me".
-  const target = selected ? `shop ${selected.id}` : here ? `here ${here}` : `list ${signature}`;
+  const target = selected ? `shop ${selected.id}` : `${here ? `here ${here}` : 'list'} ${signature}`;
   useEffect(() => {
     if (!map || !shops || fitted.current === target) return;
-    const first = fitted.current === null;
+    const last = fitted.current;
     fitted.current = target;
-    const animate = !first && !still();
-    if (selected?.place) map.setView(selected.place.coords, selected.place.exact ? 16 : 13, { animate });
-    else if (selected) return;
-    else if (here) map.setView(here, 13, { animate });
-    else {
-      const bounds = boundsOf(venues);
-      if (bounds) map.fitBounds(bounds, { padding: [28, 28], maxZoom: 15, animate });
-      else fitted.current = null;
+    const animate = last !== null && !still();
+    const fromShop = last?.startsWith('shop ');
+    if (selected) {
+      if (last && !fromShop) before.current = [map.getCenter(), map.getZoom()];
+      if (selected.place) map.setView(selected.place.coords, selected.place.exact ? Math.max(16, map.getZoom()) : 13, { animate });
+      return;
     }
+    if (fromShop && before.current) { map.setView(...before.current, { animate }); return; }
+    // Near me: the reader and the five nearest shops. Far from any shop, the shops.
+    const nearest = here ? venues.filter((venue) => venue.distance != null && venue.distance <= NEAR_KM).slice(0, 5) : [];
+    const bounds = nearest.length ? L.latLngBounds([here, ...nearest.map((venue) => venue.place.coords)]) : boundsOf(venues);
+    if (bounds) map.fitBounds(bounds, { padding: [36, 36], maxZoom: 15, animate });
+    else fitted.current = null;
   }, [map, target, selected, here, venues, shops]);
 
   const wanted = layers.join();
@@ -116,6 +139,7 @@ export default function PlaceMap({ venues, selected, here, theme, onSelect }) {
         <span><i className="dot dot--open" />{text.legendOpen}</span>
         <span><i className="dot dot--closed" />{text.legendShut}</span>
         <span><i className="dot dot--area" />{text.legendArea}</span>
+        <span className="key__group"><i className="group">8</i>{text.legendGroup}</span>
       </p>
     </div>
   );

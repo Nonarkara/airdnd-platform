@@ -8,13 +8,14 @@ const en = {
   now: 'now',
   basis: 'From {basis}.',
   square: { business: 'Each square is one business.', photos: 'Each square is 1,000 photos.', percent: 'Each square is one advert in a hundred.' },
+  cutProvinces: 'The chart leaves out {n} more provinces with {shops} shops between them.', cutDistricts: 'The chart leaves out {n} more districts with {shops} shops between them.',
   others: '{n} other channels, {rest}%',
   loudKey: ['The ten busiest shops, {share}%', 'All other shops, {rest}%'], repeatKey: ['Repeats, {share}%', 'New texts, {rest}%'],
   basisHeads: ['Figure', 'What it says', 'What it rests on'],
   rail: {
     open: 'shops still open at 11.30 pm', hours: 'when most adverts go out', where: 'shops in {province}', districts: 'shops in {district}, the most of any district', reach: 'shops you can phone',
-    price: 'shops that state a price', photos: 'different pictures behind {posted} photo posts', repeat: 'of adverts repeat an earlier one', names: 'names used by one phone number',
-    channels: 'of adverts come from two channels', loud: 'of adverts come from ten shops', history: 'messages stored', about: 'What these figures leave out',
+    price: 'businesses that state a price in writing', photos: 'different pictures behind {posted} photo posts', repeat: 'of adverts repeat an earlier one', names: 'names used by one phone number',
+    channels: 'of adverts come from two channels', loud: 'of adverts with a phone number come from ten shops', history: 'messages stored', about: 'What these figures leave out',
   },
   districts: {
     title: '{district} has more advertised shops than any other district: {top}',
@@ -34,11 +35,11 @@ const en = {
     chart: 'Shops open at each hour of the day',
   },
   price: {
-    title: '{stating} of {businesses} businesses say what a massage costs',
-    body: 'The rest ask you to call or message first. That is why this site shows no average price.',
+    title: '{stating} of {businesses} businesses state a price in writing',
+    body: 'The rest ask you to call, or print prices on a photo, which this count cannot read. That is why this site shows no average price.',
     correction: 'This page used to report a going rate of ฿200 an hour. That figure was one shop repeating the same line hundreds of times, most likely a ฿200 discount. It has been withdrawn, with the wage estimate that rested on it.',
     withMedian: 'Among the {n} that give a price and a session length, the middle rate is ฿{median} an hour, from ฿{low} to ฿{high}.',
-    basis: 'prices in posts and listings, leaving out discounts, wages and deposits',
+    basis: 'the words of posts and listings, leaving out discounts, wages and deposits. It counts every phone number seen, so it covers more businesses than the shops listed here',
     yes: 'State a price', no: 'Ask you to enquire',
   },
   photos: {
@@ -55,7 +56,7 @@ const en = {
   },
   names: {
     title: 'One phone number has posted under {max} names',
-    body: '{posts} listing posts reduced to {businesses} phone numbers. {single} of them use a single name. This directory merges by phone number, so one card is one business.',
+    body: '{posts} listing posts reduced to {businesses} phone numbers. {single} of them use a single name. This directory merges by phone number, so each entry is one business.',
     basis: 'a full count on {date}. A shop that changes its number is counted twice',
     unit: 'names', one: '1 name',
   },
@@ -83,7 +84,7 @@ const en = {
     basis: '{posts} adverts across {count} channels, {from} to {to}',
   },
   loud: {
-    title: 'Ten businesses send {share}% of the adverts',
+    title: 'Ten shops send {share}% of the adverts that carry a phone number',
     body: 'The middle business sent {median}. The busiest sent {max}.',
     basis: '{posts} adverts that carry a phone number, from {count} businesses',
   },
@@ -95,7 +96,7 @@ const en = {
   },
   about: {
     title: 'What these figures leave out',
-    body: 'They cover shops that advertise on the public Telegram channels this site reads. They say nothing about shops that do not post there, about quality or safety, or about the people who work in them. No worker’s name or nickname is counted or published.',
+    body: 'They cover shops that advertise on the public Telegram channels this site reads. They say nothing about shops that do not post there, about quality or safety, or about the people who work in them. No figure or shop entry names a worker. Photos are shown as the shops posted them.',
     data: 'Download the figures (JSON)', dataset: 'Download the table of businesses (phones masked)', method: 'How the data is collected',
   },
 };
@@ -109,13 +110,14 @@ const th = {
   now: 'ตอนนี้',
   basis: 'ที่มา: {basis}',
   square: { business: 'หนึ่งช่องคือหนึ่งร้าน', photos: 'หนึ่งช่องคือ 1,000 รูป', percent: 'หนึ่งช่องคือหนึ่งในร้อยของประกาศ' },
+  cutProvinces: 'กราฟไม่ได้แสดงอีก {n} จังหวัด รวม {shops} ร้าน', cutDistricts: 'กราฟไม่ได้แสดงอีก {n} เขตและอำเภอ รวม {shops} ร้าน',
   others: 'อีก {n} ช่อง {rest}%',
   loudKey: ['สิบร้านที่ลงมากที่สุด {share}%', 'ร้านอื่นทั้งหมด {rest}%'], repeatKey: ['ข้อความซ้ำ {share}%', 'ข้อความใหม่ {rest}%'],
   basisHeads: ['ตัวเลข', 'ความหมาย', 'ที่มา'],
   rail: {
     open: 'ร้านยังเปิดตอนห้าทุ่มครึ่ง', hours: 'ช่วงที่ลงประกาศมากที่สุด', where: 'ร้านอยู่ใน{province}', districts: 'ร้านใน{district} มากที่สุดในบรรดาเขตและอำเภอ', reach: 'ร้านที่โทรหาได้',
-    price: 'ร้านที่บอกราคา', photos: 'รูปที่ต่างกัน จากการโพสต์ {posted} ครั้ง', repeat: 'ของประกาศเป็นข้อความซ้ำ', names: 'ชื่อที่ใช้กับเบอร์เดียว',
-    channels: 'ของประกาศมาจากสองช่อง', loud: 'ของประกาศมาจากสิบร้าน', history: 'ข้อความที่เก็บไว้', about: 'สิ่งที่ตัวเลขนี้ไม่ได้บอก',
+    price: 'ร้านที่เขียนบอกราคา', photos: 'รูปที่ต่างกัน จากการโพสต์ {posted} ครั้ง', repeat: 'ของประกาศเป็นข้อความซ้ำ', names: 'ชื่อที่ใช้กับเบอร์เดียว',
+    channels: 'ของประกาศมาจากสองช่อง', loud: 'ของประกาศที่มีเบอร์โทรมาจากสิบร้าน', history: 'ข้อความที่เก็บไว้', about: 'สิ่งที่ตัวเลขนี้ไม่ได้บอก',
   },
   districts: {
     title: '{district}มีร้านที่ลงประกาศมากที่สุด {top} ร้าน',
@@ -135,11 +137,11 @@ const th = {
     chart: 'จำนวนร้านที่เปิดในแต่ละชั่วโมง',
   },
   price: {
-    title: 'มีเพียง {stating} จาก {businesses} ร้านที่บอกราคานวด',
-    body: 'ร้านที่เหลือให้โทรหรือทักถามก่อน เว็บนี้จึงไม่แสดงราคาเฉลี่ย',
+    title: 'มีเพียง {stating} จาก {businesses} ร้านที่เขียนบอกราคา',
+    body: 'ร้านที่เหลือให้โทรถาม หรือใส่ราคาไว้ในรูปซึ่งการนับนี้อ่านไม่ได้ เว็บนี้จึงไม่แสดงราคาเฉลี่ย',
     correction: 'หน้านี้เคยรายงานว่าราคาทั่วไปคือชั่วโมงละ 200 บาท ตัวเลขนั้นมาจากร้านเดียวที่โพสต์ข้อความเดิมซ้ำหลายร้อยครั้ง และน่าจะเป็นส่วนลด 200 บาท เราถอนตัวเลขนี้แล้ว รวมถึงค่าแรงที่คำนวณต่อจากมัน',
     withMedian: 'ใน {n} ร้านที่บอกทั้งราคาและเวลา ราคากลางคือชั่วโมงละ {median} บาท ต่ำสุด {low} สูงสุด {high} บาท',
-    basis: 'ราคาในโพสต์และรายการ ไม่นับส่วนลด ค่าแรง และเงินมัดจำ',
+    basis: 'ข้อความในโพสต์และรายการ ไม่นับส่วนลด ค่าแรง และเงินมัดจำ นับทุกเบอร์โทรที่พบ จึงมากกว่าจำนวนร้านในเว็บนี้',
     yes: 'บอกราคา', no: 'ให้สอบถาม',
   },
   photos: {
@@ -156,7 +158,7 @@ const th = {
   },
   names: {
     title: 'เบอร์โทรเดียวเคยโพสต์ในชื่อต่างกันถึง {max} ชื่อ',
-    body: 'โพสต์รายการ {posts} โพสต์ รวมเหลือ {businesses} เบอร์ ในจำนวนนี้ {single} เบอร์ใช้ชื่อเดียว ไดเรกทอรีนี้รวมตามเบอร์โทร หนึ่งการ์ดจึงเท่ากับหนึ่งร้าน',
+    body: 'โพสต์รายการ {posts} โพสต์ รวมเหลือ {businesses} เบอร์ ในจำนวนนี้ {single} เบอร์ใช้ชื่อเดียว ไดเรกทอรีนี้รวมตามเบอร์โทร หนึ่งรายการจึงเท่ากับหนึ่งร้าน',
     basis: 'การนับทั้งหมดเมื่อ {date} ร้านที่เปลี่ยนเบอร์จะถูกนับสองครั้ง',
     unit: 'ชื่อ', one: '1 ชื่อ',
   },
@@ -184,7 +186,7 @@ const th = {
     basis: 'ประกาศ {posts} โพสต์จาก {count} ช่อง {from} ถึง {to}',
   },
   loud: {
-    title: 'สิบร้านส่งประกาศรวมกัน {share}%',
+    title: 'สิบร้านส่งประกาศที่มีเบอร์โทรรวมกัน {share}%',
     body: 'ร้านที่อยู่ตรงกลางส่ง {median} โพสต์ ร้านที่ส่งมากที่สุดส่ง {max} โพสต์',
     basis: 'ประกาศ {posts} โพสต์ที่มีเบอร์โทร จาก {count} ร้าน',
   },
@@ -196,7 +198,7 @@ const th = {
   },
   about: {
     title: 'สิ่งที่ตัวเลขเหล่านี้ไม่ได้บอก',
-    body: 'ตัวเลขครอบคลุมร้านที่ลงประกาศในช่อง Telegram สาธารณะที่เว็บนี้อ่าน ไม่ได้บอกเรื่องร้านที่ไม่ได้โพสต์ คุณภาพ ความปลอดภัย หรือคนที่ทำงานในร้าน เราไม่นับและไม่เผยแพร่ชื่อหรือชื่อเล่นของพนักงาน',
+    body: 'ตัวเลขครอบคลุมร้านที่ลงประกาศในช่อง Telegram สาธารณะที่เว็บนี้อ่าน ไม่ได้บอกเรื่องร้านที่ไม่ได้โพสต์ คุณภาพ ความปลอดภัย หรือคนที่ทำงานในร้าน ไม่มีตัวเลขหรือรายการร้านใดระบุชื่อพนักงาน ส่วนรูปแสดงตามที่ร้านโพสต์',
     data: 'ดาวน์โหลดตัวเลข (JSON)', dataset: 'ดาวน์โหลดตารางร้าน (ปิดบังเบอร์โทร)', method: 'วิธีเก็บข้อมูล',
   },
 };
@@ -210,16 +212,17 @@ const zh = {
   now: '现在',
   basis: '来源：{basis}。',
   square: { business: '每格代表一家店。', photos: '每格代表 1,000 张照片。', percent: '每格代表百分之一的广告。' },
+  cutProvinces: '图中未列出另外 {n} 个府，共 {shops} 家店。', cutDistricts: '图中未列出另外 {n} 个区县，共 {shops} 家店。',
   others: '其他 {n} 个频道，{rest}%',
   loudKey: ['发布最多的十家店，{share}%', '其他所有店，{rest}%'], repeatKey: ['重复内容，{share}%', '新内容，{rest}%'],
   basisHeads: ['数字', '含义', '依据'],
   rail: {
-    open: '家店晚上 11:30 仍营业', hours: '广告最集中的时段', where: '家店在{province}', districts: '家店在{district}，各区最多', reach: '家店可致电',
-    price: '家店标明价格', photos: '张不同的照片，共发布 {posted} 次', repeat: '的广告是重复内容', names: '个名字共用一个电话',
-    channels: '的广告来自两个频道', loud: '的广告来自十家店', history: '条已保存的消息', about: '这些数字没有说明的事',
+    open: '家店晚上 11:30 仍营业', hours: '广告最集中的时段', where: '家店在 {province}', districts: '家店在 {district}，各区最多', reach: '家店可致电',
+    price: '家店用文字标明价格', photos: '张不同的照片，共发布 {posted} 次', repeat: '的广告是重复内容', names: '个名字共用一个电话',
+    channels: '的广告来自两个频道', loud: '的带电话广告来自十家店', history: '条已保存的消息', about: '这些数字没有说明的事',
   },
   districts: {
-    title: '{district}登广告的店最多，共 {top} 家',
+    title: '{district} 登广告的店最多，共 {top} 家',
     body: '统计范围为曼谷各区及周边各府的县。位置来自店家自己发布的链接或地址。',
     basis: '{venues} 家店中已知所在区的 {named} 家',
   },
@@ -236,11 +239,11 @@ const zh = {
     chart: '每个小时营业的店数',
   },
   price: {
-    title: '{businesses} 家店中只有 {stating} 家标明价格',
-    body: '其余的店要求先打电话或发消息询问，因此本站不显示平均价格。',
+    title: '{businesses} 家店中只有 {stating} 家用文字标明价格',
+    body: '其余的店要求先询问，或把价格印在照片上，这项统计读不到。因此本站不显示平均价格。',
     correction: '本页曾写“行情价每小时 200 泰铢”。该数字来自一家店重复数百次的同一句话，很可能是优惠 200 泰铢。我们已撤回这个数字，以及据此推算的工资。',
     withMedian: '在同时标明价格和时长的 {n} 家店中，中位价为每小时 {median} 泰铢，最低 {low}，最高 {high}。',
-    basis: '帖子和名录中的价格，不含折扣、工资和押金',
+    basis: '帖子和名录中的文字，不含折扣、工资和押金。凡出现过的电话都计入，因此多于本站列出的店',
     yes: '标明价格', no: '需要询价',
   },
   photos: {
@@ -257,7 +260,7 @@ const zh = {
   },
   names: {
     title: '同一个电话号码用过 {max} 个名字',
-    body: '{posts} 条名录帖子归并为 {businesses} 个电话号码，其中 {single} 个只用一个名字。本名录按电话合并，一张卡片就是一家店。',
+    body: '{posts} 条名录帖子归并为 {businesses} 个电话号码，其中 {single} 个只用一个名字。本名录按电话合并，一个条目就是一家店。',
     basis: '{date} 的全量统计。更换号码的店会被计两次',
     unit: '个名字', one: '1 个名字',
   },
@@ -285,7 +288,7 @@ const zh = {
     basis: '{from} 至 {to}，{count} 个频道的 {posts} 条广告',
   },
   loud: {
-    title: '十家店发出了 {share}% 的广告',
+    title: '十家店发出了 {share}% 的带电话广告',
     body: '处于中位的店发了 {median} 条，最多的一家发了 {max} 条。',
     basis: '{count} 家店发出的 {posts} 条带电话号码的广告',
   },
@@ -297,7 +300,7 @@ const zh = {
   },
   about: {
     title: '这些数字没有说明的事',
-    body: '数据只涵盖在本站所读公开 Telegram 频道上发广告的店，不涉及未发帖的店、服务质量、安全或店内工作人员。我们不统计也不公布任何员工的姓名或昵称。',
+    body: '数据只涵盖在本站所读公开 Telegram 频道上发广告的店，不涉及未发帖的店、服务质量、安全或店内工作人员。数字和店铺条目都不提及任何员工的姓名。照片按店家发布的原样显示。',
     data: '下载数据（JSON）', dataset: '下载店铺表（电话已遮盖）', method: '数据如何采集',
   },
 };

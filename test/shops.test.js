@@ -184,3 +184,10 @@ test('a shop with two numbers has one vote on prices', () => {
   const stats = priceStats([{ id: 7, phone: '0811111111 0822222222' }], [post(1, 'โทร 0811111111 นวด 60 นาที 400 บาท'), post(2, 'โทร 0822222222 นวด 60 นาที 400 บาท')]);
   assert.deepEqual([stats.businesses, stats.statingAPrice], [1, 1]);
 });
+
+test('a LINE account three shops share, or a group invite, is not a shop contact', () => {
+  const line = (id, lineUrl) => advert(id, { name: `Spa number ${id}`, phone: `081111${id}${id}`, lineUrl });
+  const lines = (list) => buildShops(list, index).shops.map((shop) => shop.lineUrl || null);
+  assert.deepEqual(lines([11, 22, 33].map((id) => line(id, 'https://line.me/ti/p/~agent'))), [null, null, null]);
+  assert.deepEqual(lines([line(44, 'https://line.me/ti/g/abc'), line(55, 'https://line.me/ti/p/~own')]).filter(Boolean), ['https://line.me/ti/p/~own']);
+});

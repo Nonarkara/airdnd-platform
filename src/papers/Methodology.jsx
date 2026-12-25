@@ -223,10 +223,10 @@ function Methodology() {
         <p>
           Phone is privileged because the entropy of phone-number space is enormous compared to any text field;
           a coincidence collision is statistically negligible. Layer 2 catches a single shop transliterated
-          differently across channels (Latin vs. Thai script, with or without honourifics like
+          differently across channels (Latin vs. Thai script, with or without honourifics like{' '}
           <code>ร้าน</code>). Layer 3 is the conservative final pass — it requires a 10-character minimum
-          substring overlap so it never collapses unrelated short names. The full algorithm lives in
-          <code>src/lib/listing_contract.js</code> as <code>buildCanonicalKey</code> and
+          substring overlap so it never collapses unrelated short names. The full algorithm lives in{' '}
+          <code>src/lib/listing_contract.js</code> as <code>buildCanonicalKey</code> and{' '}
           <code>scoreCanonicalCandidate</code>.
         </p>
       </section>
@@ -243,7 +243,7 @@ function Methodology() {
           <div className="meth-card">
             <h3>Channel Diversity · Shannon Entropy</h3>
             <p>
-              For the source-channel distribution we compute
+              For the source-channel distribution we compute{' '}
               <code>H(C) = −Σ p(cᵢ) log₂ p(cᵢ)</code>, where <code>p(cᵢ)</code> is the share of
               listings discovered through channel <code>cᵢ</code>. Higher <code>H</code> means the directory
               is informationally diverse; <code>H/log₂ k</code> (the evenness ratio against the maximum
@@ -266,8 +266,8 @@ function Methodology() {
           <div className="meth-card">
             <h3>Channel Signal-to-Noise</h3>
             <p>
-              For each channel we report <code>SNR = unique_listings / total_mentions</code>. A ratio near
-              <code>1.0</code> means almost every post is a new place (genuine discovery); a ratio near
+              For each channel we report <code>SNR = unique_listings / total_mentions</code>. A ratio near{' '}
+              <code>1.0</code> means almost every post is a new place (genuine discovery); a ratio near{' '}
               <code>0</code> means the channel echoes a small set repeatedly (volume without breadth).
               This separates feeds whose intent is to surface new shops from feeds whose intent is to
               maintain visibility of an existing roster — both legitimate, both worth knowing about.
@@ -461,7 +461,7 @@ function Methodology() {
             <p>
               The channels that source this data are active communities. Spam accounts, fake listings,
               and problematic operators get called out publicly within those communities — the whisper
-              network is real and it is embedded in the <code>discussion</code>-classified messages in
+              network is real and it is embedded in the <code>discussion</code>-classified messages in{' '}
               <code>channel_messages</code>. The system reads those signals via the Whisper Network
               Safety module in Analytics.
             </p>
@@ -519,7 +519,7 @@ function Methodology() {
           <div className="meth-card">
             <h3>Geographic heat forecasting</h3>
             <p>
-              Sois and roads surface with sharp frequency gradients (<code>วัดลาดปลาดุก 187</code>,
+              Sois and roads surface with sharp frequency gradients (<code>วัดลาดปลาดุก 187</code>,{' '}
               <code>เลียบคลองสอง 104</code>, <code>ราชพฤกษ์ 50</code>). Density of community
               chatter precedes density of customer demand. Productised: a relocation /
               expansion advisory — for workers picking neighbourhoods, for operators picking
@@ -1094,7 +1094,7 @@ function Methodology() {
               Trafficking operations do not advertise their labor conditions. The most
               problematic operations may look identical to the most legitimate ones
               in Telegram-sourced data: a phone number, a location, operating hours,
-              a price. The whisper network (§07·B) captures some negative signals —
+              a price. The whisper network (§07·B) captures some negative signals —{' '}
               <code>อย่าไป</code> ("don't go"), complaints about management, references
               to worker distress — but this signal is partial and biased toward Thai-language
               speakers who use these channels actively.

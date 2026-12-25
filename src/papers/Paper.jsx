@@ -198,8 +198,8 @@ function PolicyTable() {
           </tr>
         </thead>
         <tbody>
-          {rows.map((r, i) => (
-            <tr key={i} style={{ borderBottom: '1px solid var(--line)' }}>
+          {rows.map((r) => (
+            <tr key={r.model} style={{ borderBottom: '1px solid var(--line)' }}>
               <td style={{ padding: '8px 10px', fontWeight: 600, color: 'var(--ink)', whiteSpace: 'nowrap' }}>{r.model}</td>
               <td style={{ padding: '8px 10px', color: 'var(--ink-3)', fontSize: '12px' }}>{r.example}</td>
               <td style={{ padding: '8px 10px' }}>{r.safety}</td>

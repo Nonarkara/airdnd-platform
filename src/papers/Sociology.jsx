@@ -208,7 +208,7 @@ export default function Sociology() {
             </thead>
             <tbody>
               {intervals.topRepeaters.slice(0, 8).map((o, i) => (
-                <tr key={i}>
+                <tr key={o.operator}>
                   <td className="soc-td-rank">{i + 1}</td>
                   <td className="soc-td-name">{o.operator}</td>
                   <td className="soc-td-mono">{fmt(o.posts)}</td>
@@ -252,7 +252,7 @@ export default function Sociology() {
 
         <p className="soc-lead">
           Customers ask to <strong>book</strong> — to reserve a person, a slot, a queue — <strong>{queries.bookingToPriceRatio}× more often</strong> than
-          they ask the price. And they almost never ask where a place is, or when it opens: <strong>{queries.intents.find((q) => q.id === 'location')?.pct ?? 0}%</strong> location,
+          they ask the price. And they almost never ask where a place is, or when it opens: <strong>{queries.intents.find((q) => q.id === 'location')?.pct ?? 0}%</strong> location,{' '}
           <strong> {queries.intents.find((q) => q.id === 'hours')?.pct ?? 0}%</strong> hours. The operators have pre-empted all of it — every broadcast
           carries the พิกัด (pin), the hours, the rate. The friction is gone.
         </p>
@@ -331,7 +331,7 @@ export default function Sociology() {
 
           <p className="soc-note">
             The fake name is not only deception. It is a rational response to a context where real identity carries risk:
-            from family, from online permanence, from records, from customers who might find you outside of work.
+            from family, from online permanence, from records, from customers who might find you outside of work.{' '}
             <strong> The name is a firewall.</strong>
           </p>
         </section>
@@ -371,7 +371,7 @@ export default function Sociology() {
 
           <p className="soc-note">
             Thai and English in one corpus is not bilingualism — it is audience segmentation. Thai targets local customers;
-            English targets visitors and urban Thais who prefer distance from the explicit register.
+            English targets visitors and urban Thais who prefer distance from the explicit register.{' '}
             <strong> The operators who use both are broadcasting on two frequencies at once.</strong>
           </p>
         </section>

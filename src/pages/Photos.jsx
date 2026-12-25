@@ -4,6 +4,7 @@ import Desk from '../components/Desk';
 import PhotoView from '../components/PhotoView';
 import { fill } from '../text/site';
 import { useSite, useText } from '../lib/useSite';
+import { usePhoto } from '../lib/usePhoto';
 
 const GAP = 8;
 const intoView = (row) => row?.scrollIntoView({ block: 'nearest' });
@@ -14,6 +15,7 @@ function useSheet(count) {
   const [size, setSize] = useState({ columns: 4, rows: 2 });
   useEffect(() => {
     const measure = () => {
+      if (!box.current) return;
       const { clientWidth: w, clientHeight: h } = box.current;
       const ideal = w < 600 ? 116 : 190;
       const columns = Math.max(2, Math.round(w / ideal));
@@ -32,12 +34,11 @@ function useSheet(count) {
 }
 
 export default function Photos() {
-  const { venues, loaded } = useSite();
+  const { venues, loaded, error } = useSite();
   const { text, num } = useText();
   const { id } = useParams();
   const navigate = useNavigate();
   const [page, setPage] = useState({ of: null, n: 0 });
-  const [open, setOpen] = useState({ of: null, index: null });
 
   const withPhotos = useMemo(() => venues.filter((venue) => venue.photos.length).sort((a, b) => b.postedAt - a.postedAt), [venues]);
   const total = withPhotos.reduce((sum, venue) => sum + venue.photos.length, 0);
@@ -52,13 +53,16 @@ export default function Photos() {
   const key = shop?.id || 'all';
   const n = page.of === key ? Math.min(page.n, pages - 1) : 0;
   const turn = (by) => setPage({ of: key, n: n + by });
-  const viewing = shop && open.of === shop.id ? open.index : null;
+  const [viewing, view] = usePhoto(shop?.photos.length || 0);
+  const asked = id && loaded && !shop && venues.find((venue) => venue.id === id);
 
   return (
     <Desk label={text.nav.photos}
       rail={(
         <>
-          <p className="count count--top"><b>{fill(text.photoCount, { n: num(total) })}</b><span>{text.photoNote}</span></p>
+          {loaded && <p className="count count--top"><b>{fill(text.photoCount, { n: num(total) })}</b><span>{text.photoNote}</span></p>}
+          {error && <p className="note note--pad" role="alert">{text.failed} <button type="button" className="link" onClick={() => window.location.reload()}>{text.reload}</button></p>}
+          {id && loaded && !shop && <p className="note note--pad" role="status">{!asked ? text.notFound : asked.listing.isSafeImage === false ? text.photosHidden : text.noPhotos}</p>}
           <ul className="list">
             <li><Link className={`row row--plain${shop ? '' : ' is-on'}`} to="/photos"><b>{text.allPhotos}</b><span className="row__meta">{fill(text.shops, { n: num(withPhotos.length) })}</span></Link></li>
             {withPhotos.map((venue) => (
@@ -86,16 +90,16 @@ export default function Photos() {
         <ul ref={box} className="tiles" style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`, gridTemplateRows: `repeat(${rows}, minmax(0, 1fr))` }}>
           {tiles.slice(n * per, (n + 1) * per).map((tile) => (
             <li key={tile.key}>
-              <button type="button" onClick={() => (tile.to ? navigate(tile.to) : setOpen({ of: shop.id, index: tile.index }))}
+              <button type="button" onClick={() => (tile.to ? navigate(tile.to) : view(tile.index))}
                 aria-label={tile.to ? tile.name : fill(text.photoOf, { i: tile.index + 1, n: shop.photos.length, name: tile.name })}>
                 <img src={tile.url} alt="" loading="lazy" onError={(event) => { event.currentTarget.style.visibility = 'hidden'; }} />
                 {tile.to && <span>{tile.name}</span>}
               </button>
             </li>
           ))}
-          {!loaded && <li className="note">{text.loading}</li>}
+          {!loaded && !error && <li className="note">{text.loading}</li>}
         </ul>
-        {viewing != null && <PhotoView venue={shop} index={viewing} onIndex={(index) => setOpen({ of: shop.id, index })} onClose={() => setOpen({ of: null, index: null })} />}
+        {viewing != null && <PhotoView key={shop.id} venue={shop} index={viewing} onIndex={view} onClose={() => view(null)} />}
       </div>
     </Desk>
   );

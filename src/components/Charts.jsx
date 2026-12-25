@@ -38,10 +38,12 @@ export function Columns({ label, columns, tick, mark }) {
 
 /** A finding: the sentence, what it rests on, and one chart that fills the rest. */
 export function Figure({ title, basis, children, chart }) {
+  // Bars may shrink to this many rows of 34 px; below that the page of the figure scrolls.
+  const rows = chart?.type === Bars ? chart.props.rows.length : 0;
   return (
     <article className="figure">
       <header><h1>{title}</h1><div className="figure__say">{children}</div></header>
-      <div className="figure__body">{chart}</div>
+      <div className="figure__body" style={{ '--n': rows }}>{chart}</div>
       <footer className="figure__basis">{basis}</footer>
     </article>
   );
@@ -80,16 +82,20 @@ export function Units({ total, marked, labels, note }) {
   );
 }
 
-/** `words`: the cells are sentences, so on a phone each row becomes a short paragraph. */
-export function Table({ heads, rows, words }) {
+/**
+ * `words`: the cells are sentences, so on a phone each row becomes a short paragraph.
+ * `spare`: the column a phone has no room for.
+ */
+export function Table({ heads, rows, words, spare }) {
+  const kind = (i, cell) => [typeof cell === 'number' && 'n', i === spare && 'spare'].filter(Boolean).join(' ') || undefined;
   return (
     <div className={`table${words ? ' table--words' : ''}`} tabIndex={0}>
       <table>
-        <thead><tr>{heads.map((head, i) => <th key={head} className={typeof rows[0]?.[i] === 'number' ? 'n' : undefined}>{head}</th>)}</tr></thead>
+        <thead><tr>{heads.map((head, i) => <th key={head} className={kind(i, rows[0]?.[i])}>{head}</th>)}</tr></thead>
         <tbody>
           {rows.map((row) => (
             <tr key={String(row[0])}>
-              {row.map((cell, i) => <td key={heads[i]} className={typeof cell === 'number' ? 'n' : undefined}>{typeof cell === 'number' ? cell.toLocaleString() : cell || '–'}</td>)}
+              {row.map((cell, i) => <td key={heads[i]} className={kind(i, cell)}>{typeof cell === 'number' ? cell.toLocaleString() : cell || '–'}</td>)}
             </tr>
           ))}
         </tbody>

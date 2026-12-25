@@ -10,10 +10,12 @@ import { useSite, useText } from '../lib/useSite';
 const HOURS = Array.from({ length: 24 }, (_, i) => (i + 6) % 24); // the day starts at six, so the night reads in one piece
 const clock = (hour) => `${String(hour).padStart(2, '0')}:00`;
 const hourly = (values) => HOURS.map((hour) => ({ key: hour, label: clock(hour), value: values[hour] }));
+/** Says what a long list leaves off the chart. */
+const cut = (rows, limit, template) => (rows.length > limit ? fill(template, { n: rows.length - limit, shops: rows.slice(limit).reduce((sum, row) => sum + row.venues, 0) }) : null);
 const hourTick = (column, i) => (i % 3 === 0 ? column.label : '');
 
 /** Every finding the published figures can support today, in reading order. */
-function buildFindings({ market, names, text, num, day, language, nowMs }) {
+function buildFindings({ market, names, text, num, day, language, locale, nowMs }) {
   const { directory, posting, prices, archive, history, placement } = market;
   const venues = num(directory.venues);
   const span = { posts: num(posting.posts), from: day(posting.from), to: day(posting.to) };
@@ -36,13 +38,13 @@ function buildFindings({ market, names, text, num, day, language, nowMs }) {
   const province = (row) => (language === 'th' && row.nameTh) || row.name;
   const [top] = directory.provinces;
   add('where', num(top.venues), { province: province(top) }, say('where', 'title', { top: num(top.venues), venues, province: province(top) }), basis('where', { venues }),
-    placement ? [say('where', 'body', { door: placement.door, area: placement.area, rest: placement.province })] : [],
+    [placement && say('where', 'body', { door: placement.door, area: placement.area, rest: placement.province }), cut(directory.provinces, 10, text.cutProvinces)].filter(Boolean),
     <Bars format={num} rows={directory.provinces.slice(0, 10).map((row, i) => ({ label: province(row), value: row.venues, mark: i === 0 }))} />);
   const district = (row) => (language === 'th' && row.nameTh) || row.name;
   const [first] = directory.districts;
   if (first) {
     add('districts', num(first.venues), { district: district(first) }, say('districts', 'title', { district: district(first), top: num(first.venues) }), basis('districts', { named: num(directory.districtNamed), venues }),
-      [text.districts.body], <Bars format={num} rows={directory.districts.slice(0, 12).map((row, i) => ({ label: district(row), value: row.venues, mark: i === 0 }))} />);
+      [text.districts.body, cut(directory.districts, 12, text.cutDistricts)].filter(Boolean), <Bars format={num} rows={directory.districts.slice(0, 12).map((row, i) => ({ label: district(row), value: row.venues, mark: i === 0 }))} />);
   }
   add('reach', num(directory.contact.phone), {}, say('reach', 'title', { phone: num(directory.contact.phone), venues, line: num(directory.contact.line) }), basis('reach', { venues, asOf: day(directory.asOf) }),
     [say('reach', 'body', { maps: num(directory.contact.maps), active: num(directory.activeLast7Days), venues })],
@@ -89,7 +91,7 @@ function buildFindings({ market, names, text, num, day, language, nowMs }) {
   if (archive && history?.length > 1) {
     add('history', num(archive.messages), {}, say('history', 'title', { messages: num(archive.messages), photos: num(archive.photos) }), basis('history', {}),
       [say('history', 'body', { since: day(`${archive.since}-15`).replace(/^15\s*/, '') })],
-      <Columns label={text.history.chart} columns={fillMonths(history).slice(-24).map((m) => (language === 'th' ? { ...m, label: `${m.key.slice(5)}/${Number(m.key.slice(0, 4)) + 543}` } : m))} tick={(column, i) => (i % 2 === 0 ? column.label : '')} />);
+      <Columns label={text.history.chart} columns={fillMonths(history).slice(-24).map((m) => ({ ...m, label: new Date(`${m.key}-15`).toLocaleDateString(locale, { month: 'short', year: 'numeric' }), short: new Date(`${m.key}-15`).toLocaleDateString(locale, { month: 'short' }) }))} tick={(column, i) => (i % 3 === 0 ? column.short : '')} />);
   }
   return found;
 }
@@ -111,7 +113,7 @@ function fillMonths(history) {
 
 export default function Findings() {
   const { market, loaded, now } = useSite();
-  const { language, num, day, text: site } = useText();
+  const { language, locale, num, day, text: site } = useText();
   const text = insightsText[language] || insightsText.en;
   const { id } = useParams();
   const [names, setNames] = useState(null);
@@ -122,7 +124,7 @@ export default function Findings() {
   }, []);
 
   if (!market?.directory) return <Desk label={site.nav.findings} focus="rail" rail={<p className="note note--pad">{loaded ? text.failed : text.loading}</p>} />;
-  const findings = buildFindings({ market, names, text, num, day, language, nowMs: now });
+  const findings = buildFindings({ market, names, text, num, day, language, locale, nowMs: now });
   const current = findings.find((finding) => finding.key === id) || (id === 'about' ? null : findings[0]);
 
   return (
