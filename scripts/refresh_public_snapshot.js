@@ -10,11 +10,12 @@ import path from 'path';
 import { createDataClient, closeDataClient } from './lib/local_db.js';
 import { rewriteMediaUrl } from '../src/lib/media.js';
 import dotenv from 'dotenv';
+import { finishSnapshot } from './lib/finish_snapshot.js';
+import { canonicalPhotos } from './lib/photo_library.js';
 import { canonicalizePublicListings, publicListingPhotos, validatePublicListing } from '../src/lib/listing_contract.js';
 
 dotenv.config();
 
-const PHOTOS_PER_LISTING = Number(process.env.SNAPSHOT_PHOTOS_PER_LISTING || 12);
 
 let rawData = [];
 try {
@@ -142,7 +143,7 @@ function projectDirectoryMedia(listing) {
   const { imageUrl, allPhotoUrls } = publicListingPhotos(listing);
   return {
     imageUrl: deployablePhotoUrl(imageUrl),
-    allPhotoUrls: deployablePhotoUrls(allPhotoUrls).slice(0, PHOTOS_PER_LISTING),
+    allPhotoUrls: deployablePhotoUrls(allPhotoUrls),
   };
 }
 
@@ -190,15 +191,22 @@ const slimListings = publicListings.map((listing) => ({
   return Number(right.id || 0) - Number(left.id || 0);
 });
 
+// Without the photo library the snapshot still ships; copies are then told
+// apart by Telegram's photo id alone.
+const canonical = await canonicalPhotos(createDataClient(), slimListings.flatMap((listing) => listing.allPhotoUrls))
+  .catch((error) => { console.warn(`Photo library not used: ${error.message}`); return new Map(); });
+await closeDataClient();
+const { listings: shops, dropped } = finishSnapshot(slimListings, { canonical });
+
 // An empty or half-empty table means the database is wrong, not that the
 // shops closed. Keep the last good directory; the publisher reports the failure.
 const previousCount = (() => {
   try { return JSON.parse(fs.readFileSync('public/data.json', 'utf8')).length; } catch { return 0; }
 })();
-if (slimListings.length === 0 || (slimListings.length < previousCount / 2 && process.env.SNAPSHOT_ALLOW_SHRINK !== '1')) {
-  console.error(`Refusing to replace ${previousCount} listings with ${slimListings.length}. Set SNAPSHOT_ALLOW_SHRINK=1 if this is intended.`);
+if (shops.length === 0 || (shops.length < previousCount / 2 && process.env.SNAPSHOT_ALLOW_SHRINK !== '1')) {
+  console.error(`Refusing to replace ${previousCount} listings with ${shops.length}. Set SNAPSHOT_ALLOW_SHRINK=1 if this is intended.`);
   process.exit(1);
 }
 
-fs.writeFileSync('public/data.json', JSON.stringify(slimListings, null, 2));
-console.log(`Refreshed public/data.json with ${slimListings.length} canonical public listing(s).`);
+fs.writeFileSync('public/data.json', JSON.stringify(shops, null, 2));
+console.log(`Refreshed public/data.json: ${shops.length} shops, ${shops.filter((shop) => shop.geoPrecision === 'exact').length} at an exact address; ${dropped} adverts gave no phone, LINE or address`);

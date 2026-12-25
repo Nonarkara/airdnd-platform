@@ -19,6 +19,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { createDataClient, closeDataClient } from './lib/local_db.js';
 import { telegramPostKey } from './lib/telegram_post_key.js';
+import { uniquePhotos } from '../src/lib/photo_identity.js';
 import { rewriteMediaUrl } from '../src/lib/media.js';
 import dotenv from 'dotenv';
 import { formatTelLink, formatLineUrl, formatTelegramUrl, formatMapsUrl, inferCityFromLocation } from '../src/lib/normalization.js';
@@ -361,12 +362,9 @@ async function main() {
   const cards = [...groups.values()]
     .map(({ lead: m }) => {
       const photoArr = photosByPost.get(telegramPostKey(m)) || [];
-      // Dedup photos by url, sort by timestamp
-      const seen = new Set();
-      const photoUrls = photoArr
-        .filter((p) => p.url && !seen.has(p.url) && (seen.add(p.url), true))
+      const photoUrls = uniquePhotos(photoArr
         .sort((a, b) => new Date(a.ts) - new Date(b.ts))
-        .map((p) => p.url);
+        .map((p) => p.url));
       const name = extractName(m.message_text) || `Post ${m.telegram_message_id}`;
       const contacts = extractContacts(m.message_text);
       const inferredCity = inferCityFromLocation(m.message_text) || 'Bangkok';
