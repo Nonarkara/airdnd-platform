@@ -5,6 +5,7 @@ import PhotoView from '../components/PhotoView';
 import { fill } from '../text/site';
 import { useSite, useText } from '../lib/useSite';
 import { usePhoto } from '../lib/usePhoto';
+import { uniquePhotos } from '../lib/photo_identity';
 
 const GAP = 8;
 const intoView = (row) => row?.scrollIntoView({ block: 'nearest' });
@@ -41,7 +42,7 @@ export default function Photos() {
   const [page, setPage] = useState({ of: null, n: 0 });
 
   const withPhotos = useMemo(() => venues.filter((venue) => venue.photos.length).sort((a, b) => b.postedAt - a.postedAt), [venues]);
-  const total = withPhotos.reduce((sum, venue) => sum + venue.photos.length, 0);
+  const total = uniquePhotos(withPhotos.flatMap((venue) => venue.photos)).length; // branches share some
   const shop = withPhotos.find((venue) => venue.id === id);
   const tiles = shop
     ? shop.photos.map((url, index) => ({ key: url, url, index, name: shop.name || text.noName }))

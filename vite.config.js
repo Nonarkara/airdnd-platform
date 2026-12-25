@@ -2,6 +2,7 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import fs from 'fs'
 import path from 'path'
+import { PAGE_FILES } from './src/lib/routes.js'
 
 // Keep heavy local photo backups out of the production bundle while preserving active listing photos.
 function pruneHeavyPublicDirs() {
@@ -77,9 +78,26 @@ function pruneHeavyPublicDirs() {
   }
 }
 
+// See PAGE_FILES for why the addresses need files of their own.
+function pageFiles() {
+  let outDir = 'dist'
+  return {
+    name: 'page-files',
+    apply: 'build',
+    configResolved(config) { outDir = path.resolve(config.root, config.build.outDir) },
+    closeBundle() {
+      for (const page of PAGE_FILES) {
+        const file = path.join(outDir, `${page}.html`)
+        fs.mkdirSync(path.dirname(file), { recursive: true })
+        fs.copyFileSync(path.join(outDir, 'index.html'), file)
+      }
+    },
+  }
+}
+
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), pruneHeavyPublicDirs()],
+  plugins: [react(), pruneHeavyPublicDirs(), pageFiles()],
   build: {
     rollupOptions: {
       output: {

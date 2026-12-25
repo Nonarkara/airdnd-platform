@@ -9,6 +9,7 @@ import { getSafeListingGalleryUrls, isListingMediaSafe } from './lib/listings';
 import { uniquePhotos } from './lib/photo_identity';
 import { validateListingsPayload } from './lib/schema';
 import { toVenue } from './lib/venueMap';
+import { MOVED } from './lib/routes';
 
 const Photos = lazy(() => import('./pages/Photos'));
 const Findings = lazy(() => import('./pages/Findings'));
@@ -75,12 +76,6 @@ function PlacesPage(props) {
 }
 
 const NO_FILTER = { query: '', openOnly: false, area: '', here: null, listOnly: false };
-
-const MOVED = {
-  '/map': '/', '/live': '/', '/new': '/', '/public-works': '/', '/places': '/photos',
-  '/trends': '/insights', '/intel': '/insights', '/analytics': '/insights', '/analytics/media': '/insights/photos',
-  '/methodology': '/about/methodology', '/paper': '/about/paper', '/sociology': '/about/sociology', '/matching': '/about/matching', '/faq': '/about/faq',
-};
 
 function savedTheme() {
   try { return localStorage.getItem('theme') === 'dark' ? 'dark' : 'light'; } catch { return 'light'; }

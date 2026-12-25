@@ -13,3 +13,10 @@ test('a feed message and its photos share only their own channel and album', () 
   assert.notEqual(telegramPostKey(album), telegramPostKey(post));
   assert.notEqual(telegramPostKey(album), telegramPostKey({ ...album, channel_id: 'channel-b' }));
 });
+
+test('a message filed under a name joins photos filed under the channel number', () => {
+  const message = { channel_id: '@shop', channel_name: '@shop', telegram_message_id: 17 };
+  const photo = { channel_id: '1849020711', channel_name: '@shop', telegram_message_id: '17' };
+  assert.equal(telegramPostKey(message), telegramPostKey(photo));
+  assert.notEqual(telegramPostKey(message), telegramPostKey({ ...photo, channel_name: '@other' }));
+});

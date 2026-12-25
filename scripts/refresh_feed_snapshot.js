@@ -78,7 +78,7 @@ async function pullPhotosForGroups(groupIds, telegramMessageIds) {
   for (const chunk of chunks([...groupIds], 200)) {
     const { data, error } = await supabase
       .from('photo_archive')
-      .select('grouped_id,telegram_message_id,channel_id,supabase_url,drive_url,file_size_bytes,message_date')
+      .select('grouped_id,telegram_message_id,channel_id,channel_name,supabase_url,drive_url,file_size_bytes,message_date')
       .in('grouped_id', chunk);
     if (error) throw new Error(error.message);
     if (data) photos.push(...data);
@@ -87,7 +87,7 @@ async function pullPhotosForGroups(groupIds, telegramMessageIds) {
   for (const chunk of chunks([...telegramMessageIds], 200)) {
     const { data, error } = await supabase
       .from('photo_archive')
-      .select('grouped_id,telegram_message_id,channel_id,supabase_url,drive_url,file_size_bytes,message_date')
+      .select('grouped_id,telegram_message_id,channel_id,channel_name,supabase_url,drive_url,file_size_bytes,message_date')
       .in('telegram_message_id', chunk);
     if (error) throw new Error(error.message);
     if (data) photos.push(...data);
@@ -443,6 +443,8 @@ async function main() {
     return seen.sort((a, b) => new Date(b.messageDate) - new Date(a.messageDate));
   })();
 
+  // The publisher keeps the previous feed when this step fails.
+  if (!finalCards.length) throw new Error(`no card from ${messages.length} messages and ${photos.length} photos`);
   fs.writeFileSync(path.join(ROOT, 'public', 'feed.json'), JSON.stringify(finalCards, null, 0));
   writeFeedMeta({ degraded: false, source: 'channel_messages', cards: finalCards.length });
 
