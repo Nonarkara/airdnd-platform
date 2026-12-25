@@ -290,20 +290,7 @@ async function main() {
               log(`${target.label}: photo ${msg.id} failed: ${error.message}`);
             }
             if (buffer && buffer.length) {
-              const originalFilename = store.extractOriginalFilename(msg);
-              const storedFilename = store.buildStoredFilename(msg, target.label, originalFilename);
-              const localUrl = store.savePhotoLocally(buffer, storedFilename, target.label);
-              const mediaUrl = await store.uploadPhotoBuffer(buffer, storedFilename, target.label);
-              await store.archivePhotoMetadata({
-                localUrl,
-                supabaseUrl: mediaUrl,
-                storedFilename,
-                originalFilename,
-                fileSize: buffer.length,
-                photoTelegramId: msg.media?.photo?.id ? String(msg.media.photo.id) : null,
-                mediaType: msg.media?.document ? 'document' : 'photo',
-                mimeType: msg.media?.document?.mimeType || 'image/jpeg',
-              }, msg, photoChannelId(msg), target.label);
+              await store.archivePhotoMetadata(await store.filePhoto(buffer, msg, target.label), msg, photoChannelId(msg), target.label);
               gotPhotos += 1;
             }
             buffer = null;

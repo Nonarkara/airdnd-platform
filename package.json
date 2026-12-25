@@ -7,9 +7,8 @@
     "dev": "vite",
     "og:cards": "node scripts/generate_og_cards.js",
     "build": "npm run guard:no-supabase && npm run verify:snapshot -- --quiet && vite build",
-    "build:full": "npm run snapshot:refresh && npm run feed:refresh && npm run photos:stage && npm run verify:snapshot && npm run places:build && npm run og:cards && npm run media:sync && npm run build",
+    "build:full": "npm run snapshot:refresh && npm run feed:refresh && npm run photos:stage && npm run verify:snapshot && npm run og:cards && npm run media:sync && npm run build",
     "photos:stage": "node scripts/stage_snapshot_photos.js",
-    "places:build": "node scripts/build_place_photos.js",
     "lint": "eslint .",
     "preview": "vite preview",
     "scrape": "node scripts/scraper.js",
@@ -75,6 +74,8 @@
     "otop:tells": "node scripts/msh/tells.mjs"
   },
   "dependencies": {
+    "@fontsource/ibm-plex-sans-thai": "^5.3.1",
+    "@fontsource/josefin-sans": "^5.3.1",
     "@google/genai": "^1.43.0",
     "@supabase/supabase-js": "^2.108.1",
     "dotenv": "^17.3.1",
@@ -90,6 +91,7 @@
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "react-router-dom": "^7.13.2",
+    "sharp": "^0.35.4",
     "telegram": "^2.26.22",
     "zod": "^4.4.3"
   },

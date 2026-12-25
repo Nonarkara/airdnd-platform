@@ -2,6 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { createDataClient } from './lib/local_db.js';
+import { ensurePhotoLibrary, findByTelegramId, storePhoto } from './lib/photo_library.js';
 import dotenv from 'dotenv';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -182,48 +183,63 @@ export function savePhotoLocally(buffer, storedFilename, channelName) {
   return `/${relativePath}`;
 }
 
+const telegramPhotoId = (msg) => (msg?.media?.photo?.id ? String(msg.media.photo.id) : null);
+
 /**
- * Download a photo from a Telegram message, save locally + upload to Supabase.
- * Preserves original filename when available.
- * Returns { localUrl, supabaseUrl, storedFilename, originalFilename, fileSize }
+ * File one downloaded image and describe it for photo_archive. The picture is
+ * stored once in the library (scripts/lib/photo_library.js); if the library
+ * cannot be written, the old per-message copy is kept so no photo is lost.
  */
+export async function filePhoto(buffer, msg, channelName) {
+  const originalFilename = extractOriginalFilename(msg);
+  const storedFilename = buildStoredFilename(msg, channelName, originalFilename);
+  const mimeType = msg?.media?.document?.mimeType || 'image/jpeg';
+  const info = {
+    localUrl: null, supabaseUrl: null, sha256: null, storedFilename, originalFilename, mimeType,
+    fileSize: buffer.length,
+    photoTelegramId: telegramPhotoId(msg),
+    mediaType: msg?.media?.document ? 'document' : 'photo',
+  };
+  try {
+    if (!supabase) throw new Error('no database client');
+    const stored = await storePhoto(supabase, buffer, { mime: mimeType });
+    return { ...info, supabaseUrl: stored.url, sha256: stored.sha256, isNewFile: stored.isNewFile };
+  } catch (error) {
+    console.warn(`Photo library unavailable, keeping a separate copy of ${storedFilename}: ${error.message}`);
+    return {
+      ...info, isNewFile: true,
+      localUrl: savePhotoLocally(buffer, storedFilename, channelName),
+      supabaseUrl: await uploadPhotoBuffer(buffer, storedFilename, channelName),
+    };
+  }
+}
+
+/** Files the photo of a message, downloading it only if we have never seen it. */
 export async function downloadAndStorePhoto(client, msg, channelName) {
   try {
+    const known = supabase ? await findByTelegramId(supabase, telegramPhotoId(msg)).catch(() => null) : null;
+    if (known) {
+      return {
+        localUrl: null, supabaseUrl: known.url, sha256: known.sha256, isNewFile: false,
+        storedFilename: buildStoredFilename(msg, channelName, null), originalFilename: null,
+        fileSize: known.bytes, photoTelegramId: telegramPhotoId(msg), mediaType: 'photo', mimeType: 'image/jpeg',
+      };
+    }
     const buffer = await client.downloadMedia(msg, {});
     if (!buffer || buffer.length === 0) return null;
-
-    const originalFilename = extractOriginalFilename(msg);
-    const storedFilename = buildStoredFilename(msg, channelName, originalFilename);
-
-    // Save locally (always — this is the primary archive)
-    const localUrl = savePhotoLocally(buffer, storedFilename, channelName);
-
-    // Upload to Supabase storage (cloud backup)
-    const supabaseUrl = await uploadPhotoBuffer(buffer, storedFilename, channelName);
-
-    return {
-      localUrl,
-      supabaseUrl,
-      storedFilename,
-      originalFilename,
-      fileSize: buffer.length,
-      photoTelegramId: msg?.media?.photo?.id ? String(msg.media.photo.id) : null,
-      mediaType: msg?.media?.document ? 'document' : 'photo',
-      mimeType: msg?.media?.document?.mimeType || 'image/jpeg',
-    };
+    return await filePhoto(buffer, msg, channelName);
   } catch (err) {
     console.warn(`Failed to download photo from message ${msg?.id}:`, err.message);
     return null;
   }
 }
 
-/**
- * Archive photo metadata to the photo_archive table in Supabase.
- */
+/** One photo_archive row per time a photo was posted. */
 export async function archivePhotoMetadata(photoInfo, msg, channelId, channelName) {
   if (!supabase || !photoInfo) return;
 
   try {
+    if (photoInfo.sha256) await ensurePhotoLibrary(supabase);
     const { error } = await supabase.from('photo_archive').upsert({
       telegram_message_id: Number(msg?.id) || 0,
       channel_id: String(channelId),
@@ -239,16 +255,15 @@ export async function archivePhotoMetadata(photoInfo, msg, channelId, channelNam
       mime_type: photoInfo.mimeType,
       photo_telegram_id: photoInfo.photoTelegramId,
       grouped_id: msg?.groupedId ? String(msg.groupedId) : null,
+      ...(photoInfo.sha256 ? { sha256: photoInfo.sha256 } : {}),
     }, {
       onConflict: 'channel_id,telegram_message_id,stored_filename',
       ignoreDuplicates: true,
     });
-
-    if (error && !error.message?.includes('photo_archive')) {
-      console.warn(`Photo archive error: ${error.message}`);
-    }
-  } catch {
-    // Table might not exist yet — skip gracefully
+    // This used to hide every error that named the table, which is all of them.
+    if (error) console.warn(`Photo ${photoInfo.storedFilename} was stored but not recorded: ${error.message}`);
+  } catch (error) {
+    console.warn(`Photo ${photoInfo.storedFilename} was stored but not recorded: ${error.message}`);
   }
 }
 

@@ -104,11 +104,30 @@ CREATE TABLE IF NOT EXISTS photo_archive (
     grouped_id TEXT,
     linked_companion_id BIGINT REFERENCES companions(id) ON DELETE SET NULL,
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    sha256 TEXT,                    -- the file in photo_files
+    file_missing_at TIMESTAMPTZ,    -- looked for on disk and not found
     UNIQUE(channel_id, telegram_message_id, stored_filename)
 );
 
 CREATE INDEX IF NOT EXISTS idx_photo_archive_channel ON photo_archive (channel_id);
 CREATE INDEX IF NOT EXISTS idx_photo_archive_date ON photo_archive (message_date DESC);
+
+CREATE INDEX IF NOT EXISTS idx_photo_archive_sha ON photo_archive (sha256);
+CREATE INDEX IF NOT EXISTS idx_photo_archive_photo_id ON photo_archive (photo_telegram_id);
+
+-- === photo_files (each stored picture once; scripts/lib/photo_library.js) ===
+CREATE TABLE IF NOT EXISTS photo_files (
+    sha256 TEXT PRIMARY KEY,
+    storage_key TEXT NOT NULL,
+    bytes INTEGER NOT NULL,
+    width INTEGER,
+    height INTEGER,
+    fingerprint TEXT,
+    picture_id TEXT NOT NULL,       -- sha256 of the first file showing the same picture
+    mime_type TEXT,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+CREATE INDEX IF NOT EXISTS idx_photo_files_picture ON photo_files (picture_id);
 
 -- === page_views (visitor tracking) ===
 CREATE TABLE IF NOT EXISTS page_views (
