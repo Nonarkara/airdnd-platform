@@ -1,0 +1,89 @@
+/* The reading column. One set of rules for every long document. */
+.doc { font-size: 17px; position: absolute; inset: 0; overflow-y: auto; padding: 24px var(--edge) 64px; scrollbar-width: thin; }
+/* Text keeps to the measure. Beside it, the paper's own contents list stays in view. */
+.doc__page { display: grid; grid-template-columns: minmax(0, var(--measure)) minmax(0, 300px); gap: 0 72px; align-items: start; }
+.doc__contents { position: sticky; top: 24px; max-height: calc(100dvh - 120px); overflow-y: auto; scrollbar-width: thin; font-size: 13px; }
+.doc__contents button { display: block; width: 100%; text-align: left; padding: 5px 0; line-height: 1.45; color: var(--ink-soft); }
+.doc__contents button:hover { color: var(--ink); text-decoration: underline; }
+.how section { display: grid; grid-template-columns: 280px minmax(0, var(--measure)); gap: 40px; margin-top: 28px; }
+.doc .how h2 { font-size: 17px; margin: 0; line-height: 1.65; }
+.doc p, .doc li { line-height: 1.65; max-width: var(--measure); }
+.doc :lang(en) p { hyphens: manual; }
+.doc h1 { font-size: 28px; margin-bottom: 8px; }
+.doc h2 { font-size: 20px; line-height: 1.4; margin: 32px 0 8px; }
+.doc h3, .doc h4 { font-size: 15px; margin: 20px 0 4px; }
+.doc p + p, .doc ul, .doc ol, .doc blockquote { margin-top: 12px; }
+.doc ul { list-style: disc; padding-left: 20px; }
+.doc ol { list-style: decimal; padding-left: 20px; }
+.doc blockquote { margin-left: 24px; }
+.doc strong { font-weight: 600; }
+.doc a { text-decoration: underline; }
+.doc .back { text-decoration: none; }
+.doc__note, .doc .meth-author, .doc .meth-date, .doc .paper-meta, .doc .paper-byline, .doc .paper-namenote, .doc .paper-keywords { font-size: 13px; color: var(--ink-soft); }
+.doc__note { margin-bottom: 16px; max-width: var(--measure); }
+.doc .meth-num, .doc .paper-num { float: left; margin-right: 10px; font-size: 20px; line-height: 1.4; font-weight: 400; color: var(--ink-soft); }
+.doc section > .meth-num, .doc section > .paper-num { margin-top: 0; }
+.doc section:has(> .meth-num), .doc section:has(> .paper-num) { margin-top: 32px; }
+.doc .meth-num + h2, .doc .paper-num + h2 { margin-top: 0; }
+.doc .paper-quote, .doc .meth-quote, .doc .soc-quote { margin: 16px 0 16px 24px; }
+.doc .paper-coda { margin-top: 16px; font-weight: 600; }
+
+/* figures, tables and diagrams */
+.doc .paper-fig, .doc .soc-chart-wrap, .doc .paper-live-case { margin: 24px 0; }
+.doc .paper-fig-cap, .doc .soc-chart-label, .doc .paper-live-case-kicker { font-weight: 600; margin: 16px 0 8px; }
+.doc .paper-fig-note, .doc .soc-note, .doc .paper-plate-cap, .doc .paper-refs, .doc .paper-live-case-source, .doc .paper-live-case-date { font-size: 13px; color: var(--ink-soft); }
+.doc .paper-live-case { background: var(--tint); padding: 12px 16px; }
+.doc .paper-live-case-headline { font-weight: 600; }
+.doc table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 13px; }
+.doc th { text-align: left; font-weight: 600; padding: 4px 16px 6px 0; }
+.doc td { padding: 5px 16px 5px 0; vertical-align: top; }
+.doc .meth-diagram, .doc .paper-diagram-scroll, .doc .paper-hourfig { overflow-x: auto; margin: 16px 0; }
+.doc svg { display: block; width: 100%; height: auto; }
+.doc .meth-diagram svg { min-width: 760px; }
+.doc .paper-diagram-scroll svg { min-width: 600px; }
+.doc .meth-row, .doc .soc-lex-row { display: flex; flex-wrap: wrap; gap: 2px 12px; padding: 3px 0; }
+.doc .meth-row > :first-child { min-width: 180px; font-weight: 600; }
+.doc .paper-bar-row, .doc .soc-bar-row { display: grid; grid-template-columns: 210px 1fr 72px; align-items: center; gap: 12px; padding: 3px 0; font-size: 13px; }
+.doc .paper-bar-track, .doc .soc-bar-track { display: block; height: 14px; }
+.doc .paper-bar-fill, .doc .soc-bar-fill { display: block; height: 100%; background: var(--shut); }
+.doc .paper-bar-fill.accent, .doc .soc-bar-fill.accent, .doc .soc-bar-fill.en { background: var(--press); }
+.doc .soc-day-bars { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; font-size: 13px; }
+.doc .soc-day-track { height: 72px; display: flex; align-items: flex-end; }
+.doc .soc-day-fill { display: block; width: 100%; background: var(--shut); }
+.doc .soc-day-fill.peak { background: var(--press); }
+.doc .soc-day-name, .doc .soc-day-count { display: block; }
+.doc .soc-legend { display: flex; gap: 16px; font-size: 13px; }
+.doc .soc-legend-item { display: flex; align-items: center; gap: 6px; }
+.doc .soc-legend-dot { width: 10px; height: 10px; background: var(--shut); }
+.doc .soc-legend-dot.accent { background: var(--press); }
+.doc .meth-principles > *, .doc .meth-resources > * { margin-top: 12px; }
+.doc .meth-resources > a, .doc .meth-resources > * > * { display: block; }
+.doc .soc-tag { display: inline-block; margin-right: 12px; }
+.doc .paper-stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px 24px; margin: 16px 0; }
+.doc .paper-stat-val { display: block; font-size: 20px; font-weight: 700; }
+.doc .paper-stat-label { font-size: 13px; color: var(--ink-soft); }
+.doc .paper-plates { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin: 16px 0; }
+.doc .paper-plate-frame { position: relative; overflow: hidden; }
+.doc .paper-plate-img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; filter: blur(14px) grayscale(1); }
+.doc .paper-plate-missing { filter: none; background: var(--tint); display: grid; place-items: center; }
+.doc .paper-plate-stamp { position: absolute; left: 0; bottom: 0; background: #0e1e3c; color: #fff; font-size: 12px; padding: 2px 8px; }
+.doc .paper-plate-n { font-weight: 600; margin-right: 6px; }
+.doc .paper-tabs { display: flex; flex-wrap: wrap; gap: 4px; margin: 24px 0 8px; }
+.doc .paper-tab-btn { min-height: 44px; padding: 0 12px; background: var(--tint); font-size: 13px; }
+.doc .paper-tab-btn.is-active { background: var(--press); color: var(--on-press); }
+.doc .paper-tab-panel { display: none; }
+.doc .paper-tab-panel.is-active { display: block; }
+@media (max-width: 1240px) {
+  .doc__page { grid-template-columns: minmax(0, var(--measure)); }
+  .doc__contents { display: none; }
+  .how section { grid-template-columns: 168px minmax(0, var(--measure)); gap: 24px; }
+}
+@media (max-width: 900px) {
+  .doc { font-size: 15px; padding-top: 0; }
+  .doc h1 { font-size: 22px; }
+  .how section { grid-template-columns: minmax(0, 1fr); gap: 2px; margin-top: 16px; }
+  .doc .how h2 { font-size: 15px; }
+  .desk--index .doc { padding-top: 16px; }
+  .doc .paper-bar-row, .doc .soc-bar-row { grid-template-columns: 128px 1fr 56px; }
+  .doc .paper-stats-row { grid-template-columns: repeat(2, 1fr); }
+}

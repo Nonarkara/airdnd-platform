@@ -1,0 +1,12 @@
+/* Names the admin screens still use. The public pages use only the tokens in index.css. */
+:root {
+  --bg: var(--ground); --bg-2: var(--stage); --surface: var(--ground); --surface-2: var(--tint); --surface-3: var(--tint);
+  --line: var(--tint); --line-2: var(--shut); --ink-2: var(--ink-soft); --ink-3: var(--ink-soft); --ink-4: var(--ink-soft);
+  --mango: var(--amber); --accent-ink: var(--ink); --fs-xs: 13px; --gutter: var(--edge);
+  --s2: 8px; --s3: 12px; --s4: 16px;
+  --font-display: var(--face); --font-text: var(--face); --font-mono: var(--face);
+  --color-bg: var(--ground); --color-surface: var(--ground); --color-line: var(--tint); --color-line-soft: var(--tint); --color-line-hot: var(--ink);
+  --color-cream: var(--ink); --color-cream-soft: var(--ink-soft); --color-cream-muted: var(--ink-soft);
+  --color-red: #a51931; --color-red-soft: rgb(165 25 49 / .1); --transition-fast: 120ms;
+}
+:root { --navy: #0e1e3c; --sky: var(--shut); --color-action: var(--press); --color-data: var(--shut); --meth-ink-2: var(--ink-soft); --font-sans: var(--face); }

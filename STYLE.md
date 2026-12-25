@@ -1,46 +1,33 @@
 # STYLE.md: deliberate choices. Do not strip.
 
-Owner: <name>. Last checked: <YYYY-MM-DD>.
+Owner: Dr Non Arkaraprasertkul. Written 2026-12-25 with the redesign; the owner has not yet confirmed each line.
 
-Everything here was chosen on purpose. Agents and reviewers read this before any design review, never remove or "fix" what it lists, and ask the owner if a choice seems to cause a real problem (contrast, legibility, a broken layout). This file beats every generic rule, including Non-Slop's.
+This file beats every generic rule, including Non-Slop's. Ask the owner if a choice seems to cause a real problem.
+
+## Frame
+- 48 px navy bar, 384 px rail, stage. Phones stack them, with the navigation at the bottom.
+- The page never scrolls. A list, a table or a paper scrolls inside its own pane.
+- Two vertical lines run the full height: the window margin (24 px) and the stage edge. Everything starts on one of them.
 
 ## Type
-- Display: <face>, <why>.
-- Body: <face>. Thai: <non-looped face>. Chinese: <face>.
-- <third family, if any, and its job, e.g. "JetBrains Mono for numbers">
+- IBM Plex Sans Thai for everything: one non-looped family for Thai and Latin. Tabular figures.
+- Josefin Sans for the wordmark only.
+- Sizes: 12, 13, 15, 17, 20, 22, 28.
+- Running text is 50 to 70 characters a line (`--measure`, in em). Nothing over 75.
 
 ## Colour
-- Ground <#hex> (<name>), ink <#hex>, accent <#hex> for <its one job>.
-- <more colours, each with a job, or why there are many>
+- Ground #fff, stage #eceff4, ink and bar #0e1e3c.
+- Amber #f59e0b means open now, and marks the chosen pin.
+- Dark colours swap the tokens and nothing else.
 
 ## Devices
-- <e.g. "Em dashes and semicolons in prose: the author's voice.">
-- <e.g. "Ornament ❦ between essay sections.">
-- <e.g. "Emoji in personal posts and playful lists; never as UI icons.">
-
-## Layout
-- <e.g. "Single 62ch reading column with wide blank margins on essays. The empty space is the point.">
+- No ruled lines between rows, no cards, no shadows, no gradients. Only pins and dots are round.
+- Unit charts: one square is one business, or a stated number of photos.
+- Bar charts start at zero. Every figure states what it rests on.
 
 ## Voice
-- EN: <register>. TH: <register>. ZH: <register, Simplified>.
+- EN: plain and short. TH: polite, everyday. ZH: Simplified, neutral.
+- The papers keep their author's voice, dashes included.
 
 ## Protected voice
-<!-- Machine-readable: the scanner does not flag these. Historical lines, quotations,
-     unusual metaphors, and the story of this project. One per line.
-     A phrase under ## Allow is protected the same way.
-     - phrase "exact sentence or fragment": why it stays
-     - marker "distinctive fragment": why it marks this voice -->
-<!-- - phrase "the water came up the soi at four": opening of the field note -->
-<!-- - marker "Sanzo Wada": this page is about his colour book -->
-
 ## Allow
-<!-- Machine-readable: the scanner reports these as ALLOWED. One per line: kind, target, reason.
-     Rule ids: `node .non-slop/bin/non-slop.mjs rules`. Access rules can't be allowed away.
-     A ## Signature section in AGENTS.md is read too, even while these lines stay commented out.
-     Style.md in any case, and a STYLE.md in a subfolder, count. -->
-<!-- - rule void: essay pages are a reading column with deliberate margins -->
-<!-- - rule cream-terracotta: warm paper and brick red are the house colours -->
-<!-- - rule emoji-icons in src/kids/**: playful register for children -->
-<!-- - font "Source Serif 4": display face, chosen -->
-<!-- - colour #fbf7ef: warm paper ground -->
-<!-- - phrase "unlock a vibrant world of colour": the poster line, kept on purpose -->

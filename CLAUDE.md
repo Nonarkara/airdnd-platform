@@ -51,55 +51,39 @@ deposit; every figure carries its count and dates; no worker names, ever.
 
 | File | Purpose |
 |------|---------|
-| `scripts/telegram_scraper.js` | Main data pipeline — polls Telegram, extracts, enriches, archives |
-| `scripts/listing_pipeline.js` | Normalization, dedup (phone + name + fuzzy), quality gate, sweeper, Supabase insert |
-| `scripts/photo_storage.js` | Photo download, structured local storage, Supabase Storage upload, metadata archive |
-| `scripts/notify.js` | Push new listings to owner's Telegram |
-| `scripts/google_export.js` | Upload photos to Drive, append rows to Sheets (uses OAuth token.json) |
-| `scripts/daemon.sh` | Persistent process manager with log rotation and exponential backoff |
-| `scripts/userbot.js` | Interactive Telegram session auth (handles AUTH_KEY_DUPLICATED) |
-| `scripts/google_reauth.js` | Google OAuth re-auth flow (opens browser, catches redirect) |
-| `scripts/google_apps_script.js` | Google Apps Script for the BI Dashboard sheet (runs hourly in Google) |
-| `src/App.jsx` | Main frontend — routes, data loading, real-time subscription |
-| `src/lib/listings.js` | Frontend normalization — city extraction, tag validation, field passthrough |
-| `src/lib/tracker.js` | Page view tracking (probes table, disables if missing) |
-| `scripts/publish_snapshot.sh` | Publisher: refresh, statistics, build, deploy, verify |
-| `scripts/build_market_stats.js` | Reads Postgres, writes `public/data/market.json` (`src/lib/market_stats.js` computes) |
-| `src/components/ListingCard.jsx` / `ListingModal.jsx` | Listing row and detail |
-| `src/components/VenueMap.jsx` | The map page: one list, one set of pins, layers off by default |
-| `src/components/Insights.jsx` | Findings (`/insights`; `/analytics` redirects here). Words in `insightsText.js` |
-| `src/components/Methodology.jsx` | Research paper page (/methodology) |
+| `scripts/telegram_scraper.js` | Main data pipeline: polls Telegram, extracts, enriches, archives |
+| `scripts/listing_pipeline.js` | Normalization, dedup, quality gate |
+| `scripts/lib/photo_library.js` | One file per picture, named by its SHA-256. `photo_files` table, near-duplicate grouping |
+| `scripts/build_photo_library.js` | Files the photos already on disk, a minute at a time. Never deletes an original |
+| `scripts/resolve_map_links.js` | Opens each shop's own Google Maps link for its address, phone and point |
+| `src/lib/shops.js` | Turns adverts into shops: one door, one phone, one shop |
+| `scripts/publish_snapshot.sh` | Publisher: refresh, statistics, build, deploy, verify the live build is ours |
+| `scripts/update_intake.sh` | Brings the intake clone up to main and restarts it |
+| `scripts/build_market_stats.js` | Writes `public/data/market.json` (`src/lib/market_stats.js` computes) |
+| `src/App.jsx` | Loads `data.json` and `market.json` once, routes, theme |
+| `src/components/Shell.jsx` / `Desk.jsx` | The one frame every page uses |
+| `src/pages/` | `Places` (map), `Photos`, `Findings`, `Health`, `About` |
+| `src/papers/` | The long papers, English only, styled by `src/styles/doc.css` |
+| `src/text/` | Every word on screen in English, Thai and Chinese |
 
 ---
 
-## Design Philosophy (for this project)
+## Design (December 2026)
 
-### Current Aesthetic: Dieter Rams — "Less But Better"
+`STYLE.md` holds the chosen style and wins over any general rule. In short:
 
-The design evolved through several phases: 1964 Olympics → Coen Brothers → Tesla → Dieter Rams. The current and final direction is radical reduction:
-
-- **Zero border-radius** on any non-circular element. Sharp edges communicate precision.
-- **Zero gradients** as chrome decoration. Flat colors only. (Allowed: dark-to-transparent photo veil for text legibility on themed hero banners.)
-- **Zero box-shadows** (except modal overlay which needs functional depth).
-- **Lines only where they divide, direct, or communicate**. No decorative borders.
-- **Typography and whitespace create hierarchy**, not boxes or backgrounds.
-- **Color for meaning only**: one amber accent `#f59e0b`. Banner-derived teal/lotus may tint hero panels only — never a second UI accent.
-- **ONE brand wordmark per viewport.** The sticky header must never repeat `sabai·sabai` when the hero already carries it. Stacked duplicate logos read amateur. Brand lives in the hero (`PageBanner` / `HeroSection`); header is nav + status only. See `tasks/lessons.md` · 2026-08-03.
-
-### Typography
-
-- Display: **Josefin Sans** + IBM Plex Sans Thai (non-looped)
-- Body: Helvetica Neue / system + IBM Plex Sans Thai
-- Mono: **JetBrains Mono** for instrument numerals
-- The Thai script mixed with the instrument-panel layout creates unexpected beauty
-
-### The Singular Design Move
-
-Horizontal data rows instead of photo cards. Each listing is a single scannable line — like a flight departure board, not Airbnb. This is the thing a Red Dot judge would remember. "This is intelligence, not a catalog."
-
-### Themed hero banners
-
-Key pages (directory, health, insights, analytics, methodology) use handcrafted collage banners under `public/heroes/`. Type sits on a **translucent panel** (`PageBanner`) — never slap bare text on busy art.
+- **One frame.** 48 px bar, 384 px rail, stage. Both panes fill the window and
+  the page itself never scrolls. The bar, rail and stage share two vertical lines.
+- **The rail is an index, the stage is the evidence**: a map, a sheet of photos,
+  one chart, one table or one paper.
+- **No ruled lines, cards, shadows, gradients or rounded boxes.** Space and the
+  change of ground separate things.
+- **50 to 70 characters a line** (`--measure`). Space left beside text gets a
+  second column, a chart or a contents list, never a longer line.
+- **Amber means open now.** Navy means selected, or press this.
+- **A pin is a door.** The map shows the point the shop's own Google Maps link
+  opens, a circle where only the area is known, and nothing otherwise.
+- `test/anti_slop.test.js` guards these.
 
 ---
 

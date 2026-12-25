@@ -300,3 +300,9 @@ Read at the start of every session. The same mistake never happens twice.
 - **What went wrong:** the site moved to local Postgres in October, but four statistics scripts still read Supabase or Firestore and nothing ran them. The pages showed May, September and October figures side by side.
 - **Correct behaviour:** the publisher runs the statistics and each file carries its own date. When a data source is retired, grep every script for its client before calling it done.
 
+## 2026-12-25 · A release is live when the live site serves it
+- I reported a release as live twice. It never was: another build had been deployed over it from a second copy of the repo. Merging is not evidence. Fetch the live page and compare its bundle (`scripts/verify_live_build.js`).
+- Work that is deployed but not pushed is lost at the next publish. Push first.
+- "Address known" was 9 of 79 because the parser read the advert's words. The answer was in the link each advert already carried.
+- Line length is a measured thing. Count the characters on rendered lines; a `ch` width in CSS is not a character count (a `ch` in Plex is about 1.2 letters).
+- A part-year is not a year. Never headline a figure from the year the data was fetched in.

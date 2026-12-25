@@ -5,7 +5,7 @@ import reactRefresh from 'eslint-plugin-react-refresh'
 import { defineConfig, globalIgnores } from 'eslint/config'
 
 export default defineConfig([
-  globalIgnores([".non-slop/", 'dist', '.wrangler', 'otop-app']),
+  globalIgnores([".non-slop/", 'dist', 'dist-otop', '.wrangler', 'otop-app']),
   {
     files: ['scripts/google_apps_script.js'],
     languageOptions: {

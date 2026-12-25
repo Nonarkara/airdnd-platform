@@ -58,6 +58,7 @@ function normalizeProvinceName(name) {
     ภูเก็ต: 'Phuket',
     พัทยา: 'Chonburi',
     Pattaya: 'Chonburi',
+    'Chon Buri': 'Chonburi',
     ร้อยเอ็ด: 'Roi Et',
   };
   return aliases[raw] || raw;

@@ -1,30 +1,29 @@
 import L from 'leaflet';
-import { TRANSIT_STATIONS } from './geo';
 import { buildHealthMatrix, loadFormalization, loadProvinceHiv } from './health';
 
 // Basemaps and optional layers for the map page. None of them needs a key.
 
 const ESRI = 'https://server.arcgisonline.com/ArcGIS/rest/services';
-const ESRI_CREDIT = '&copy; <a href="https://www.esri.com/">Esri</a>, HERE, Garmin, <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';
+const ESRI_CREDIT = 'Map &copy; <a href="https://www.esri.com/">Esri</a>, HERE, Garmin, OpenStreetMap';
 const OSM_CREDIT = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';
 
-/** Adds the ground and returns its cleanup. Falls back to OpenStreetMap if Esri stops answering. */
+const esri = (service, options) => L.tileLayer(`${ESRI}/${service}/MapServer/tile/{z}/{y}/{x}`, { attribution: ESRI_CREDIT, maxZoom: 19, ...options });
+// OpenStreetMap: every soi, with its name in Thai, which is what finding a door takes.
+const streets = () => [L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: OSM_CREDIT, maxZoom: 19, className: 'street' })];
+const spare = () => [esri('World_Street_Map', { className: 'street' })];
+const night = () => [esri('Canvas/World_Dark_Gray_Base', { maxNativeZoom: 16 }), esri('Canvas/World_Dark_Gray_Reference', { maxNativeZoom: 16 })];
+const aerial = () => [esri('World_Imagery', { attribution: 'Imagery &copy; Esri, Maxar, Earthstar Geographics' }), esri('Reference/World_Transportation', { attribution: '' })];
+
+/** Adds the ground and returns its cleanup. If a tile server stops answering, another takes over. */
 export function addBasemap(map, { dark, satellite }) {
-  const canvas = `Canvas/World_${dark ? 'Dark' : 'Light'}_Gray`;
-  const options = { maxNativeZoom: 16, maxZoom: 19 };
-  const layers = satellite
-    ? [L.tileLayer(`${ESRI}/World_Imagery/MapServer/tile/{z}/{y}/{x}`, { attribution: 'Imagery &copy; Esri, Maxar, Earthstar Geographics', maxZoom: 19 })]
-    : [
-      L.tileLayer(`${ESRI}/${canvas}_Base/MapServer/tile/{z}/{y}/{x}`, { ...options, attribution: ESRI_CREDIT }),
-      L.tileLayer(`${ESRI}/${canvas}_Reference/MapServer/tile/{z}/{y}/{x}`, options),
-    ];
-  let group = L.layerGroup(layers).addTo(map);
+  const first = satellite ? aerial() : dark ? night() : streets();
+  let group = L.layerGroup(first).addTo(map);
   let failures = 0;
-  layers[0].on('tileerror', () => {
+  first[0].on('tileerror', () => {
     failures += 1;
     if (failures !== 6) return;
     group.remove();
-    group = L.layerGroup([L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: OSM_CREDIT, maxZoom: 19 })]).addTo(map);
+    group = L.layerGroup(satellite || dark ? streets() : spare()).addTo(map);
   });
   return () => group.remove();
 }
@@ -46,7 +45,7 @@ async function loadLongdo() {
   const { pois } = await response.json();
   // 1,480 points draw on one canvas; as separate elements they stall a phone.
   const renderer = L.canvas();
-  const ink = getComputedStyle(document.documentElement).getPropertyValue('--ink-3').trim();
+  const ink = getComputedStyle(document.documentElement).getPropertyValue('--shut').trim();
   return L.layerGroup(pois.map((poi) => L.circleMarker([poi.latitude, poi.longitude], {
     renderer, radius: 3, weight: 0, fillColor: ink, fillOpacity: 0.7,
   }).bindPopup(`<strong>${escapeHtml(poi.nameTh || poi.name)}</strong><br>${escapeHtml(poi.addressTh || poi.location || '')}`
@@ -68,7 +67,6 @@ const rainDate = () => new Date(Date.now() - 3 * 86_400_000).toISOString().slice
 
 export const OVERLAYS = [
   { id: 'longdo', load: loadLongdo },
-  { id: 'transit', load: async () => L.layerGroup(TRANSIT_STATIONS.map((s) => dot(s.coords, 'vtransit', escapeHtml(s.name)))) },
   {
     id: 'air',
     load: async ({ onError }) => tiles('https://tiles.aqicn.org/tiles/usepa-aqi/{z}/{x}/{y}.png?token=demo', {

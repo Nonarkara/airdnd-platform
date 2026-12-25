@@ -1,5 +1,4 @@
 import { Component } from 'react';
-import './ErrorBoundary.css';
 
 export class ErrorBoundary extends Component {
   constructor(props) {
@@ -21,21 +20,10 @@ export class ErrorBoundary extends Component {
         return this.props.fallback;
       }
       return (
-        <div className="an-error-boundary">
-          <div className="an-error-boundary-content">
-            <h3>Component Error</h3>
-            <p>We encountered an issue rendering this section.</p>
-            {this.state.error && (
-              <pre className="an-error-details">{this.state.error.message}</pre>
-            )}
-            <button
-              className="an-refresh-btn"
-              onClick={() => this.setState({ hasError: false, error: null })}
-            >
-              Try Again
-            </button>
-          </div>
-        </div>
+        <main className="wait">
+          <p>This page stopped working.</p>
+          <button type="button" className="link" onClick={() => window.location.reload()}>Reload</button>
+        </main>
       );
     }
 
