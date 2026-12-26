@@ -1,4 +1,4 @@
-import { useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { Fragment, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useMatch, useNavigate } from 'react-router-dom';
 import Desk from '../components/Desk';
 import PhotoView from '../components/PhotoView';
@@ -10,21 +10,19 @@ import { usePhoto } from '../lib/usePhoto';
 import { phonesOf } from '../lib/shops';
 import { distanceKm } from '../lib/mapAvailability';
 
-const STALE_MS = 60 * 86_400_000;
 /** Where the advert says the shop is, when that is more than the name of the city. */
 const hintOf = (listing) => (/^(?:[\w\s.]+, )?(?:Thailand|Bangkok|Nonthaburi)$/i.test(listing.location || '') && !/\d/.test(listing.location) ? null : listing.location || null);
 const nice = (phone) => phone.replace(/^(0\d)(\d{3})(\d{4})$/, '$1 $2 $3').replace(/^(\d{3})(\d{3})(\d{4})$/, '$1 $2 $3');
 
 function Row({ venue }) {
   const { text, num, ago } = useText();
-  const { now } = useSite();
   const where = venue.distance != null ? `${venue.distance < 10 ? venue.distance.toFixed(1) : num(Math.round(venue.distance))} km` : null;
   return (
     <li>
       <Link className="row" to={`/place/${venue.id}`} data-shop={venue.id}>
         <span className={`dot dot--${venue.hours.state}`} aria-hidden="true" />
         <b>{venue.name || text.noName}</b>
-        <span className="row__meta">{[where, hoursText(venue.hours, text), now - venue.postedAt > STALE_MS && fill(text.lastAdvert, { when: ago(venue.postedAt) }), venue.place ? venue.area : `${venue.province}, ${text.noAddress}`].filter(Boolean).join(' · ')}</span>
+        <span className="row__meta">{[where, !venue.quiet && hoursText(venue.hours, text), venue.quiet && fill(text.lastAdvert, { when: ago(venue.postedAt) }), venue.place ? venue.area : `${venue.province}, ${text.noAddress}`].filter(Boolean).join(' · ')}</span>
       </Link>
     </li>
   );
@@ -42,7 +40,8 @@ function Shop({ venue, market, onPhoto, photo, heading }) {
     : listing.mapsUrl || null;
   const latest = listing.postedAt || listing.updatedAt;
   const facts = [
-    [text.hours, `${hoursText(venue.hours, text)}${listing.hours && venue.hours.state !== 'unknown' && !venue.hours.allDay ? ` (${listing.hours.replace(/\s*น\.?$/, '')})` : ''}`],
+    [text.hours, venue.quiet ? listing.hours || text.noHours
+      : `${hoursText(venue.hours, text)}${listing.hours && venue.hours.state !== 'unknown' && !venue.hours.allDay ? ` (${listing.hours.replace(/\s*น\.?$/, '')})` : ''}`],
     [text.address, address || (!venue.place && hintOf(listing)) || venue.area || null],
     [text.phone, phones.map(nice).join(', ') || null],
     [text.price, listing.priceValue ? `฿${listing.priceValue}` : text.askPrice],
@@ -56,6 +55,7 @@ function Shop({ venue, market, onPhoto, photo, heading }) {
       <Link className="back" to="/">{text.back}</Link>
       <h1 ref={heading} tabIndex={-1}>{venue.name || text.noName}</h1>
       {listing.nameEn && <p className="shop__alt">{listing.nameEn}</p>}
+      {venue.quiet && <p className="note">{text.quietNote}</p>}
       <p className="shop__acts">
         {phones[0] && <a className="act act--first" href={`tel:${phones[0]}`}>{text.call}</a>}
         {listing.lineUrl && <a className="act" href={listing.lineUrl} target="_blank" rel="noreferrer nofollow">{text.line}</a>}
@@ -86,7 +86,8 @@ export default function Places({ theme, find, setFind }) {
   const { state } = useLocation();
   const navigate = useNavigate();
   const [denied, setDenied] = useState(false);
-  const { query, openOnly, area, here, listOnly } = find;
+  const [finding, setFinding] = useState(false);
+  const { query, openOnly, area, here, asked, listOnly } = find;
   const change = (part) => { setDenied(false); setFind((now) => ({ ...now, ...part })); };
 
   const areas = useMemo(() => areaOptions(venues), [venues]);
@@ -97,7 +98,8 @@ export default function Places({ theme, find, setFind }) {
   const selected = id ? venues.find((venue) => venue.id === id || venue.listing.aliasIds?.some((alias) => String(alias) === id)) : null;
   const filtered = openOnly || area || query;
   const pinned = shown.filter((venue) => venue.place).length;
-  const nearest = here ? shown.find((venue) => venue.distance != null) : null;
+  const nearest = here ? shown.reduce((best, venue) => (venue.distance != null && !(best?.distance <= venue.distance) ? venue : best), null) : null;
+  const quiet = shown.filter((venue) => venue.quiet).length;
   const [photo, openPhoto] = usePhoto(selected?.photos.length || 0);
 
   // Opening a shop moves the reader to its name; coming back, to the row they left.
@@ -123,13 +125,15 @@ export default function Places({ theme, find, setFind }) {
     row?.scrollIntoView({ block: 'nearest' });
   }, [shopId, loaded]);
 
+  // Asking again, after the map has been moved, brings it back to the reader.
   const locate = () => {
-    if (here) { change({ here: null }); return; }
     setDenied(false);
+    if (id) navigate('/');
     if (!navigator.geolocation) { setDenied(true); return; }
+    setFinding(true);
     navigator.geolocation.getCurrentPosition(
-      ({ coords }) => change({ here: [coords.latitude, coords.longitude] }),
-      () => setDenied(true), { timeout: 10_000 },
+      ({ coords }) => { setFinding(false); change({ here: [coords.latitude, coords.longitude], asked: Date.now() }); },
+      () => { setFinding(false); setDenied(true); }, { enableHighAccuracy: true, maximumAge: 60_000, timeout: 10_000 },
     );
   };
   const reset = () => { change({ query: '', openOnly: false, area: '' }); search.current?.focus(); };
@@ -148,7 +152,7 @@ export default function Places({ theme, find, setFind }) {
         <input ref={search} type="search" value={query} onChange={(event) => change({ query: event.target.value })} placeholder={text.search} aria-label={text.search} />
         <div className="find__more">
           <button type="button" aria-pressed={openOnly} onClick={() => change({ openOnly: !openOnly })}>{text.openNow}</button>
-          <button type="button" aria-pressed={Boolean(here)} onClick={locate}>{text.nearMe}</button>
+          {listOnly && <button type="button" aria-pressed={Boolean(here)} aria-busy={finding} disabled={finding} onClick={locate}>{finding ? text.finding : text.nearMe}</button>}
           <select value={area} onChange={(event) => change({ area: event.target.value })} aria-label={text.allAreas}>
             <option value="">{text.allAreas}</option>
             {areas.map(({ province, count, districts }) => [
@@ -158,6 +162,7 @@ export default function Places({ theme, find, setFind }) {
           </select>
         </div>
       </form>
+      {here && <p className="note note--pad">{text.nearOn} <button type="button" className="link" onClick={() => change({ here: null })}>{text.nearStop}</button></p>}
       {notes.map((note) => <p key={note} className="note note--pad" role="status">{note}</p>)}
       {error ? <p className="note note--pad" role="alert">{text.failed} <button type="button" className="link" onClick={() => window.location.reload()}>{text.reload}</button></p>
         : !loaded ? <p className="note note--pad">{text.loading}</p> : (
@@ -171,7 +176,12 @@ export default function Places({ theme, find, setFind }) {
           </div>
         )}
       {shown.length > 0
-        ? <ul className="list" ref={list} onScroll={(event) => { scrolled.current = event.currentTarget.scrollTop; }}>{shown.map((venue) => <Row key={venue.id} venue={venue} />)}</ul>
+        ? <ul className="list" ref={list} onScroll={(event) => { scrolled.current = event.currentTarget.scrollTop; }}>{shown.map((venue, i) => (
+          <Fragment key={venue.id}>
+            {venue.quiet && !shown[i - 1]?.quiet && <li className="list__head">{fill(text.quietHead, { n: num(quiet) })}</li>}
+            <Row venue={venue} />
+          </Fragment>
+        ))}</ul>
         : loaded && !error && <p className="note note--pad">{text.none} <button type="button" className="link" onClick={reset}>{text.reset}</button></p>}
     </>
   );
@@ -179,7 +189,7 @@ export default function Places({ theme, find, setFind }) {
   return (
     <Desk label={selected ? selected.name || text.noName : fill(text.shops, { n: shown.length })} listOnly={listOnly && !selected}
       rail={selected ? <Shop key={selected.id} venue={selected} market={market} photo={photo} onPhoto={openPhoto} heading={heading} /> : index}>
-      <PlaceMap venues={shown} selected={selected} here={here} theme={theme} onSelect={(shop) => navigate(shop ? `/place/${shop}` : '/')} />
+      <PlaceMap venues={shown} selected={selected} here={here} asked={asked} finding={finding} onLocate={locate} theme={theme} onSelect={(shop) => navigate(shop ? `/place/${shop}` : '/')} />
       {selected && photo != null && <PhotoView key={selected.id} venue={selected} index={photo} onIndex={openPhoto} onClose={() => openPhoto(null)} />}
     </Desk>
   );

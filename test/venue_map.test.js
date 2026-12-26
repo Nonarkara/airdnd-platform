@@ -47,3 +47,14 @@ test('a heading is not a name; the shop behind it is found or left blank', () =>
   assert.equal(shopName({ name: 'Unnamed venue', description: '' }), null);
   assert.equal(shopName({ name: 'Tanyaluck Spa' }), 'Tanyaluck Spa');
 });
+
+test('a shop silent for over 60 days is listed last and never shown as open', () => {
+  const day = 86_400_000;
+  const at = (id, age, extra = {}) => toVenue(listing({ id, hours: '24 ชม.', postedAt: new Date(NOW - age * day).toISOString(), updatedAt: null, ...extra }), { now: NOW, from: [13.8, 100.3] });
+  const fresh = at('fresh', 59, { latitude: 14.6, longitude: 100.9 });
+  const silent = at('silent', 61);
+  assert.equal(fresh.hours.state, 'open');
+  assert.equal(silent.hours.state, 'quiet');
+  assert.deepEqual(sortVenues([silent, fresh]).map((venue) => venue.id), ['fresh', 'silent']);
+});
+

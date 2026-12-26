@@ -57,6 +57,9 @@ export function toVenue(listing, { now = Date.now(), language = 'en', from = nul
   const place = placeOf(listing);
   const province = unit(listing, 'province', language) || listing.city || null;
   const district = unit(listing, 'district', language);
+  const hours = hoursNow(listing.hours, now);
+  const postedAt = Date.parse(listing.postedAt || listing.updatedAt || '') || 0;
+  const quiet = postedAt > 0 && now - postedAt > QUIET_MS; // no date is not silence
   return {
     id: String(listing.id),
     listing,
@@ -65,8 +68,9 @@ export function toVenue(listing, { now = Date.now(), language = 'en', from = nul
     province,
     district,
     area: [district, province].filter(Boolean).join(', '),
-    hours: hoursNow(listing.hours, now),
-    postedAt: Date.parse(listing.postedAt || listing.updatedAt || '') || 0,
+    hours: quiet && hours.state !== 'unknown' ? { ...hours, state: 'quiet' } : hours,
+    postedAt,
+    quiet,
     distance: from && place ? distanceKm(from, place.coords) : null,
   };
 }
@@ -92,11 +96,14 @@ export function matchesSearch(venue, query) {
 /** Beyond this a shop is not "near". */
 export const NEAR_KM = 50;
 
-const RANK = { open: 0, unknown: 1, closed: 2 };
+const RANK = { open: 0, unknown: 1, closed: 2, quiet: 1 };
+/** A shop silent this long may have closed: it is listed last and never shown as open. */
+export const QUIET_MS = 60 * 86_400_000;
 
-/** Nearest first once we know where the reader is; otherwise open, then recent. */
+/** Recent adverts before quiet shops. Then nearest first if we know where the reader is, else open, then recent. */
 export function sortVenues(venues) {
   return [...venues].sort((a, b) => {
+    if (a.quiet !== b.quiet) return a.quiet ? 1 : -1;
     if (a.distance != null || b.distance != null) return (a.distance ?? Infinity) - (b.distance ?? Infinity);
     return RANK[a.hours.state] - RANK[b.hours.state] || b.postedAt - a.postedAt;
   });

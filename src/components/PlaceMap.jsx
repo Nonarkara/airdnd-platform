@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { OVERLAYS, addBasemap } from '../lib/mapLayers';
@@ -21,7 +22,7 @@ function boundsOf(venues) {
   return use.length ? L.latLngBounds(use) : null;
 }
 
-export default function PlaceMap({ venues, selected, here, theme, onSelect }) {
+export default function PlaceMap({ venues, selected, here, asked, finding, onLocate, theme, onSelect }) {
   const { text } = useText();
   const { shops } = useSite();
   const box = useRef(null);
@@ -35,6 +36,7 @@ export default function PlaceMap({ venues, selected, here, theme, onSelect }) {
   const fitted = useRef(null);
   const before = useRef(null); // the view to come back to after a shop
   const [zoom, setZoom] = useState(11);
+  const [corner, setCorner] = useState(null); // where the Near me button sits, above the zoom
 
   useEffect(() => { select.current = onSelect; }, [onSelect]);
 
@@ -42,6 +44,9 @@ export default function PlaceMap({ venues, selected, here, theme, onSelect }) {
     const instance = L.map(box.current, { zoomControl: false, attributionControl: true, minZoom: 5, maxZoom: 19 }).setView(BANGKOK, 11);
     instance.attributionControl.setPrefix(false);
     L.control.zoom({ position: 'bottomright' }).addTo(instance);
+    const near = L.control({ position: 'bottomright' });
+    near.onAdd = () => { const slot = L.DomUtil.create('div'); L.DomEvent.disableClickPropagation(slot); setCorner(slot); return slot; };
+    near.addTo(instance);
     pins.current = L.layerGroup().addTo(instance);
     instance.on('zoomend', () => { box.current?.classList.toggle('has-names', instance.getZoom() >= NAMES_FROM_ZOOM); setZoom(instance.getZoom()); });
     const resize = new ResizeObserver(() => instance.invalidateSize({ pan: false }));
@@ -88,7 +93,7 @@ export default function PlaceMap({ venues, selected, here, theme, onSelect }) {
   }, [map, venues, selected, here, text, zoom]);
 
   // Move only for a reason: a shop was opened, the search changed, or the reader asked "near me".
-  const target = selected ? `shop ${selected.id}` : `${here ? `here ${here}` : 'list'} ${signature}`;
+  const target = selected ? `shop ${selected.id}` : `${here ? `here ${asked}` : 'list'} ${signature}`;
   useEffect(() => {
     if (!map || !shops || fitted.current === target) return;
     const last = fitted.current;
@@ -101,8 +106,9 @@ export default function PlaceMap({ venues, selected, here, theme, onSelect }) {
       return;
     }
     if (fromShop && before.current) { map.setView(...before.current, { animate }); return; }
-    // Near me: the reader and the five nearest shops. Far from any shop, the shops.
+    // Near me: the reader and the five nearest shops. Far from any shop, the reader.
     const nearest = here ? venues.filter((venue) => venue.distance != null && venue.distance <= NEAR_KM).slice(0, 5) : [];
+    if (here && !nearest.length) { map.setView(here, 11, { animate }); return; }
     const bounds = nearest.length ? L.latLngBounds([here, ...nearest.map((venue) => venue.place.coords)]) : boundsOf(venues);
     if (bounds) map.fitBounds(bounds, { padding: [36, 36], maxZoom: 15, animate });
     else fitted.current = null;
@@ -124,6 +130,12 @@ export default function PlaceMap({ venues, selected, here, theme, onSelect }) {
   return (
     <div className="map">
       <div ref={box} className="map__canvas" role="region" aria-label={text.map} />
+      {corner && createPortal(
+        <button type="button" className="locate" onClick={onLocate} aria-pressed={Boolean(here)} aria-busy={finding} disabled={finding}>
+          <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="5" fill="none" stroke="currentColor" strokeWidth="1.8" /><circle cx="10" cy="10" r="1.6" fill="currentColor" /><path d="M10 1v4M10 15v4M1 10h4M15 10h4" stroke="currentColor" strokeWidth="1.8" /></svg>
+          {finding ? text.finding : text.nearMe}
+        </button>, corner,
+      )}
       <details className="layers">
         <summary>{text.layers}</summary>
         <fieldset>

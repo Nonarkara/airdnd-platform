@@ -11,7 +11,10 @@ export default function Shell({ theme, setTheme, path, children }) {
     <div className="shell">
       <a className="skip" href="#content">{text.skip}</a>
       <header className="bar">
-        <NavLink to="/" className="wordmark" translate="no">sabai sabai</NavLink>
+        <NavLink to="/" className="wordmark" translate="no">
+          <span>sabai sabai<sup>™</sup></span>
+          <span className="wordmark__since"><i> : </i>established 2026</span>
+        </NavLink>
         <nav className="nav">
           {PAGES.map(([key, to]) => {
             const on = key === 'places' ? path === '/' || path.startsWith('/place/') : path.startsWith(to);
