@@ -69,6 +69,7 @@ deposit; every figure carries its count and dates; no worker names, ever.
 | `src/components/Shell.jsx` / `Desk.jsx` | The one frame every page uses |
 | `src/pages/` | `Places` (map), `Photos`, `Findings`, `Health`, `About` |
 | `src/papers/` | The long papers, English only, styled by `src/styles/doc.css` |
+| `src/essays/` | Weekly essays: `index.js` lists them, one `.jsx` each, share picture in `public/og/essays/` |
 | `src/text/` | Every word on screen in English, Thai and Chinese |
 
 ---

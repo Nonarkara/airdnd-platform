@@ -10,6 +10,7 @@ import { uniquePhotos } from './lib/photo_identity';
 import { validateListingsPayload } from './lib/schema';
 import { toVenue } from './lib/venueMap';
 import { MOVED } from './lib/routes';
+import { ESSAYS, essayPath } from './essays';
 
 const Photos = lazy(() => import('./pages/Photos'));
 const Findings = lazy(() => import('./pages/Findings'));
@@ -108,7 +109,8 @@ export default function App() {
   useEffect(() => {
     const key = { '/photos': 'photos', '/insights': 'findings', '/health': 'health', '/about': 'about' }[area] || 'places';
     const shop = pathname.startsWith('/place/') && site.venues.find((venue) => venue.id === pathname.slice(7));
-    document.title = `${(shop && shop.name) || text.nav[key]} · Sabai Sabai`;
+    const essay = ESSAYS.find((item) => essayPath(item) === pathname);
+    document.title = `${(shop && shop.name) || essay?.title || text.nav[key]} · Sabai Sabai`;
   }, [area, pathname, site, text]);
 
   if (area === '/admin') return <Suspense fallback={null}><AdminApp /></Suspense>;

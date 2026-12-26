@@ -1,6 +1,9 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import Desk from '../components/Desk';
+import Share from '../components/Share';
+import { ESSAYS, essayPath, SITE } from '../essays';
+import '../styles/doc.css';
 import { Bars, Columns, Figure, Table, Units } from '../components/Charts';
 import { fill } from '../text/site';
 import { insightsText } from '../text/findings';
@@ -111,6 +114,28 @@ function fillMonths(history) {
   return out;
 }
 
+const ESSAY_BODIES = { 'nine-in-ten': lazy(() => import('../essays/nine-in-ten')) };
+
+function Essay({ essay, day, back }) {
+  const Body = ESSAY_BODIES[essay.slug];
+  const share = <Share url={SITE + essayPath(essay)} title={essay.title} />;
+  return (
+    <div className="doc" tabIndex={0} key={essay.slug}>
+      <Link className="back back--stage" to="/insights">{back}</Link>
+      <article className="essay" lang="en">
+        <header>
+          <h1>{essay.title}</h1>
+          <p className="essay__deck">{essay.deck}</p>
+          <p className="essay__by">Sabai Sabai · {day(essay.date)} · {essay.minutes} min read</p>
+          {share}
+        </header>
+        <Suspense fallback={<p>…</p>}><Body /></Suspense>
+        {share}
+      </article>
+    </div>
+  );
+}
+
 export default function Findings() {
   const { market, loaded, now } = useSite();
   const { language, locale, num, day, text: site } = useText();
@@ -123,22 +148,33 @@ export default function Findings() {
     return () => { live = false; };
   }, []);
 
-  if (!market?.directory) return <Desk label={site.nav.findings} focus="rail" rail={<p className="note note--pad">{loaded ? text.failed : text.loading}</p>} />;
-  const findings = buildFindings({ market, names, text, num, day, language, locale, nowMs: now });
-  const current = findings.find((finding) => finding.key === id) || (id === 'about' ? null : findings[0]);
+  const essay = ESSAYS.find((item) => item.slug === id);
+  if (!essay && !market?.directory) return <Desk label={site.nav.findings} focus="rail" rail={<p className="note note--pad">{loaded ? text.failed : text.loading}</p>} />;
+  const findings = market?.directory ? buildFindings({ market, names, text, num, day, language, locale, nowMs: now }) : [];
+  const current = essay ? null : findings.find((finding) => finding.key === id) || (id === 'about' ? null : findings[0]);
 
   return (
     <Desk label={site.nav.findings} focus={id ? 'stage' : 'rail'}
       rail={(
-        <ul className="asks">
-          {findings.map((finding) => (
-            <li key={finding.key}><Link className={`ask${finding === current ? ' is-on' : ''}`} to={`/insights/${finding.key}`}><b>{finding.number}</b><span>{finding.rail}</span></Link></li>
-          ))}
-          <li className="asks--words"><Link className={`ask${current ? '' : ' is-on'}`} to="/insights/about"><b>{text.rail.about}</b></Link></li>
-        </ul>
+        <>
+          <h2 className="asks__head">{site.essays.title}</h2>
+          <ul className="asks asks--words">
+            {ESSAYS.map((item) => (
+              <li key={item.slug}><Link className={`ask${item === essay ? ' is-on' : ''}`} to={essayPath(item)}><b lang="en">{item.title}</b><span>{day(item.date)}</span></Link></li>
+            ))}
+          </ul>
+          {findings.length > 0 && <h2 className="asks__head">{site.essays.figures}</h2>}
+          <ul className="asks">
+            {findings.map((finding) => (
+              <li key={finding.key}><Link className={`ask${finding === current ? ' is-on' : ''}`} to={`/insights/${finding.key}`}><b>{finding.number}</b><span>{finding.rail}</span></Link></li>
+            ))}
+            {findings.length > 0 && <li className="asks--words"><Link className={`ask${current || essay ? '' : ' is-on'}`} to="/insights/about"><b>{text.rail.about}</b></Link></li>}
+          </ul>
+        </>
       )}>
-      <Link className="back back--stage" to="/insights">{site.nav.findings}</Link>
-      {current
+      {!essay && <Link className="back back--stage" to="/insights">{site.nav.findings}</Link>}
+      {essay ? <Essay essay={essay} day={day} back={site.nav.findings} />
+        : current
         ? <Figure title={current.title} basis={current.basis} chart={current.chart}>{current.body.map((line) => <p key={line}>{line}</p>)}</Figure>
         : (
           <Figure title={text.about.title} chart={<Table words heads={text.basisHeads} rows={findings.map((finding) => [finding.number, finding.rail, finding.basis])} />} basis={(

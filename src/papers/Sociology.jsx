@@ -323,9 +323,6 @@ export default function Sociology() {
           </p>
 
           <div className="soc-gallery">
-            {names.nongPrefix.examples.map((n) => <span key={n} className="soc-tag nong">{n}</span>)}
-            {names.natureNames.examples.map((n) => <span key={n} className="soc-tag nature">{n}</span>)}
-            {names.englishNames.examples.slice(0, 8).map((n) => <span key={n} className="soc-tag english">{n}</span>)}
             {names.shopNames.examples.slice(0, 6).map((n) => <span key={n} className="soc-tag">{n}</span>)}
           </div>
 

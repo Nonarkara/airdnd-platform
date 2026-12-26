@@ -357,3 +357,6 @@ h1:focus-visible { outline: 0; }
   .map .leaflet-bottom.leaflet-right .leaflet-control-zoom { display: flex; margin-right: 8px; }
   .map .leaflet-bottom.leaflet-right .leaflet-control-attribution { flex-basis: 100%; margin: 0; text-align: right; }
 }
+
+.asks__head { font-size: 13px; font-weight: 600; color: var(--ink-soft); padding: 16px var(--edge) 0; margin: 0; }
+.asks__head + .asks { padding-top: 4px; }

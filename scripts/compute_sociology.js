@@ -183,10 +183,10 @@ function computeNameCorpus(feed, data) {
 
   return {
     total,
-    nongPrefix: { count: nong.length, pct: Math.round((nong.length / total) * 100), examples: nong.slice(0, 10) },
-    englishNames: { count: english.length, pct: Math.round((english.length / total) * 100), examples: english.slice(0, 10) },
-    natureNames: { count: nature.length, pct: Math.round((nature.length / total) * 100), examples: nature.slice(0, 10) },
-    shopNames: { count: shop.length, pct: Math.round((shop.length / total) * 100), examples: shop.slice(0, 10) },
+    nongPrefix: { count: nong.length, pct: Math.round((nong.length / total) * 100) }, // counts only: no worker names, ever
+    englishNames: { count: english.length, pct: Math.round((english.length / total) * 100) },
+    natureNames: { count: nature.length, pct: Math.round((nature.length / total) * 100) },
+    shopNames: { count: shop.length, pct: Math.round((shop.length / total) * 100), examples: shop.filter((n) => /spa|massage|นวด|สปา/i.test(n) && !n.includes('น้อง')).slice(0, 10) },
     other: { count: other.length, pct: Math.round((other.length / total) * 100) },
     gallery,
   };

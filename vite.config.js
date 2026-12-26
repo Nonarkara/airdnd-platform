@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react'
 import fs from 'fs'
 import path from 'path'
 import { PAGE_FILES } from './src/lib/routes.js'
+import { ESSAYS, essayPath, withMeta } from './src/essays/index.js'
 
 // Keep heavy local photo backups out of the production bundle while preserving active listing photos.
 function pruneHeavyPublicDirs() {
@@ -90,6 +91,12 @@ function pageFiles() {
         const file = path.join(outDir, `${page}.html`)
         fs.mkdirSync(path.dirname(file), { recursive: true })
         fs.copyFileSync(path.join(outDir, 'index.html'), file)
+      }
+      const index = fs.readFileSync(path.join(outDir, 'index.html'), 'utf8')
+      for (const essay of ESSAYS) {
+        const file = path.join(outDir, `${essayPath(essay)}.html`)
+        fs.mkdirSync(path.dirname(file), { recursive: true })
+        fs.writeFileSync(file, withMeta(index, essay))
       }
     },
   }

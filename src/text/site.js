@@ -3,6 +3,7 @@
 export const LANGUAGES = [['en', 'English'], ['th', 'ไทย'], ['zh', '中文'], ['ko', '한국어']];
 
 const en = {
+  essays: { title: 'Essays', figures: 'Figures', share: 'Share', copied: 'Link copied' },
   nav: { places: 'Places', photos: 'Photos', findings: 'Findings', health: 'Health', about: 'About' },
   skip: 'Skip to content', language: 'Language', dark: 'Dark colours', light: 'Light colours',
   loading: 'Loading…', failed: 'The shop list did not load. Check your connection and reload the page.', reload: 'Reload',
@@ -30,6 +31,7 @@ const en = {
 };
 
 const th = {
+  essays: { title: 'บทความ', figures: 'ตัวเลข', share: 'แชร์', copied: 'คัดลอกลิงก์แล้ว' },
   nav: { places: 'ร้าน', photos: 'รูป', findings: 'ข้อมูล', health: 'สุขภาพ', about: 'เกี่ยวกับ' },
   skip: 'ข้ามไปที่เนื้อหา', language: 'ภาษา', dark: 'สีเข้ม', light: 'สีสว่าง',
   loading: 'กำลังโหลด…', failed: 'โหลดรายชื่อร้านไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วโหลดหน้านี้ใหม่', reload: 'โหลดใหม่',
@@ -57,6 +59,7 @@ const th = {
 };
 
 const zh = {
+  essays: { title: '文章', figures: '数字', share: '分享', copied: '链接已复制' },
   nav: { places: '店铺', photos: '照片', findings: '数据', health: '健康', about: '关于' },
   skip: '跳到正文', language: '语言', dark: '深色', light: '浅色',
   loading: '加载中…', failed: '店铺列表加载失败。请检查网络后刷新页面。', reload: '刷新',
@@ -84,6 +87,7 @@ const zh = {
 };
 
 const ko = {
+  essays: { title: '에세이', figures: '수치', share: '공유', copied: '링크를 복사했습니다' },
   nav: { places: '업소', photos: '사진', findings: '통계', health: '건강', about: '소개' },
   skip: '본문으로 건너뛰기', language: '언어', dark: '어두운 색', light: '밝은 색',
   loading: '불러오는 중…', failed: '업소 목록을 불러오지 못했습니다. 인터넷 연결을 확인하고 새로고침하세요.', reload: '새로고침',

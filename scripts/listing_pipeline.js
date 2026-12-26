@@ -679,6 +679,7 @@ export function writeSnapshotListings(listings) {
 // The classifier lives in src/lib so it can be unit-tested without pulling in
 // the Supabase client this module initialises at import time.
 import { classifyMessageType } from '../src/lib/message_classifier.js';
+import { messageExtras } from './lib/message_extras.js';
 export { classifyMessageType };
 
 export async function archiveChannelMessages(supabase, messages, channelId, channelName, companionIdMap = new Map()) {
@@ -706,6 +707,7 @@ export async function archiveChannelMessages(supabase, messages, channelId, chan
       grouped_id: msg.groupedId ? String(msg.groupedId) : null,
       message_type: messageType,
       linked_companion_id: companionIdMap.get(msgId) || null,
+      raw_json: messageExtras(msg),
     });
   }
 

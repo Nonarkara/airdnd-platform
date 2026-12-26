@@ -14,6 +14,11 @@ This file beats every generic rule, including Non-Slop's. Ask the owner if a cho
 - In the papers, headings hang in a 260 px column left of the text on wide screens; the contents list is in the rail.
 - Two vertical lines run the full height: the window margin (24 px) and the stage edge. Everything starts on one of them.
 
+## Essays
+- One a week under Findings, newest first. English only, like the papers.
+- The title first; text in one reading column, the chart and key numbers beside it on wide screens.
+- Every figure is counted from the site's data and dated. No shop or person is named. Each says how it was made.
+
 ## Type
 - IBM Plex Sans Thai for everything: one non-looped family for Thai and Latin. Tabular figures.
 - Josefin Sans for the wordmark only.

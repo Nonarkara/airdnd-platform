@@ -263,7 +263,6 @@ function whisperSafety(companions, messages) {
             idiom: h,
             channel: m.channel_name,
             messageDate: m.message_date,
-            snippet: txt.slice(0, 220),
           });
         }
         idiomHitsByListing.set(c.id, arr);

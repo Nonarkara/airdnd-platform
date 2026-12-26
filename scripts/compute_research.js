@@ -252,20 +252,6 @@ function computeRepeatAndCross(listings) {
   };
 }
 
-function pickExamples(messages, patterns, n = 4) {
-  const out = [];
-  for (const m of messages) {
-    const t = (m.message_text || '').trim();
-    if (t.length < 5 || t.length > 80) continue;
-    if (patterns.some((p) => t.includes(p))) {
-      const clean = t.replace(/\s+/g, ' ');
-      if (!out.includes(clean)) out.push(clean);
-    }
-    if (out.length >= n) break;
-  }
-  return out;
-}
-
 async function computeQueries(convo) {
   // intent dictionaries (Thai)
   const intents = [
@@ -282,8 +268,7 @@ async function computeQueries(convo) {
     // count across discussion + feedback in the DB (authoritative)
     const cDisc = await countIlike('discussion', it.pats);
     const cFeed = await countIlike('feedback', it.pats);
-    const examples = pickExamples(convo, it.kw, 4);
-    results.push({ id: it.id, label: it.label, count: cDisc + cFeed, examples });
+        results.push({ id: it.id, label: it.label, count: cDisc + cFeed }); // no quoted messages: they can name people
   }
   results.sort((a, b) => b.count - a.count);
   const total = results.reduce((s, r) => s + r.count, 0) || 1;
