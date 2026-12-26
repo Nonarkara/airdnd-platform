@@ -1,4 +1,4 @@
-import { Fragment, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useMatch, useNavigate } from 'react-router-dom';
 import Desk from '../components/Desk';
 import PhotoView from '../components/PhotoView';
@@ -28,7 +28,7 @@ function Row({ venue }) {
   );
 }
 
-function Shop({ venue, market, onPhoto, photo, heading }) {
+function Shop({ venue, market, onPhoto, photo, heading, problem }) {
   const { text, language, day, ago } = useText();
   const { listing } = venue;
   const phones = phonesOf(listing.phone);
@@ -56,6 +56,7 @@ function Shop({ venue, market, onPhoto, photo, heading }) {
       <h1 ref={heading} tabIndex={-1}>{venue.name || text.noName}</h1>
       {listing.nameEn && <p className="shop__alt">{listing.nameEn}</p>}
       {venue.quiet && <p className="note">{text.quietNote}</p>}
+      {problem && <p className="note" role="status">{text[problem]}</p>}
       <p className="shop__acts">
         {phones[0] && <a className="act act--first" href={`tel:${phones[0]}`}>{text.call}</a>}
         {listing.lineUrl && <a className="act" href={listing.lineUrl} target="_blank" rel="noreferrer nofollow">{text.line}</a>}
@@ -85,10 +86,10 @@ export default function Places({ theme, find, setFind }) {
   const id = useMatch('/place/:id')?.params.id;
   const { state } = useLocation();
   const navigate = useNavigate();
-  const [denied, setDenied] = useState(false);
+  const [problem, setProblem] = useState(null); // why the last Near me gave nothing
   const [finding, setFinding] = useState(false);
   const { query, openOnly, area, here, asked, listOnly } = find;
-  const change = (part) => { setDenied(false); setFind((now) => ({ ...now, ...part })); };
+  const change = (part) => { setProblem(null); setFind((now) => ({ ...now, ...part })); };
 
   const areas = useMemo(() => areaOptions(venues), [venues]);
   const shown = useMemo(() => sortVenues(venues
@@ -98,7 +99,8 @@ export default function Places({ theme, find, setFind }) {
   const selected = id ? venues.find((venue) => venue.id === id || venue.listing.aliasIds?.some((alias) => String(alias) === id)) : null;
   const filtered = openOnly || area || query;
   const pinned = shown.filter((venue) => venue.place).length;
-  const nearest = here ? shown.reduce((best, venue) => (venue.distance != null && !(best?.distance <= venue.distance) ? venue : best), null) : null;
+  // How far the nearest shop of all is, whatever the search says.
+  const nearestKm = here ? Math.min(...venues.filter((venue) => venue.place).map((venue) => distanceKm(here, venue.place.coords))) : Infinity;
   const quiet = shown.filter((venue) => venue.quiet).length;
   const [photo, openPhoto] = usePhoto(selected?.photos.length || 0);
 
@@ -126,21 +128,34 @@ export default function Places({ theme, find, setFind }) {
   }, [shopId, loaded]);
 
   // Asking again, after the map has been moved, brings it back to the reader.
+  const alive = useRef(true);
+  useEffect(() => { alive.current = true; return () => { alive.current = false; }; }, []);
   const locate = () => {
-    setDenied(false);
-    if (id) navigate('/');
-    if (!navigator.geolocation) { setDenied(true); return; }
+    if (finding) return;
+    setProblem(null);
+    if (!navigator.geolocation) { setProblem('nearDenied'); return; }
     setFinding(true);
     navigator.geolocation.getCurrentPosition(
-      ({ coords }) => { setFinding(false); change({ here: [coords.latitude, coords.longitude], asked: Date.now() }); },
-      () => { setFinding(false); setDenied(true); }, { enableHighAccuracy: true, maximumAge: 60_000, timeout: 10_000 },
+      ({ coords }) => {
+        if (!alive.current) return;
+        setFinding(false);
+        if (id) navigate('/'); // only once there is somewhere to show
+        change({ here: [coords.latitude, coords.longitude], asked: Date.now() });
+      },
+      (error) => { if (alive.current) { setFinding(false); setProblem(error.code === 1 ? 'nearDenied' : 'nearFailed'); } },
+      { enableHighAccuracy: true, maximumAge: 60_000, timeout: 10_000 },
     );
+  };
+  const forget = (event) => {
+    const desk = event.currentTarget.closest('.desk');
+    change({ here: null });
+    (desk?.querySelector('.locate') || search.current)?.focus();
   };
   const reset = () => { change({ query: '', openOnly: false, area: '' }); search.current?.focus(); };
 
   const notes = [
-    denied && text.nearDenied,
-    nearest && nearest.distance > NEAR_KM && fill(text.nothingNear, { km: num(NEAR_KM), nearest: num(Math.round(nearest.distance)) }),
+    problem && text[problem],
+    Number.isFinite(nearestKm) && nearestKm > NEAR_KM && fill(text.nothingNear, { km: num(NEAR_KM), nearest: num(Math.round(nearestKm)) }),
     id && loaded && !selected && text.notFound,
     !id && state?.lost && text.lost,
   ].filter(Boolean);
@@ -152,7 +167,8 @@ export default function Places({ theme, find, setFind }) {
         <input ref={search} type="search" value={query} onChange={(event) => change({ query: event.target.value })} placeholder={text.search} aria-label={text.search} />
         <div className="find__more">
           <button type="button" aria-pressed={openOnly} onClick={() => change({ openOnly: !openOnly })}>{text.openNow}</button>
-          {listOnly && <button type="button" aria-pressed={Boolean(here)} aria-busy={finding} disabled={finding} onClick={locate}>{finding ? text.finding : text.nearMe}</button>}
+          {/* The map's button comes after the whole list in the tab order, so the keyboard gets one here too. */}
+          <button type="button" className={listOnly ? undefined : 'on-focus'} aria-disabled={finding} onClick={locate}>{finding ? text.finding : text.nearMe}</button>
           <select value={area} onChange={(event) => change({ area: event.target.value })} aria-label={text.allAreas}>
             <option value="">{text.allAreas}</option>
             {areas.map(({ province, count, districts }) => [
@@ -162,16 +178,16 @@ export default function Places({ theme, find, setFind }) {
           </select>
         </div>
       </form>
-      {here && <p className="note note--pad">{text.nearOn} <button type="button" className="link" onClick={() => change({ here: null })}>{text.nearStop}</button></p>}
       {notes.map((note) => <p key={note} className="note note--pad" role="status">{note}</p>)}
       {error ? <p className="note note--pad" role="alert">{text.failed} <button type="button" className="link" onClick={() => window.location.reload()}>{text.reload}</button></p>
         : !loaded ? <p className="note note--pad">{text.loading}</p> : (
-          <div className="count">
+          <div className={here ? 'count count--near' : 'count'}>
             <p aria-live="polite">
               <b>{shown.length === 1 ? text.oneShop : fill(text.shops, { n: num(shown.length) })}</b>{' '}
               {pinned < shown.length && <span>{fill(text.onMap, { n: num(pinned) })}</span>}
             </p>
-            {newest && !filtered && <span className="count__new">{fill(text.updated, { when: ago(newest) })}</span>}
+            {here ? <span className="count__near"><span>{text.nearOn}</span> <button type="button" className="link" onClick={forget}>{text.nearStop}</button></span>
+              : newest && !filtered && <span className="count__new">{fill(text.updated, { when: ago(newest) })}</span>}
             <button type="button" className="count__fold link" onClick={() => change({ listOnly: !listOnly })}>{listOnly ? text.showMap : text.listOnly}</button>
           </div>
         )}
@@ -188,7 +204,7 @@ export default function Places({ theme, find, setFind }) {
 
   return (
     <Desk label={selected ? selected.name || text.noName : fill(text.shops, { n: shown.length })} listOnly={listOnly && !selected}
-      rail={selected ? <Shop key={selected.id} venue={selected} market={market} photo={photo} onPhoto={openPhoto} heading={heading} /> : index}>
+      rail={selected ? <Shop key={selected.id} venue={selected} market={market} photo={photo} onPhoto={openPhoto} heading={heading} problem={problem} /> : index}>
       <PlaceMap venues={shown} selected={selected} here={here} asked={asked} finding={finding} onLocate={locate} theme={theme} onSelect={(shop) => navigate(shop ? `/place/${shop}` : '/')} />
       {selected && photo != null && <PhotoView key={selected.id} venue={selected} index={photo} onIndex={openPhoto} onClose={() => openPhoto(null)} />}
     </Desk>

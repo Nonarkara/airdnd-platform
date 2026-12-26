@@ -36,6 +36,8 @@ export default function PlaceMap({ venues, selected, here, asked, finding, onLoc
   const fitted = useRef(null);
   const before = useRef(null); // the view to come back to after a shop
   const [zoom, setZoom] = useState(11);
+  const [drawn, setDrawn] = useState(true); // false while "List only" hides the map
+  const answered = useRef(null); // the last Near me press the map has moved for
   const [corner, setCorner] = useState(null); // where the Near me button sits, above the zoom
 
   useEffect(() => { select.current = onSelect; }, [onSelect]);
@@ -49,7 +51,7 @@ export default function PlaceMap({ venues, selected, here, asked, finding, onLoc
     near.addTo(instance);
     pins.current = L.layerGroup().addTo(instance);
     instance.on('zoomend', () => { box.current?.classList.toggle('has-names', instance.getZoom() >= NAMES_FROM_ZOOM); setZoom(instance.getZoom()); });
-    const resize = new ResizeObserver(() => instance.invalidateSize({ pan: false }));
+    const resize = new ResizeObserver(() => { instance.invalidateSize({ pan: false }); setDrawn(Boolean(box.current?.clientWidth)); });
     resize.observe(box.current);
     setMap(instance);
     return () => { resize.disconnect(); instance.remove(); setMap(null); };
@@ -95,7 +97,7 @@ export default function PlaceMap({ venues, selected, here, asked, finding, onLoc
   // Move only for a reason: a shop was opened, the search changed, or the reader asked "near me".
   const target = selected ? `shop ${selected.id}` : `${here ? `here ${asked}` : 'list'} ${signature}`;
   useEffect(() => {
-    if (!map || !shops || fitted.current === target) return;
+    if (!map || !shops || !drawn || fitted.current === target) return; // a hidden map has no size to fit
     const last = fitted.current;
     fitted.current = target;
     const animate = last !== null && !still();
@@ -105,14 +107,16 @@ export default function PlaceMap({ venues, selected, here, asked, finding, onLoc
       if (selected.place) map.setView(selected.place.coords, selected.place.exact ? Math.max(16, map.getZoom()) : 13, { animate });
       return;
     }
-    if (fromShop && before.current) { map.setView(...before.current, { animate }); return; }
-    // Near me: the reader and the five nearest shops. Far from any shop, the reader.
+    const pressed = Boolean(here) && answered.current !== asked;
+    if (here) answered.current = asked;
+    if (fromShop && before.current && !pressed) { map.setView(...before.current, { animate }); return; }
+    // Near me: the reader and the five nearest shops. Far from any shop, the reader on the press, then the shops.
     const nearest = here ? venues.filter((venue) => venue.distance != null && venue.distance <= NEAR_KM).slice(0, 5) : [];
-    if (here && !nearest.length) { map.setView(here, 11, { animate }); return; }
+    if (pressed && !nearest.length) { map.setView(here, 11, { animate }); return; }
     const bounds = nearest.length ? L.latLngBounds([here, ...nearest.map((venue) => venue.place.coords)]) : boundsOf(venues);
     if (bounds) map.fitBounds(bounds, { padding: [36, 36], maxZoom: 15, animate });
     else fitted.current = null;
-  }, [map, target, selected, here, venues, shops]);
+  }, [map, target, selected, here, asked, venues, shops, drawn]);
 
   const wanted = layers.join();
   useEffect(() => {
@@ -131,11 +135,12 @@ export default function PlaceMap({ venues, selected, here, asked, finding, onLoc
     <div className="map">
       <div ref={box} className="map__canvas" role="region" aria-label={text.map} />
       {corner && createPortal(
-        <button type="button" className="locate" onClick={onLocate} aria-pressed={Boolean(here)} aria-busy={finding} disabled={finding}>
+        <button type="button" className="locate" onClick={onLocate} aria-disabled={finding}>
           <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="5" fill="none" stroke="currentColor" strokeWidth="1.8" /><circle cx="10" cy="10" r="1.6" fill="currentColor" /><path d="M10 1v4M10 15v4M1 10h4M15 10h4" stroke="currentColor" strokeWidth="1.8" /></svg>
           {finding ? text.finding : text.nearMe}
         </button>, corner,
       )}
+      <p className="sr" role="status">{finding ? text.finding : ''}</p>
       <details className="layers">
         <summary>{text.layers}</summary>
         <fieldset>
