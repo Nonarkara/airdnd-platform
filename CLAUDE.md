@@ -43,6 +43,11 @@ scripts/publish_snapshot.sh   (pulls origin/main first, so a merge is a release)
 Static site. The browser reads published files and never queries a database.
 ```
 
+While the database move is pending (from 26 Dec 2026), `org.nonarkara.airdnd-publish`
+stays off. `scripts/install_auto_publish.sh` adds `org.nonarkara.airdnd-release`
+instead: the same publisher every 3 hours, from `deploy/release-20261225`, with the
+database read-only. Pause it (`state/publish.paused` in that folder) before the move.
+
 Rules for statistics (`src/lib/market_stats.js`): one business is one vote; a
 figure in baht is not a price if the words around it say discount, wage or
 deposit; every figure carries its count and dates; no worker names, ever.
