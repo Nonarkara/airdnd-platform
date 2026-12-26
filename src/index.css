@@ -133,6 +133,8 @@ h1:focus-visible { outline: 0; }
 
 /* ── one shop ──────────────────────────────────────────────────────────── */
 .shop { padding: 0 var(--edge) var(--edge); }
+.shop__top { display: flex; justify-content: space-between; gap: 16px; }
+.shop__share { min-height: 48px; }
 .back { display: inline-block; line-height: 48px; font-size: 13px; }
 .back::before { content: ''; display: inline-block; width: 7px; height: 7px; margin-right: 8px; border-left: 2px solid; border-bottom: 2px solid; transform: rotate(45deg); vertical-align: 1px; }
 .shop__alt { color: var(--ink-soft); }
@@ -360,3 +362,9 @@ h1:focus-visible { outline: 0; }
 
 .asks__head { font-size: 13px; font-weight: 600; color: var(--ink-soft); padding: 16px var(--edge) 0; margin: 0; }
 .asks__head + .asks { padding-top: 4px; }
+
+/* The hotline, above the health index, where the index is all a phone shows. */
+.rail__call { display: none; }
+@media (max-width: 899px) {
+  .rail__call { display: flex; align-items: center; gap: 12px; padding: 16px var(--edge) 0; font-size: 13px; }
+}

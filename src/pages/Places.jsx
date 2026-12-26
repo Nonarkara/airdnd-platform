@@ -9,6 +9,8 @@ import { areaOptions, inArea, matchesSearch, NEAR_KM, sortVenues } from '../lib/
 import { usePhoto } from '../lib/usePhoto';
 import { phonesOf } from '../lib/shops';
 import { distanceKm } from '../lib/mapAvailability';
+import { ShareButton } from '../components/Share';
+import { SITE } from '../essays';
 
 /** Where the advert says the shop is, when that is more than the name of the city. */
 const hintOf = (listing) => (/^(?:[\w\s.]+, )?(?:Thailand|Bangkok|Nonthaburi)$/i.test(listing.location || '') && !/\d/.test(listing.location) ? null : listing.location || null);
@@ -52,7 +54,10 @@ function Shop({ venue, market, onPhoto, photo, heading, problem }) {
 
   return (
     <article className="shop" key={venue.id}>
-      <Link className="back" to="/">{text.back}</Link>
+      <div className="shop__top">
+        <Link className="back" to="/">{text.back}</Link>
+        <ShareButton url={`${SITE}/place/${venue.id}`} title={venue.name || text.noName} />
+      </div>
       <h1 ref={heading} tabIndex={-1}>{venue.name || text.noName}</h1>
       {listing.nameEn && <p className="shop__alt">{listing.nameEn}</p>}
       {venue.quiet && <p className="note">{text.quietNote}</p>}

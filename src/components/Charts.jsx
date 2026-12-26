@@ -14,20 +14,24 @@ export function Bars({ rows, max = Math.max(...rows.map((row) => row.value), 1),
   );
 }
 
-/** `also`: the key of a second column whose value is written out, when the title is about it. */
-export function Columns({ label, columns, tick, mark, also }) {
+/**
+ * `also`: the key of a second column whose value is written out, when the title is about it.
+ * `span`: the keys to mark instead of the tallest, when the title names a stretch.
+ */
+export function Columns({ label, columns, tick, mark, also, span }) {
   const max = Math.max(...columns.map((column) => column.value), 1);
   const top = (column) => (100 * column.value) / max;
-  const labelled = mark || columns.reduce((best, column) => (column.value > best.value ? column : best), columns[0]);
+  const tallest = columns.reduce((best, column) => (column.value > best.value ? column : best), columns[0]);
+  const labelled = mark || tallest;
   // The marked column is named on the axis, and the ticks beside it make room.
   const at = columns.findIndex((column) => column.key === labelled.key);
   const markTick = (column, i) => (i === at ? <b>{mark.label}</b> : Math.abs(i - at) < 3 && i > at - 3 ? '' : tick(column, i));
   return (
     <div className="columns" role="img" aria-label={`${label}: ${columns.map((c) => `${c.label} ${c.value}`).join(', ')}`}>
       {columns.map((column, i) => (
-        <div key={column.label} className={labelled.key === column.key ? 'is-marked' : undefined} title={`${column.label}: ${column.value}`}>
+        <div key={column.label} className={(span ? span.includes(column.key) : labelled.key === column.key) ? 'is-marked' : undefined} title={`${column.label}: ${column.value}`}>
           <i style={{ height: `${(100 * column.value) / max}%` }} />
-          {(column.key === labelled.key || column.key === also) && (
+          {!span && (column.key === labelled.key || column.key === also) && (
             <span className="columns__value" style={{ bottom: `${top(column)}%` }}>{column.value.toLocaleString()}</span>
           )}
           <span className="columns__tick">{mark ? markTick(column, i) : tick(column, i)}</span>

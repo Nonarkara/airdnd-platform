@@ -10,12 +10,12 @@ const en = {
   square: { business: 'Each square is one business.', photos: 'Each square is 1,000 photos.', percent: 'Each square is one advert in a hundred.' },
   cutProvinces: 'The chart leaves out {n} more provinces with {shops} shops between them.', cutDistricts: 'The chart leaves out {n} more districts with {shops} shops between them.',
   others: '{n} other channels, {rest}%',
-  loudKey: ['The ten busiest shops, {share}%', 'All other shops, {rest}%'], repeatKey: ['Repeats, {share}%', 'New texts, {rest}%'],
+  loudKey: ['The ten busiest numbers, {share}%', 'All other numbers, {rest}%'], repeatKey: ['Repeats, {share}%', 'New texts, {rest}%'],
   basisHeads: ['Figure', 'What it says', 'What it rests on'],
   rail: {
     open: 'shops still open at 11.30 pm', hours: 'the busiest three hours for adverts', where: 'shops in {province}', districts: 'shops in {district}, the most of any district', reach: 'shops you can phone',
     price: 'businesses that state a price in writing', photos: 'different pictures behind {posted} photo posts', repeat: 'of adverts repeat an earlier one', names: 'headings used by one phone number',
-    channels: 'of adverts come from two channels', loud: 'of adverts with a phone number come from ten shops', history: 'messages stored', about: 'What these figures leave out',
+    channels: 'of adverts come from two channels', loud: 'of adverts with a phone number come from ten numbers', history: 'messages stored', about: 'What these figures leave out',
   },
   districts: {
     title: '{district} has more advertised shops than any other district: {top}',
@@ -84,9 +84,9 @@ const en = {
     basis: '{posts} adverts across {count} channels, {from} to {to}',
   },
   loud: {
-    title: 'Ten shops send {share}% of the adverts that carry a phone number',
-    body: 'The middle business sent {median}. The busiest sent {max}.',
-    basis: '{posts} adverts that carry a phone number, from {count} businesses',
+    title: 'Ten phone numbers send {share}% of the adverts that carry one',
+    body: 'The middle number sent {median}. The busiest sent {max}.',
+    basis: '{posts} adverts that carry a phone number, from {count} numbers',
   },
   history: {
     title: 'The archive holds {messages} messages and {photos} photo posts',
@@ -112,12 +112,12 @@ const th = {
   square: { business: 'หนึ่งช่องคือหนึ่งร้าน', photos: 'หนึ่งช่องคือ 1,000 รูป', percent: 'หนึ่งช่องคือหนึ่งในร้อยของประกาศ' },
   cutProvinces: 'กราฟไม่ได้แสดงอีก {n} จังหวัด รวม {shops} ร้าน', cutDistricts: 'กราฟไม่ได้แสดงอีก {n} เขตและอำเภอ รวม {shops} ร้าน',
   others: 'อีก {n} ช่อง {rest}%',
-  loudKey: ['สิบร้านที่ลงมากที่สุด {share}%', 'ร้านอื่นทั้งหมด {rest}%'], repeatKey: ['ข้อความซ้ำ {share}%', 'ข้อความใหม่ {rest}%'],
+  loudKey: ['สิบเบอร์ที่ลงมากที่สุด {share}%', 'เบอร์อื่นทั้งหมด {rest}%'], repeatKey: ['ข้อความซ้ำ {share}%', 'ข้อความใหม่ {rest}%'],
   basisHeads: ['ตัวเลข', 'ความหมาย', 'ที่มา'],
   rail: {
     open: 'ร้านยังเปิดตอนห้าทุ่มครึ่ง', hours: 'ช่วงที่ลงประกาศมากที่สุด', where: 'ร้านอยู่ใน{province}', districts: 'ร้านใน{district} มากที่สุดในบรรดาเขตและอำเภอ', reach: 'ร้านที่โทรหาได้',
     price: 'ร้านที่เขียนบอกราคา', photos: 'รูปที่ต่างกัน จากการโพสต์ {posted} ครั้ง', repeat: 'ของประกาศเป็นข้อความซ้ำ', names: 'หัวข้อประกาศที่ใช้กับเบอร์เดียว',
-    channels: 'ของประกาศมาจากสองช่อง', loud: 'ของประกาศที่มีเบอร์โทรมาจากสิบร้าน', history: 'ข้อความที่เก็บไว้', about: 'สิ่งที่ตัวเลขนี้ไม่ได้บอก',
+    channels: 'ของประกาศมาจากสองช่อง', loud: 'ของประกาศที่มีเบอร์โทรมาจากสิบเบอร์', history: 'ข้อความที่เก็บไว้', about: 'สิ่งที่ตัวเลขนี้ไม่ได้บอก',
   },
   districts: {
     title: '{district}มีร้านที่ลงประกาศมากที่สุด {top} ร้าน',
@@ -186,9 +186,9 @@ const th = {
     basis: 'ประกาศ {posts} โพสต์จาก {count} ช่อง {from} ถึง {to}',
   },
   loud: {
-    title: 'สิบร้านส่งประกาศที่มีเบอร์โทรรวมกัน {share}%',
-    body: 'ร้านที่อยู่ตรงกลางส่ง {median} โพสต์ ร้านที่ส่งมากที่สุดส่ง {max} โพสต์',
-    basis: 'ประกาศ {posts} โพสต์ที่มีเบอร์โทร จาก {count} ร้าน',
+    title: 'สิบเบอร์ส่งประกาศที่มีเบอร์โทรรวมกัน {share}%',
+    body: 'เบอร์ที่อยู่ตรงกลางส่ง {median} โพสต์ เบอร์ที่ส่งมากที่สุดส่ง {max} โพสต์',
+    basis: 'ประกาศ {posts} โพสต์ที่มีเบอร์โทร จาก {count} เบอร์',
   },
   history: {
     title: 'คลังมี {messages} ข้อความ และโพสต์รูป {photos} ครั้ง',
@@ -214,12 +214,12 @@ const zh = {
   square: { business: '每格代表一家店。', photos: '每格代表 1,000 张照片。', percent: '每格代表百分之一的广告。' },
   cutProvinces: '图中未列出另外 {n} 个府，共 {shops} 家店。', cutDistricts: '图中未列出另外 {n} 个区县，共 {shops} 家店。',
   others: '其他 {n} 个频道，{rest}%',
-  loudKey: ['发布最多的十家店，{share}%', '其他所有店，{rest}%'], repeatKey: ['重复内容，{share}%', '新内容，{rest}%'],
+  loudKey: ['发布最多的十个号码，{share}%', '其他号码，{rest}%'], repeatKey: ['重复内容，{share}%', '新内容，{rest}%'],
   basisHeads: ['数字', '含义', '依据'],
   rail: {
     open: '家店晚上 11:30 仍营业', hours: '广告最集中的三个小时', where: '家店在 {province}', districts: '家店在 {district}，各区最多', reach: '家店可致电',
     price: '家店用文字标明价格', photos: '张不同的照片，共发布 {posted} 次', repeat: '的广告是重复内容', names: '种标题共用一个电话',
-    channels: '的广告来自两个频道', loud: '的带电话广告来自十家店', history: '条已保存的消息', about: '这些数字没有说明的事',
+    channels: '的广告来自两个频道', loud: '的带电话广告来自十个号码', history: '条已保存的消息', about: '这些数字没有说明的事',
   },
   districts: {
     title: '{district} 登广告的店最多，共 {top} 家',
@@ -288,9 +288,9 @@ const zh = {
     basis: '{from} 至 {to}，{count} 个频道的 {posts} 条广告',
   },
   loud: {
-    title: '十家店发出了 {share}% 的带电话广告',
-    body: '处于中位的店发了 {median} 条，最多的一家发了 {max} 条。',
-    basis: '{count} 家店发出的 {posts} 条带电话号码的广告',
+    title: '十个号码发出了 {share}% 的带电话广告',
+    body: '处于中位的号码发了 {median} 条，最多的一个发了 {max} 条。',
+    basis: '{count} 个号码发出的 {posts} 条带电话号码的广告',
   },
   history: {
     title: '档案中有 {messages} 条消息，照片共发布 {photos} 次',

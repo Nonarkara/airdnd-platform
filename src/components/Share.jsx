@@ -2,17 +2,29 @@ import { useState } from 'react';
 import { useText } from '../lib/useSite';
 
 /** The phone's own share sheet where there is one, the link on the clipboard where not. */
-export default function Share({ url, title }) {
-  const { text } = useText();
-  const [copied, setCopied] = useState(false);
+function useShare(url, title, ask) {
+  const [copied, setCopied] = useState(null); // the address last copied
   const share = async () => {
     try {
       if (navigator.share) await navigator.share({ title, url });
-      else { await navigator.clipboard.writeText(url); setCopied(true); }
+      else { await navigator.clipboard.writeText(url); setCopied(url); }
     } catch (error) {
-      if (error.name !== 'AbortError') window.prompt(text.essays.share, url);
+      if (error.name !== 'AbortError') window.prompt(ask, url);
     }
   };
+  return [share, copied === url];
+}
+
+/** A quiet link, where a row of buttons has no room for one more. */
+export function ShareButton({ url, title }) {
+  const { text } = useText();
+  const [share, copied] = useShare(url, title, text.essays.share);
+  return <button type="button" className="link shop__share" onClick={share}><span aria-live="polite">{copied ? text.essays.copied : text.essays.share}</span></button>;
+}
+
+export default function Share({ url, title }) {
+  const { text } = useText();
+  const [share, copied] = useShare(url, title, text.essays.share);
   const to = encodeURIComponent(url);
   return (
     <p className="essay__share">

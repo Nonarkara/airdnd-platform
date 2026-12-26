@@ -57,7 +57,7 @@ function buildFindings({ market, names, text, num, day, language, locale, nowMs 
     <Units total={prices.businesses} marked={prices.statingAPrice} note={text.square.business} labels={[`${text.price.yes}, ${num(prices.statingAPrice)}`, `${text.price.no}, ${num(prices.businesses - prices.statingAPrice)}`]} />);
 
   add('hours', `${clock(posting.busiest.startHour).slice(0, 2)}–${clock(posting.busiest.endHour)}`, {}, say('hours', 'title', { start: clock(posting.busiest.startHour), end: clock(posting.busiest.endHour) }), basis('hours', span),
-    [say('hours', 'body', { share: Math.round(posting.busiest.share) })], <Columns label={text.hours.chart} columns={hourly(posting.byHour)} tick={hourTick} />);
+    [say('hours', 'body', { share: Math.round(posting.busiest.share) })], <Columns label={text.hours.chart} columns={hourly(posting.byHour)} tick={hourTick} span={[0, 1, 2].map((i) => (posting.busiest.startHour + i) % 24)} />);
 
   const library = archive?.library;
   const traced = { checked: num(photoAudit.imagesWithVerifiedHistory), reposted: num(photoAudit.imagesReposted), across: num(photoAudit.imagesAcrossChannels) };
@@ -148,7 +148,7 @@ export default function Findings() {
     return () => { live = false; };
   }, []);
 
-  const essay = ESSAYS.find((item) => item.slug === id);
+  const essay = ESSAYS.find((item) => item.slug === id) || (id ? null : ESSAYS[0]);
   if (!essay && !market?.directory) return <Desk label={site.nav.findings} focus="rail" rail={<p className="note note--pad">{loaded ? text.failed : text.loading}</p>} />;
   const findings = market?.directory ? buildFindings({ market, names, text, num, day, language, locale, nowMs: now }) : [];
   const current = essay ? null : findings.find((finding) => finding.key === id) || (id === 'about' ? null : findings[0]);
