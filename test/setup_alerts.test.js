@@ -9,7 +9,7 @@ import path from 'node:path';
 const script = new URL('../scripts/setup_alerts.mjs', import.meta.url).pathname;
 
 // A stand-in Telegram: a stranger writes first, then the owner sends the number.
-async function run({ intakeEnv, siteEnv = '' }) {
+async function run({ intakeEnv, siteEnv = '', typed = '', deaf = [] }) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'alerts-'));
   const site = path.join(root, 'deploy/release-20261225/site');
   const intake = path.join(root, 'intake-now');
@@ -31,8 +31,12 @@ async function run({ intakeEnv, siteEnv = '' }) {
         result = [{ message: { chat: { id: 111, type: 'private' }, text: 'hello' } }];
         if (code) result.push({ message: { chat: { id: 222, type: 'private' }, text: code } });
       }
-      if (req.url.endsWith('/sendMessage')) sent.push(JSON.parse(body));
-      res.end(JSON.stringify({ ok: true, result }));
+      if (req.url.endsWith('/sendMessage')) {
+        const message = JSON.parse(body);
+        if (deaf.includes(message.chat_id)) { res.statusCode = 403; return res.end(JSON.stringify({ ok: false })); }
+        sent.push(message);
+      }
+      return res.end(JSON.stringify({ ok: true, result }));
     });
   });
   await new Promise((done) => server.listen(0, '127.0.0.1', done));
@@ -41,6 +45,7 @@ async function run({ intakeEnv, siteEnv = '' }) {
     env: { PATH: process.env.PATH, AIRDND_ROOT: root, AIRDND_INTAKE_DIR: intake, TELEGRAM_API: `http://127.0.0.1:${server.address().port}`, EVERY_MS: '20', WAIT_MS: '3000' },
   });
   child.stdout.on('data', (part) => { out += part; });
+  child.stdin.end(typed);
   const status = await new Promise((done) => child.on('close', done));
   server.close();
   const read = (file) => { try { return fs.readFileSync(file, 'utf8'); } catch { return ''; } };
@@ -67,9 +72,22 @@ test('a chat already set is only tested', async () => {
   assert.equal(r.sent[0].chat_id, '333');
 });
 
-test('no token sets nothing up', async () => {
-  const r = await run({ intakeEnv: 'OTHER=1\n' });
+test('with no token it asks, saves it unseen, and finds the chat', async () => {
+  const r = await run({ intakeEnv: 'OTHER=1\n', typed: '98765:pasted-secret\n' });
+  assert.equal(r.status, 0, r.out);
+  assert.equal(r.siteEnv, 'TELEGRAM_BOT_TOKEN=98765:pasted-secret\nTELEGRAM_NOTIFY_CHAT_ID=222\n');
+  assert.equal(r.intakeEnv, 'OTHER=1\n');
+  assert.doesNotMatch(r.out, /pasted-secret|222/);
+});
+
+test('a bad paste saves nothing', async () => {
+  const r = await run({ intakeEnv: 'OTHER=1\n', typed: 'not a token\n' });
   assert.equal(r.status, 1);
-  assert.match(r.out, /no token/);
   assert.equal(r.siteEnv, '');
+});
+
+test('a chat this bot cannot write to yet is asked to send the number', async () => {
+  const r = await run({ intakeEnv: 'OTHER=1\n', siteEnv: 'TELEGRAM_BOT_TOKEN=12345:secret\nTELEGRAM_NOTIFY_CHAT_ID=999\n', deaf: ['999'] });
+  assert.equal(r.status, 0, r.out);
+  assert.equal(r.siteEnv, 'TELEGRAM_BOT_TOKEN=12345:secret\nTELEGRAM_NOTIFY_CHAT_ID=222\n');
 });
