@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useText } from '../lib/useSite';
 
 /** The phone's own share sheet where there is one, the link on the clipboard where not. */
@@ -12,6 +12,11 @@ function useShare(url, title, ask) {
       if (error.name !== 'AbortError') window.prompt(ask, url);
     }
   };
+  useEffect(() => {
+    if (!copied) return undefined;
+    const back = setTimeout(() => setCopied(null), 3000); // then the button says what it does again
+    return () => clearTimeout(back);
+  }, [copied]);
   return [share, copied === url];
 }
 

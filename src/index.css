@@ -134,7 +134,7 @@ h1:focus-visible { outline: 0; }
 /* ── one shop ──────────────────────────────────────────────────────────── */
 .shop { padding: 0 var(--edge) var(--edge); }
 .shop__top { display: flex; justify-content: space-between; gap: 16px; }
-.shop__share { min-height: 48px; }
+.shop__share.link { min-width: 44px; min-height: 48px; padding: 0 8px; margin-right: -8px; font-size: 13px; }
 .back { display: inline-block; line-height: 48px; font-size: 13px; }
 .back::before { content: ''; display: inline-block; width: 7px; height: 7px; margin-right: 8px; border-left: 2px solid; border-bottom: 2px solid; transform: rotate(45deg); vertical-align: 1px; }
 .shop__alt { color: var(--ink-soft); }

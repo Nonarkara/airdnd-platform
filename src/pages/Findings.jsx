@@ -164,6 +164,7 @@ export default function Findings() {
             ))}
           </ul>
           {findings.length > 0 && <h2 className="asks__head">{site.essays.figures}</h2>}
+          {!findings.length && <p className="note note--pad">{loaded ? text.failed : text.loading}</p>}
           <ul className="asks">
             {findings.map((finding) => (
               <li key={finding.key}><Link className={`ask${finding === current ? ' is-on' : ''}`} to={`/insights/${finding.key}`}><b>{finding.number}</b><span>{finding.rail}</span></Link></li>
