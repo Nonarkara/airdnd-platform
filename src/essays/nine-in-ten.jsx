@@ -19,7 +19,7 @@ function Squares() {
         <div><dt>5,662</dt><dd>advert posts in 30 days</dd></div>
         <div><dt>569</dt><dd>different adverts among them</dd></div>
         <div><dt>70.4%</dt><dd>of posts with a phone number lead to ten numbers</dd></div>
-        <div><dt>7 of 126</dt><dd>businesses wrote a price</dd></div>
+        <div><dt>49</dt><dd>phone numbers behind the posts that give one</dd></div>
       </dl>
     </figure>
   );
@@ -37,13 +37,13 @@ export default function NineInTen() {
       <p>The posts that carry a phone number lead to just 49 numbers, and ten of those account for 70.4% of the posts. The busiest number appeared in 892 posts in the month, about 29 a day. The number in the middle of the list appeared 42 times, still more than once a day.</p>
       <p>Two group channels carry 98.2% of all the posts, and they echo each other: 79.4% of the different adverts appeared in more than one channel.</p>
 
-      <h2>Why a sensible person does this</h2>
-      <p>It would be easy to call this spam and blame the shops. That gets it backwards. A group chat sorts by time, so whoever posted last is on top. A shop that posts once in the morning is buried by lunch. Posting again is the rational thing to do.</p>
-      <p>When everyone does the rational thing, nobody gains. Each repost pushes another shop down, which gives that shop a reason to repost. It is a market stall where the only way to be seen is to shout, so every stall shouts.</p>
-      <p>Somebody pays for the shouting. It is either a worker&rsquo;s time or software running all day; these figures cannot say which. The reader pays too. What a customer wants to know is short: is it open, where is it, what does it cost. In this noise the last of those is mostly missing. Of 126 businesses whose adverts we compared, 7 wrote a price.</p>
+      <h2>Why a sensible person would do this</h2>
+      <p>It would be easy to call this spam and blame the advertisers. Our reading is different. A group chat sorts by time, so whoever posted last is on top. A shop that posts once in the morning is buried by lunch. Posting again is the rational thing to do.</p>
+      <p>If everyone does it, no shop ends up any higher. Each repost pushes another shop down, which gives that shop a reason to repost. It is like a market where the only way to be seen is to shout, so every stall shouts.</p>
+      <p>Somebody pays for the shouting. It is either a worker&rsquo;s time or software running all day; these figures cannot say which. We think the reader pays too. A customer wants to know whether a shop is open, where it is and what it costs. The tenth copy of an advert answers none of these better than the first.</p>
 
-      <h2>What a new shop learns</h2>
-      <p>This is a small economy problem and also an education problem. A person opening a shop learns marketing from the screen in front of them, and the screen says one thing: post more. It does not say that one clear, correct entry, with hours and a map pin, serves a customer better than a hundred copies.</p>
+      <h2>What a new shop may learn</h2>
+      <p>This is a question of economy and also of education. We suspect that a person opening a shop learns marketing from the screen in front of them, and that screen is full of reposts. It does not show that one clear, correct entry, with hours and a map pin, can serve a customer better than a hundred copies.</p>
 
       <h2>Five changes, none of them expensive</h2>
       <ol>
@@ -51,11 +51,11 @@ export default function NineInTen() {
         <li><strong>A pinned weekly list</strong> of who is open and where, so a quiet shop is not buried.</li>
         <li><strong>Hours, price and map pin in every advert.</strong> A shop can do this today at no cost.</li>
         <li><strong>One shop, one entry.</strong> Directories should count a business once however often it posts. This site does.</li>
-        <li><strong>A licence list anyone can check.</strong> The Health Establishment Act of 2016 (B.E. 2559) puts spa and massage businesses under licences from the Department of Health Service Support. A search on 27 December did not turn up a public online list. Published as open data, it would let a shop show its licence number and let a reader confirm it.</li>
+        <li><strong>A licence number in every advert.</strong> The Health Establishment Act of 2016 (B.E. 2559) puts spa and massage businesses under licences from the Department of Health Service Support. The department has announced a lookup on LINE, called <span lang="th">เช็ค ชัวร์ ใช้</span>, that shows a business&rsquo;s licence number. A shop could print that number, and the list could also be published as open data.</li>
       </ol>
 
       <h2>What we cannot see</h2>
-      <p>These figures do not show whether a repost brings a customer. They cover only the channels this site reads, and a shop may advertise elsewhere. They count words, not pictures, and ignore numbers, so the same advert with a new price counts as a repeat.</p>
+      <p>These figures do not show whether a repost brings a customer. They cover only the channels this site reads, and a shop may advertise elsewhere. They compare only the first 240 letters of the words, leaving out numbers, punctuation and emoji, so an advert that differs only in price or phone number counts as a repeat. A phone number is not always one shop; it may be an agent&rsquo;s. And the daily averages are rough: collection had gaps, including 9 to 11 December, and the daily count rose through the month.</p>
       <p>We will count again in a month. If nine in ten is still nine in ten, the channels are still rewarding whoever shouts most.</p>
 
       <p className="essay__how">How this was made: a program counted the figures from this site&rsquo;s archive of public Telegram posts. The text was drafted with AI. No shop or person is named.</p>

@@ -5,7 +5,7 @@ export const ESSAYS = [
   {
     slug: 'nine-in-ten',
     title: 'Nine adverts in ten have been said before',
-    deck: 'Small massage shops spend the day reposting the same words. The design of the channels asks them to. Five cheap changes would let them stop.',
+    deck: 'Massage shop adverts repeat the same words all day. Our reading is that the way the channels work pushes shops to do it. Five cheap changes would help.',
     date: '2026-12-27',
     minutes: 3,
   },

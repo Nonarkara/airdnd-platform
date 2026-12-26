@@ -21,7 +21,7 @@ test('keeps the details of a message and never a person', () => {
 });
 
 // A pretend Studio: an intake without the field, a psql and a launchctl.
-async function patch({ arrives, code }) {
+async function patch({ arrives, code, patched = false }) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'details-'));
   fs.mkdirSync(path.join(root, 'scripts/lib'), { recursive: true });
   fs.mkdirSync(path.join(root, 'runtime/logs'), { recursive: true });
@@ -30,11 +30,18 @@ async function patch({ arrives, code }) {
     .replace('      raw_json: messageExtras(msg),\n', '');
   const file = path.join(root, 'scripts/listing_pipeline.js');
   fs.writeFileSync(file, old);
+  fs.writeFileSync(path.join(root, 'runtime/logs/intake.log'), '');
+  fs.writeFileSync(path.join(root, 'scripts/telegram_scraper.js'), 'commitHighWaterMark(); await archiveChannelMessages(x);');
+  if (patched) {
+    // As a run cut off half way leaves it.
+    fs.writeFileSync(`${file}.before-details`, old);
+    fs.writeFileSync(file, `import './lib/message_extras.js';\n${old}`);
+  }
   fs.writeFileSync(path.join(root, 'package.json'), '{"type":"module"}');
   const tool = (name, body) => { const at = path.join(root, name); fs.writeFileSync(at, `#!/bin/sh\n${body}\n`, { mode: 0o755 }); return at; };
   const env = {
     PATH: process.env.PATH, AIRDND_INTAKE_DIR: root, DATABASE_URL: 'x', EVERY_MS: '20', WAIT_MS: '400',
-    PSQL: tool('psql', `case "$3" in *information_schema*) echo 1;; *) echo ${arrives};; esac`),
+    PSQL: tool('psql', `case "$3" in *information_schema*) echo 1;; *"raw_json is not null"*) echo ${arrives};; *) echo 99;; esac`),
     LAUNCHCTL: tool('launchctl', 'exit 0'),
   };
   let out = '';
@@ -53,7 +60,7 @@ test('adds the field when new messages arrive', async () => {
   assert.ok(r.added);
 });
 
-test('puts the old intake back when nothing is stored', async () => {
+test('puts the old intake back when nothing arrives with details', async () => {
   const r = await patch({ arrives: 0 });
   assert.equal(r.status, 1);
   assert.equal(r.now, r.old);
@@ -64,5 +71,12 @@ test('leaves code it does not recognise alone', async () => {
   const r = await patch({ arrives: 3, code: 'export const x = 1;\n' });
   assert.equal(r.status, 1);
   assert.match(r.out, /code differs/);
+  assert.equal(r.now, r.old);
+});
+
+test('a run that was cut off is undone on the next one', async () => {
+  const r = await patch({ arrives: 0, patched: true });
+  assert.equal(r.status, 1);
+  assert.match(r.out, /did not finish/);
   assert.equal(r.now, r.old);
 });
