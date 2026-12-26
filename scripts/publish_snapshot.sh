@@ -88,7 +88,8 @@ if node scripts/build_market_stats.js >> "$LOG_DIR/publish-stats.log" 2>&1; then
 else
   log "warn: market statistics failed — keeping the previous figures (see publish-stats.log)"
 fi
-if [ -z "$(find "$STATS/research.stamp" -mmin -1440 2>/dev/null)" ]; then
+# Once a day, and at once when a release changes what these scripts write.
+if [ -z "$(find "$STATS/research.stamp" -mmin -1440 -newer scripts/compute_research.js -newer scripts/compute_patterns.js -newer scripts/compute_sociology.js 2>/dev/null)" ]; then
   # Stamped first: a failing daily job retries tomorrow, not every two minutes.
   touch "$STATS/research.stamp"
   for name in research patterns sociology; do

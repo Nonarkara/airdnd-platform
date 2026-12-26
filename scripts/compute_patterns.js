@@ -57,7 +57,7 @@ function operatorProfiles(companions) {
       const channels = new Set(listings.map((l) => l.source_channel).filter(Boolean));
       const totalMentions = listings.reduce((s, l) => s + (Number(l.mention_count) || 0), 0);
       const cities = [...new Set(listings.map((l) => l.city).filter(Boolean))];
-      const aliases = listings.map((l) => l.name).filter(Boolean);
+      const aliases = listings.map((l) => l.name).filter((n) => n && !n.includes('น้อง')); // a worker's name is never published
       const ids = listings.map((l) => l.id);
       const earliest = listings.reduce((min, l) => {
         const t = new Date(l.created_at).getTime();

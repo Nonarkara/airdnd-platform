@@ -173,14 +173,6 @@ function computeNameCorpus(feed, data) {
     (n) => !isNongName(n) && !isEnglishName(n) && !isNatureName(n) && !isShopName(n),
   );
 
-  // Gallery: curated sample across categories
-  const gallery = [
-    ...nong.slice(0, 6),
-    ...nature.slice(0, 8),
-    ...english.slice(0, 8),
-    ...shop.slice(0, 8),
-  ].slice(0, 30);
-
   return {
     total,
     nongPrefix: { count: nong.length, pct: Math.round((nong.length / total) * 100) }, // counts only: no worker names, ever
@@ -188,7 +180,6 @@ function computeNameCorpus(feed, data) {
     natureNames: { count: nature.length, pct: Math.round((nature.length / total) * 100) },
     shopNames: { count: shop.length, pct: Math.round((shop.length / total) * 100), examples: shop.filter((n) => /spa|massage|นวด|สปา/i.test(n) && !n.includes('น้อง')).slice(0, 10) },
     other: { count: other.length, pct: Math.round((other.length / total) * 100) },
-    gallery,
   };
 }
 
