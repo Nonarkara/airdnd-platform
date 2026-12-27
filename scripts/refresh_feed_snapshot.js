@@ -78,7 +78,7 @@ async function pullPhotosForGroups(groupIds, telegramMessageIds) {
   for (const chunk of chunks([...groupIds], 200)) {
     const { data, error } = await supabase
       .from('photo_archive')
-      .select('grouped_id,telegram_message_id,channel_id,channel_name,supabase_url,drive_url,file_size_bytes,message_date')
+      .select('*') // drive_url exists only in databases imported from Supabase
       .in('grouped_id', chunk);
     if (error) throw new Error(error.message);
     if (data) photos.push(...data);
@@ -87,7 +87,7 @@ async function pullPhotosForGroups(groupIds, telegramMessageIds) {
   for (const chunk of chunks([...telegramMessageIds], 200)) {
     const { data, error } = await supabase
       .from('photo_archive')
-      .select('grouped_id,telegram_message_id,channel_id,channel_name,supabase_url,drive_url,file_size_bytes,message_date')
+      .select('*') // drive_url exists only in databases imported from Supabase
       .in('telegram_message_id', chunk);
     if (error) throw new Error(error.message);
     if (data) photos.push(...data);

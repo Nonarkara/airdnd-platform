@@ -106,6 +106,38 @@ function collapseAlbums(posts) {
   return [...byKey.values()];
 }
 
+/** The words an advert opens with. Kept only to be counted: it can name a person. */
+export function headingKey(text) {
+  for (const line of plain(text).split('\n')) {
+    const key = line.toLowerCase().replace(/[^\p{L}\p{M}]+/gu, '');
+    if (key.length >= 4) return key.slice(0, 80);
+  }
+  return null;
+}
+
+/** How many different headings each phone number posted under. Counts only. */
+function headingStats(posts) {
+  const byNumber = new Map();
+  let counted = 0;
+  for (const post of posts) {
+    const phone = phoneInText(post.text);
+    const key = phone && headingKey(post.text);
+    if (!key) continue;
+    counted += 1;
+    if (!byNumber.has(phone)) byNumber.set(phone, new Set());
+    byNumber.get(phone).add(key);
+  }
+  if (!byNumber.size) return null;
+  const sizes = [...byNumber.values()].map((set) => set.size);
+  const bucket = (low, high) => sizes.filter((n) => n >= low && n <= high).length;
+  return {
+    posts: counted,
+    numbers: sizes.length,
+    max: Math.max(...sizes),
+    buckets: { 1: bucket(1, 1), '2-4': bucket(2, 4), '5-9': bucket(5, 9), '10-19': bucket(10, 19), '20+': bucket(20, Infinity) },
+  };
+}
+
 export function postingStats(rawPosts, { windowDays = 30 } = {}) {
   const all = collapseAlbums(rawPosts);
   if (!all.length) return null;
@@ -166,6 +198,7 @@ export function postingStats(rawPosts, { windowDays = 30 } = {}) {
       crossPostedShare: share(crossPosted, channelsByText.size),
     },
     channels: countBy(posts, (post) => post.channel).map(([name, count]) => ({ name, posts: count, share: share(count, total) })),
+    headings: headingStats(posts),
   };
 }
 
@@ -280,10 +313,13 @@ export function placementStats(listings) {
 }
 
 export function computeMarketStats({ listings = [], posts = [], archive = null, history = null, source, generatedAt }) {
+  const posting = postingStats(posts);
+  // The snapshot holds cleaned summaries, not the adverts' own first lines.
+  if (posting && source !== 'archive') posting.headings = null;
   return {
     generatedAt,
     source,
-    posting: postingStats(posts),
+    posting,
     directory: directoryStats(listings),
     prices: priceStats(listings, posts),
     placement: placementStats(listings),
