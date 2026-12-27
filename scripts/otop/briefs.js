@@ -39,7 +39,7 @@ function main() {
   }
   const insights = readJson('otop_insights.json');
   const meta = readJson('otop_meta.json');
-  let revenue = null;
+  let revenue;
   try { revenue = readJson('otop_revenue.json'); } catch { revenue = null; }
 
   const national = insights.national;
