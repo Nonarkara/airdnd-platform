@@ -87,7 +87,7 @@
     "leaflet": "^1.9.4",
     "leaflet.heat": "^1.0.1",
     "leaflet.markercluster": "^2.0.0",
-    "node-telegram-bot-api": "^2.5.1",
+    "node-telegram-bot-api": "^0.67.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "react-router-dom": "^7.13.2",
