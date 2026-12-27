@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { lazy, Suspense } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import Desk from '../components/Desk';
 import Share from '../components/Share';
@@ -18,7 +18,7 @@ const cut = (rows, limit, template) => (rows.length > limit ? fill(template, { n
 const hourTick = (column, i) => (i % 3 === 0 ? column.label : '');
 
 /** Every finding the published figures can support today, in reading order. */
-function buildFindings({ market, names, text, num, day, language, locale, nowMs }) {
+function buildFindings({ market, text, num, day, language, locale, nowMs }) {
   const { directory, posting, prices, archive, history, placement } = market;
   const venues = num(directory.venues);
   const span = { posts: num(posting.posts), from: day(posting.from), to: day(posting.to) };
@@ -56,7 +56,7 @@ function buildFindings({ market, names, text, num, day, language, locale, nowMs 
     [prices.hourly ? say('price', 'withMedian', { n: prices.hourly.businesses, median: num(prices.hourly.median), low: num(prices.hourly.low), high: num(prices.hourly.high) }) : text.price.body, text.price.correction],
     <Units total={prices.businesses} marked={prices.statingAPrice} note={text.square.business} labels={[`${text.price.yes}, ${num(prices.statingAPrice)}`, `${text.price.no}, ${num(prices.businesses - prices.statingAPrice)}`]} />);
 
-  add('hours', `${clock(posting.busiest.startHour).slice(0, 2)}–${clock(posting.busiest.endHour)}`, {}, say('hours', 'title', { start: clock(posting.busiest.startHour), end: clock(posting.busiest.endHour) }), basis('hours', span),
+  add('hours', `${clock(posting.busiest.startHour)}–${clock(posting.busiest.endHour)}`, {}, say('hours', 'title', { start: clock(posting.busiest.startHour), end: clock(posting.busiest.endHour) }), basis('hours', span),
     [say('hours', 'body', { share: Math.round(posting.busiest.share) })], <Columns label={text.hours.chart} columns={hourly(posting.byHour)} tick={hourTick} span={[0, 1, 2].map((i) => (posting.busiest.startHour + i) % 24)} />);
 
   const library = archive?.library;
@@ -73,11 +73,12 @@ function buildFindings({ market, names, text, num, day, language, locale, nowMs 
       [say('repeat', 'body', { posts: num(repetition.postsCompared), distinct: num(repetition.distinctTexts), cross: Math.round(repetition.crossPostedShare) })],
       <Units total={100} marked={share} note={text.square.percent} labels={text.repeatKey.map((label) => fill(label, { share, rest: 100 - share }))} />);
   }
-  if (names?.corpus?.aliasDist) {
-    const { corpus } = names;
-    add('names', num(corpus.maxAliases), {}, say('names', 'title', { max: corpus.maxAliases }), basis('names', { date: day(names.generatedAt) }),
-      [say('names', 'body', { posts: num(corpus.personaPosts), businesses: num(corpus.uniqueBusinesses), single: num(corpus.aliasDist['1']) })],
-      <Bars format={num} rows={Object.entries(corpus.aliasDist).map(([k, value]) => ({ label: k === '1' ? text.names.one : `${k.replace('-', '–')} ${text.names.unit}`, value, mark: k === '20+' }))} />);
+  const { headings } = posting;
+  // As with the ten busiest numbers: below thirty, the spread says nothing.
+  if (headings?.numbers >= 30 && headings.max > 1) {
+    add('names', num(headings.max), {}, say('names', 'title', { max: headings.max }), basis('names', span),
+      [say('names', 'body', { posts: num(headings.posts), businesses: num(headings.numbers), single: num(headings.buckets['1']) })],
+      <Bars format={num} rows={Object.entries(headings.buckets).map(([k, value]) => ({ label: k === '1' ? text.names.one : `${k.replace('-', '–')} ${text.names.unit}`, value, mark: k === '20+' }))} />);
   }
   if (posting.channels.length > 2) {
     const share = Math.round(posting.channels[0].share + posting.channels[1].share);
@@ -141,16 +142,9 @@ export default function Findings() {
   const { language, locale, num, day, text: site } = useText();
   const text = insightsText[language] || insightsText.en;
   const { id } = useParams();
-  const [names, setNames] = useState(null);
-  useEffect(() => {
-    let live = true;
-    fetch('/insights.json').then((r) => (r.ok ? r.json() : null)).then((data) => { if (live) setNames(data); }, () => {});
-    return () => { live = false; };
-  }, []);
-
   const essay = ESSAYS.find((item) => item.slug === id) || (id ? null : ESSAYS[0]);
   if (!essay && !market?.directory) return <Desk label={site.nav.findings} focus="rail" rail={<p className="note note--pad">{loaded ? text.failed : text.loading}</p>} />;
-  const findings = market?.directory ? buildFindings({ market, names, text, num, day, language, locale, nowMs: now }) : [];
+  const findings = market?.directory ? buildFindings({ market, text, num, day, language, locale, nowMs: now }) : [];
   const current = essay ? null : findings.find((finding) => finding.key === id) || (id === 'about' ? null : findings[0]);
 
   return (

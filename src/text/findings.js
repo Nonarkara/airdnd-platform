@@ -56,8 +56,8 @@ const en = {
   },
   names: {
     title: 'One phone number has posted under {max} different headings',
-    body: '{posts} listing posts reduced to {businesses} phone numbers. {single} of them always use the same heading, which can be a shop’s name, a branch or a slogan. This directory merges posts by phone number, and lists branches at different addresses separately.',
-    basis: 'a full count on {date}. A shop that changes its number is counted twice',
+    body: '{posts} adverts with a phone number come from {businesses} numbers. {single} of them always use the same heading, which can be a shop’s name, a branch or a slogan. This directory merges posts by phone number, and lists branches at different addresses separately.',
+    basis: 'adverts from {from} to {to} whose first line could be read. A shop that changes its number is counted twice',
     unit: 'headings', one: '1 heading',
   },
   where: {
@@ -97,7 +97,7 @@ const en = {
   about: {
     title: 'What these figures leave out',
     body: 'They cover shops that advertise on the public Telegram channels this site reads. They say nothing about shops that do not post there, about quality or safety, or about the people who work in them. No figure or shop entry names a worker. Photos are shown as the shops posted them.',
-    data: 'Download the figures (JSON)', dataset: 'Download the table of businesses (phones masked)', method: 'How the data is collected',
+    data: 'Download the figures (JSON)', dataset: 'Download the table of businesses, as counted on 12 September 2026 (phones masked)', method: 'How the data is collected',
   },
 };
 
@@ -158,8 +158,8 @@ const th = {
   },
   names: {
     title: 'เบอร์โทรเดียวเคยใช้หัวข้อประกาศต่างกันถึง {max} แบบ',
-    body: 'โพสต์รายการ {posts} โพสต์ รวมเหลือ {businesses} เบอร์ ในจำนวนนี้ {single} เบอร์ใช้หัวข้อเดียวตลอด หัวข้ออาจเป็นชื่อร้าน สาขา หรือคำโฆษณา ไดเรกทอรีนี้รวมโพสต์ตามเบอร์โทร แต่แยกสาขาที่อยู่คนละที่',
-    basis: 'การนับทั้งหมดเมื่อ {date} ร้านที่เปลี่ยนเบอร์จะถูกนับสองครั้ง',
+    body: 'ประกาศที่มีเบอร์โทร {posts} โพสต์ มาจาก {businesses} เบอร์ ในจำนวนนี้ {single} เบอร์ใช้หัวข้อเดียวตลอด หัวข้ออาจเป็นชื่อร้าน สาขา หรือคำโฆษณา ไดเรกทอรีนี้รวมโพสต์ตามเบอร์โทร แต่แยกสาขาที่อยู่คนละที่',
+    basis: 'ประกาศตั้งแต่ {from} ถึง {to} ที่อ่านบรรทัดแรกได้ ร้านที่เปลี่ยนเบอร์จะถูกนับสองครั้ง',
     unit: 'หัวข้อ', one: '1 หัวข้อ',
   },
   where: {
@@ -199,7 +199,7 @@ const th = {
   about: {
     title: 'สิ่งที่ตัวเลขเหล่านี้ไม่ได้บอก',
     body: 'ตัวเลขครอบคลุมร้านที่ลงประกาศในช่อง Telegram สาธารณะที่เว็บนี้อ่าน ไม่ได้บอกเรื่องร้านที่ไม่ได้โพสต์ คุณภาพ ความปลอดภัย หรือคนที่ทำงานในร้าน ไม่มีตัวเลขหรือรายการร้านใดระบุชื่อพนักงาน ส่วนรูปแสดงตามที่ร้านโพสต์',
-    data: 'ดาวน์โหลดตัวเลข (JSON)', dataset: 'ดาวน์โหลดตารางร้าน (ปิดบังเบอร์โทร)', method: 'วิธีเก็บข้อมูล',
+    data: 'ดาวน์โหลดตัวเลข (JSON)', dataset: 'ดาวน์โหลดตารางร้าน ณ วันที่ 12 กันยายน 2569 (ปิดบังเบอร์โทร)', method: 'วิธีเก็บข้อมูล',
   },
 };
 
@@ -260,8 +260,8 @@ const zh = {
   },
   names: {
     title: '同一个电话号码用过 {max} 种标题',
-    body: '{posts} 条名录帖子归并为 {businesses} 个电话号码，其中 {single} 个始终用同一标题。标题可能是店名、分店或广告语。本名录按电话合并帖子，地址不同的分店分别列出。',
-    basis: '{date} 的全量统计。更换号码的店会被计两次',
+    body: '{posts} 条带电话的广告来自 {businesses} 个号码，其中 {single} 个始终用同一标题。标题可能是店名、分店或广告语。本名录按电话合并帖子，地址不同的分店分别列出。',
+    basis: '{from} 至 {to} 期间首行可读取的广告。更换号码的店会被计两次',
     unit: '种标题', one: '1 种标题',
   },
   where: {
@@ -301,7 +301,7 @@ const zh = {
   about: {
     title: '这些数字没有说明的事',
     body: '数据只涵盖在本站所读公开 Telegram 频道上发广告的店，不涉及未发帖的店、服务质量、安全或店内工作人员。数字和店铺条目都不提及任何员工的姓名。照片按店家发布的原样显示。',
-    data: '下载数据（JSON）', dataset: '下载店铺表（电话已遮盖）', method: '数据如何采集',
+    data: '下载数据（JSON）', dataset: '下载店铺表（2026 年 9 月 12 日统计，电话已遮盖）', method: '数据如何采集',
   },
 };
 
