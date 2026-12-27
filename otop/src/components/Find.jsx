@@ -202,6 +202,11 @@ export default function Find({ onOpenProvince }) {
     }
   }
 
+  const results = useMemo(
+    () => filterRecords(records, { query, provinceCode, stars, onlyContactable, cert, sort }),
+    [records, query, provinceCode, stars, onlyContactable, cert, sort]
+  );
+
   // The result set as a spreadsheet. A buyer who found 200 producers wants
   // the list in a file they can work on, not a screenshot of a web page.
   function exportCsv() {
@@ -245,9 +250,11 @@ export default function Find({ onOpenProvince }) {
     if (records) return;
     let cancelled = false;
     const codes = index.provinces.map((p) => p.code);
-    setLoadProgress({ done: 0, total: codes.length });
 
     (async () => {
+      await null; // report progress from the async work, not from the effect body
+      if (cancelled) return;
+      setLoadProgress({ done: 0, total: codes.length });
       const all = [];
       // Bounded concurrency so we don't hammer the CDN.
       const CONCURRENCY = 8;
@@ -286,11 +293,6 @@ export default function Find({ onOpenProvince }) {
       try { window.history.replaceState(null, '', next); } catch { /* URL sync is best-effort */ }
     }
   }, [query, provinceCode, stars, onlyContactable, cert, sort]);
-
-  const results = useMemo(
-    () => filterRecords(records, { query, provinceCode, stars, onlyContactable, cert, sort }),
-    [records, query, provinceCode, stars, onlyContactable, cert, sort]
-  );
 
   const shown = results.slice(0, limit);
   const hasMore = results.length > limit;
