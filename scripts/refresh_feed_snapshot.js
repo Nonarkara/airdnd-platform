@@ -264,7 +264,7 @@ async function main() {
   const t0 = Date.now();
 
   console.log('pulling recent listing-classified messages...');
-  let messages = [];
+  let messages;
   try {
     messages = await pullRecentListingMessages();
     console.log(`  ${messages.length} messages pulled`);

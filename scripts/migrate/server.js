@@ -40,7 +40,7 @@ app.get('/api/listings', async (c) => {
   if (channel) { query += ` AND source_channel = $${i++}`; params.push(channel); }
   if (tier) { query += ` AND compliance_tier = $${i++}`; params.push(tier); }
 
-  query += ` ORDER BY updated_at DESC LIMIT $${i++} OFFSET $${i++}`;
+  query += ` ORDER BY updated_at DESC LIMIT $${i++} OFFSET $${i}`;
   params.push(parseInt(limit), parseInt(offset));
 
   const { rows } = await pool.query(query, params);

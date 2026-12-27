@@ -293,7 +293,6 @@ async function main() {
               await store.archivePhotoMetadata(await store.filePhoto(buffer, msg, target.label), msg, photoChannelId(msg), target.label);
               gotPhotos += 1;
             }
-            buffer = null;
             if (photoDelayMs) await sleep(photoDelayMs);
           }
         }

@@ -11,7 +11,7 @@ const credentialsPath = path.join(__dirname, '../credentials.json');
 const tokenPath = path.join(__dirname, '../token.json');
 
 // Initialize Google OAuth2 Client
-let oAuth2Client = null;
+let oAuth2Client;
 let drive = null;
 let sheets = null;
 

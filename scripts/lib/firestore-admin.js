@@ -35,7 +35,7 @@ export function firestore() {
   try {
     credential = cert(JSON.parse(fs.readFileSync(credentialPath, 'utf8')));
   } catch (error) {
-    throw new Error(`Cannot read the Firestore credential at ${credentialPath}: ${error.message}`);
+    throw new Error(`Cannot read the Firestore credential at ${credentialPath}: ${error.message}`, { cause: error });
   }
 
   const app = getApps()[0] || initializeApp({ credential, projectId: PROJECT_ID });

@@ -722,7 +722,7 @@
         var onTopAnywhere = false;
         for (var sIx = 0; sIx < samples; sIx++) {
           var px = Math.round(ix0 + (span * (sIx + 0.5)) / samples);
-          var onTop = null;
+          var onTop;
           try {
             onTop = d.elementFromPoint(px, py);
           } catch (e) {

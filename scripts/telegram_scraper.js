@@ -1621,7 +1621,7 @@ async function runTelegramScrape(client, targets, state = {}) {
   }
 
   let inserted = 0;
-  let skipped = 0;
+  let skipped = 0; // eslint-disable-line no-useless-assignment -- the default when nothing syncs
 
   let newListings = [];
   if (supabase) {
