@@ -11,7 +11,6 @@ const credentialsPath = path.join(__dirname, '../credentials.json');
 const tokenPath = path.join(__dirname, '../token.json');
 
 // Initialize Google OAuth2 Client
-let oAuth2Client = null;
 let drive = null;
 let sheets = null;
 
@@ -23,7 +22,7 @@ try {
         const { client_secret, client_id, redirect_uris } = credentialsData.installed || credentialsData.web || {};
 
         if (client_id && client_secret) {
-            oAuth2Client = new google.auth.OAuth2(client_id, client_secret, redirect_uris ? redirect_uris[0] : 'urn:ietf:wg:oauth:2.0:oob');
+            const oAuth2Client = new google.auth.OAuth2(client_id, client_secret, redirect_uris ? redirect_uris[0] : 'urn:ietf:wg:oauth:2.0:oob');
 
             oAuth2Client.setCredentials({
                 access_token: tokenData.token || tokenData.access_token, // Handles different token storage formats

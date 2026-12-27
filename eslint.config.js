@@ -41,4 +41,9 @@ export default defineConfig([
       'no-unused-vars': 'off',
     },
   },
+  {
+    // Vendored layout instrument: kept as upstream wrote it.
+    files: ['scripts/spatial/**'],
+    rules: { 'no-useless-assignment': 'off' },
+  },
 ])

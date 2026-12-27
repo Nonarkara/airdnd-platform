@@ -1621,7 +1621,7 @@ async function runTelegramScrape(client, targets, state = {}) {
   }
 
   let inserted = 0;
-  let skipped = 0;
+  let skipped;
 
   let newListings = [];
   if (supabase) {

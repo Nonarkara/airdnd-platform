@@ -293,6 +293,7 @@ async function main() {
               await store.archivePhotoMetadata(await store.filePhoto(buffer, msg, target.label), msg, photoChannelId(msg), target.label);
               gotPhotos += 1;
             }
+            // eslint-disable-next-line no-useless-assignment -- frees the photo before the throttle sleep
             buffer = null;
             if (photoDelayMs) await sleep(photoDelayMs);
           }

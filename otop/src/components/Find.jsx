@@ -245,9 +245,11 @@ export default function Find({ onOpenProvince }) {
     if (records) return;
     let cancelled = false;
     const codes = index.provinces.map((p) => p.code);
-    setLoadProgress({ done: 0, total: codes.length });
 
     (async () => {
+      await null; // state updates belong after the effect body returns
+      if (cancelled) return;
+      setLoadProgress({ done: 0, total: codes.length });
       const all = [];
       // Bounded concurrency so we don't hammer the CDN.
       const CONCURRENCY = 8;
@@ -287,6 +289,7 @@ export default function Find({ onOpenProvince }) {
     }
   }, [query, provinceCode, stars, onlyContactable, cert, sort]);
 
+  // eslint-disable-next-line react-hooks/preserve-manual-memoization -- React Compiler is not used here
   const results = useMemo(
     () => filterRecords(records, { query, provinceCode, stars, onlyContactable, cert, sort }),
     [records, query, provinceCode, stars, onlyContactable, cert, sort]
