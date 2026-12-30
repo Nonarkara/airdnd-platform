@@ -1,6 +1,12 @@
 # Moving to the Studio, removing from the M3 and M5L
 
-Written 27 Dec 2026. Do the steps in order. Nothing is deleted before step 4.
+Written 27 Dec 2026.
+
+**Dropped by the owner on 30 Dec 2026.** The Studio is the only home and nothing
+is copied from the M3 or M5L. The one thing that still matters: a job left running
+on an old Mac could disrupt the Studio (step 4).
+
+The original notes: Do the steps in order. Nothing is deleted before step 4.
 
 ## 1. Rescue what only exists on each Mac (run on the M3, then the M5L)
 

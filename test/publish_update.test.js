@@ -28,3 +28,9 @@ test('files the publisher rewrote never block its update, even where some do not
   assert.equal(git(deploy, 'rev-parse', 'HEAD'), git(main, 'rev-parse', 'HEAD'));
   assert.equal(git(deploy, 'status', '--porcelain'), '');
 });
+
+test('photo filing may write; every other publisher step keeps the job read-only', () => {
+  const unset = script.split('\n').filter((line) => line.includes('env -u PGOPTIONS'));
+  assert.equal(unset.length, 1);
+  assert.match(unset[0], /^env -u PGOPTIONS node scripts\/build_photo_library\.js /);
+});
