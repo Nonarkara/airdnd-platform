@@ -21,6 +21,7 @@ import { fileURLToPath } from 'node:url';
 import { computeMarketStats } from '../src/lib/market_stats.js';
 import { closeDataClient, createDataClient } from './lib/local_db.js';
 import { libraryTotals } from './lib/photo_library.js';
+import { readPhotoFilingNotes } from './lib/photo_log.js';
 
 const PUBLIC = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'public');
 const OUT = path.join(PUBLIC, 'data', 'market.json');
@@ -88,7 +89,9 @@ async function fromDatabase() {
     FROM channel_messages WHERE message_date > now() - interval '30 days' GROUP BY 1 ORDER BY 3 DESC, 1`);
   const library = await libraryTotals(db).catch((error) => { console.warn(`[market] no photo library figures: ${error.message}`); return null; });
 
-  return { source: 'archive', posts, archive: { asOf: new Date().toISOString(), messages, photos, since: monthly[0]?.month || null, sources, library }, history: monthly };
+  const photoFiling = readPhotoFilingNotes(path.join(process.env.AIRDND_LOG_DIR || '/Volumes/Data/AirDnD/logs', 'publish-photos.log'));
+
+  return { source: 'archive', posts, archive: { asOf: new Date().toISOString(), messages, photos, since: monthly[0]?.month || null, sources, library, photoFiling }, history: monthly };
 }
 
 try {
