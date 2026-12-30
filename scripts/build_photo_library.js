@@ -48,9 +48,12 @@ try {
     await pool.query(inherit);
     while (Date.now() < deadline) {
       const { rows } = await pool.query(`
-        SELECT DISTINCT ON (coalesce(photo_telegram_id, -id)) id, photo_telegram_id::text AS photo_id, supabase_url, local_path, mime_type FROM photo_archive
+        -- Group reposts by Telegram ID and keep each unidentified row separate.
+        SELECT DISTINCT ON (photo_telegram_id, CASE WHEN photo_telegram_id IS NULL THEN id END)
+          id, photo_telegram_id::text AS photo_id, supabase_url, local_path, mime_type
+        FROM photo_archive
         WHERE sha256 IS NULL AND file_missing_at IS NULL AND id <> ALL($1::bigint[])
-        ORDER BY coalesce(photo_telegram_id, -id), message_date DESC NULLS LAST LIMIT 200`, [unreadable]);
+        ORDER BY photo_telegram_id, CASE WHEN photo_telegram_id IS NULL THEN id END, message_date DESC NULLS LAST LIMIT 200`, [unreadable]);
       if (!rows.length) break;
       for (const row of rows) {
         if (Date.now() >= deadline) break;
@@ -64,7 +67,7 @@ try {
           const stored = await storePhoto(db, fs.readFileSync(file), { mime: row.mime_type || 'image/jpeg', linkFrom: file });
           // The id stays text: it has 19 digits, and a JavaScript number would
           // round it to the id of the next photo in the album.
-          await pool.query('UPDATE photo_archive SET sha256 = $1, file_missing_at = NULL WHERE id = $2 OR (photo_telegram_id = $3::bigint AND sha256 IS NULL)', [stored.sha256, row.id, row.photo_id]);
+          await pool.query('UPDATE photo_archive SET sha256 = $1, file_missing_at = NULL WHERE id = $2 OR (photo_telegram_id = $3 AND sha256 IS NULL)', [stored.sha256, row.id, row.photo_id]);
           filed += 1;
           inARow = 0;
         } catch (error) {

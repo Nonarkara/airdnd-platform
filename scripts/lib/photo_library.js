@@ -244,7 +244,7 @@ export async function canonicalPhotos(client, urls) {
   const shas = [...keys.values()].filter((key) => /^[0-9a-f]{64}$/.test(key));
   const { rows } = await client.pool.query(
     `WITH wanted AS (
-       SELECT photo_telegram_id::text AS key, sha256 FROM photo_archive WHERE photo_telegram_id = ANY($1::bigint[]) AND sha256 IS NOT NULL
+       SELECT photo_telegram_id::text AS key, sha256 FROM photo_archive WHERE photo_telegram_id::text = ANY($1::text[]) AND sha256 IS NOT NULL
        UNION SELECT sha256, sha256 FROM photo_files WHERE sha256 = ANY($2)
      ), dated AS (
        SELECT sha256, max(message_date) AS posted FROM photo_archive WHERE sha256 IN (SELECT sha256 FROM wanted) GROUP BY sha256
