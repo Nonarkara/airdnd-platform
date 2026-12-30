@@ -32,10 +32,23 @@ function sourceFile(row) {
 
 const db = createDataClient();
 const { pool } = db;
+let filingSession;
 try {
   const report = process.argv.includes('--report');
+  if (!report) {
+    // Keep the lock on a dedicated session while the pool handles the queries.
+    // Closing that session also releases the lock after an interrupted run.
+    filingSession = await pool.connect();
+    const { rows: [lock] } = await filingSession.query(
+      "SELECT pg_try_advisory_lock(hashtext('airdnd photo filing')) AS acquired",
+    );
+    if (!lock.acquired) {
+      console.log('[photo-library] another filing run is active, skipping');
+      filingSession.release(true);
+      filingSession = null;
+    }
+  }
   if (report && !(await photoLibraryExists(db))) throw new Error('the photo library has not been built yet');
-  await ensurePhotoLibrary(db);
   // The station's table came from the old host, where the Telegram id is TEXT;
   // schema.sql says BIGINT. Nothing here may assume either, and anything that is
   // not an id (an empty string, say) must not tie two posts together.
@@ -44,7 +57,8 @@ try {
   const inherit = `UPDATE photo_archive a SET sha256 = k.sha256, file_missing_at = NULL
     FROM (SELECT DISTINCT ON (photo_telegram_id) photo_telegram_id, sha256 FROM photo_archive WHERE sha256 IS NOT NULL AND ${photoId} IS NOT NULL) k
     WHERE a.sha256 IS NULL AND a.photo_telegram_id = k.photo_telegram_id`;
-  if (!report) {
+  if (filingSession) {
+    await ensurePhotoLibrary(db);
     let filed = 0;
     let missing = 0;
     let inARow = 0;
@@ -82,8 +96,11 @@ try {
     }
     console.log(`[photo-library] filed ${filed}, no file on disk for ${missing}, unreadable ${unreadable.length}`);
   }
-  const t = await libraryTotals(db);
-  console.log(`[photo-library] posted ${t.posted} times · ${t.pictures} different pictures in ${t.files} files (${(t.bytes / 1e9).toFixed(2)} GB) · ${t.posted - t.filed - t.missing} still to file · ${t.missing} without a file`);
+  if (report || filingSession) {
+    const t = await libraryTotals(db);
+    console.log(`[photo-library] posted ${t.posted} times · ${t.pictures} different pictures in ${t.files} files (${(t.bytes / 1e9).toFixed(2)} GB) · ${t.posted - t.filed - t.missing} still to file · ${t.missing} without a file`);
+  }
 } finally {
+  filingSession?.release(true);
   await closeDataClient();
 }
