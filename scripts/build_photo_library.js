@@ -36,9 +36,13 @@ try {
   const report = process.argv.includes('--report');
   if (report && !(await photoLibraryExists(db))) throw new Error('the photo library has not been built yet');
   await ensurePhotoLibrary(db);
+  // The station's table came from the old host, where the Telegram id is TEXT;
+  // schema.sql says BIGINT. Nothing here may assume either, and anything that is
+  // not an id (an empty string, say) must not tie two posts together.
+  const photoId = `substring(photo_telegram_id::text FROM '^-?[0-9]{6,19}$')`;
   // A repost of a photo already filed needs no disk work at all.
   const inherit = `UPDATE photo_archive a SET sha256 = k.sha256, file_missing_at = NULL
-    FROM (SELECT DISTINCT ON (photo_telegram_id) photo_telegram_id, sha256 FROM photo_archive WHERE sha256 IS NOT NULL AND photo_telegram_id IS NOT NULL) k
+    FROM (SELECT DISTINCT ON (photo_telegram_id) photo_telegram_id, sha256 FROM photo_archive WHERE sha256 IS NOT NULL AND ${photoId} IS NOT NULL) k
     WHERE a.sha256 IS NULL AND a.photo_telegram_id = k.photo_telegram_id`;
   if (!report) {
     let filed = 0;
@@ -48,9 +52,9 @@ try {
     await pool.query(inherit);
     while (Date.now() < deadline) {
       const { rows } = await pool.query(`
-        SELECT DISTINCT ON (coalesce(photo_telegram_id, -id)) id, photo_telegram_id::text AS photo_id, supabase_url, local_path, mime_type FROM photo_archive
+        SELECT DISTINCT ON (coalesce(${photoId}, (-id)::text)) id, ${photoId} AS photo_id, supabase_url, local_path, mime_type FROM photo_archive
         WHERE sha256 IS NULL AND file_missing_at IS NULL AND id <> ALL($1::bigint[])
-        ORDER BY coalesce(photo_telegram_id, -id), message_date DESC NULLS LAST LIMIT 200`, [unreadable]);
+        ORDER BY coalesce(${photoId}, (-id)::text), message_date DESC NULLS LAST LIMIT 200`, [unreadable]);
       if (!rows.length) break;
       for (const row of rows) {
         if (Date.now() >= deadline) break;
@@ -64,7 +68,7 @@ try {
           const stored = await storePhoto(db, fs.readFileSync(file), { mime: row.mime_type || 'image/jpeg', linkFrom: file });
           // The id stays text: it has 19 digits, and a JavaScript number would
           // round it to the id of the next photo in the album.
-          await pool.query('UPDATE photo_archive SET sha256 = $1, file_missing_at = NULL WHERE id = $2 OR (photo_telegram_id = $3::bigint AND sha256 IS NULL)', [stored.sha256, row.id, row.photo_id]);
+          await pool.query('UPDATE photo_archive SET sha256 = $1, file_missing_at = NULL WHERE id = $2 OR (photo_telegram_id = $3 AND sha256 IS NULL)', [stored.sha256, row.id, row.photo_id]);
           filed += 1;
           inARow = 0;
         } catch (error) {

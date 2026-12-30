@@ -224,7 +224,8 @@ export async function findByTelegramId(client, photoId) {
   return { sha256: rows[0].sha256, key: rows[0].storage_key, url: publicUrl(rows[0].storage_key), bytes: rows[0].bytes, pictureId: rows[0].picture_id, isNewFile: false };
 }
 
-// Telegram photo ids have 19 digits and must fit a BIGINT.
+// Telegram photo ids have 19 digits and must fit a BIGINT. No query casts $n to
+// one: the column is TEXT on the station, so Postgres takes the type from it.
 const isPhotoId = (key) => /^\d{6,19}$/.test(key) && BigInt(key) <= 9223372036854775807n;
 
 /**
@@ -244,7 +245,7 @@ export async function canonicalPhotos(client, urls) {
   const shas = [...keys.values()].filter((key) => /^[0-9a-f]{64}$/.test(key));
   const { rows } = await client.pool.query(
     `WITH wanted AS (
-       SELECT photo_telegram_id::text AS key, sha256 FROM photo_archive WHERE photo_telegram_id = ANY($1::bigint[]) AND sha256 IS NOT NULL
+       SELECT photo_telegram_id::text AS key, sha256 FROM photo_archive WHERE photo_telegram_id = ANY($1) AND sha256 IS NOT NULL
        UNION SELECT sha256, sha256 FROM photo_files WHERE sha256 = ANY($2)
      ), dated AS (
        SELECT sha256, max(message_date) AS posted FROM photo_archive WHERE sha256 IN (SELECT sha256 FROM wanted) GROUP BY sha256
