@@ -6,8 +6,9 @@
  *   node scripts/build_photo_library.js --seconds 0     until finished
  *   node scripts/build_photo_library.js --report        counts only, changes nothing
  *
- * The publisher runs the 60-second form, so the archive files itself without a
- * long job. Originals are never moved or deleted; the library links to them.
+ * The publisher gives it ten minutes a release (--seconds 600), so the archive
+ * files itself without a long job. Originals are never moved or deleted; the
+ * library links to them.
  */
 import 'dotenv/config';
 import fs from 'node:fs';

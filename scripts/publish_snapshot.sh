@@ -75,8 +75,9 @@ bash scripts/update_intake.sh "$after" >> "$LOG_DIR/intake-update.log" 2>&1 || l
 # Each step is short and picks up where it stopped; neither blocks a release.
 node scripts/resolve_map_links.js >> "$LOG_DIR/publish-refresh.log" 2>&1 || log "warn: map links not opened this run"
 # Filing is the one step that writes to the database, so it drops the read-only
-# setting the release job runs with. It only fills the photo library.
-env -u PGOPTIONS node scripts/build_photo_library.js --seconds 60 >> "$LOG_DIR/publish-photos.log" 2>&1 || log "warn: photo library step failed (see publish-photos.log)"
+# setting the release job runs with. It only fills the photo library. It gets up
+# to ten minutes a run, and ends early once there is nothing left to file.
+env -u PGOPTIONS node scripts/build_photo_library.js --seconds 600 >> "$LOG_DIR/publish-photos.log" 2>&1 || log "warn: photo library step failed (see publish-photos.log)"
 
 node scripts/refresh_public_snapshot.js > "$LOG_DIR/publish-refresh.log" 2>&1 || fail "snapshot refresh failed (see publish-refresh.log)"
 node scripts/refresh_feed_snapshot.js >> "$LOG_DIR/publish-refresh.log" 2>&1 || log "warn: feed refresh failed — keeping previous feed.json"
