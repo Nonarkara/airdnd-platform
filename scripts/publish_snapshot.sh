@@ -27,9 +27,13 @@ mkdir -p "$STATE_DIR" "$LOG_DIR"
 log() { echo "[$(date '+%Y-%m-%d %H:%M:%S %z')] $*"; }
 
 LOCK="$STATE_DIR/publish.lock"
+# A lock is abandoned only when its publisher is gone: a slow run may well pass
+# 30 minutes, and a second one would build into the same folder.
+holder_alive() { local pid; pid=$(cat "$LOCK/pid" 2>/dev/null) && ps -p "$pid" -o command= 2>/dev/null | grep -q publish_snapshot; }
 if ! mkdir "$LOCK" 2>/dev/null; then
-  if [ -n "$(find "$LOCK" -maxdepth 0 -mmin +30 2>/dev/null)" ]; then rm -rf "$LOCK"; mkdir "$LOCK"; else exit 0; fi
+  if [ -n "$(find "$LOCK" -maxdepth 0 -mmin +30 2>/dev/null)" ] && ! holder_alive; then rm -rf "$LOCK"; mkdir "$LOCK"; else exit 0; fi
 fi
+echo $$ > "$LOCK/pid"
 trap 'rm -rf "$LOCK"' EXIT
 
 # Every run past the rate limit reports to the watchdog, which alerts the
