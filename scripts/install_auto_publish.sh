@@ -1,5 +1,5 @@
 #!/bin/bash
-# Publishes the site from the Studio every three hours, reading the database only.
+# Publishes the site from the Studio every ten minutes, reading the database only.
 # Run once on the Studio. It adds its own LaunchAgent and leaves the intake, the
 # paused org.nonarkara.airdnd-publish job and the database as they are.
 #
@@ -52,10 +52,11 @@ cat > "$PLIST" <<PLIST
     <key>AIRDND_INTAKE_DIR</key><string>$D/none</string>
     <key>DATABASE_URL</key><string>postgresql://localhost:5432/airdnd</string>
     <key>PGOPTIONS</key><string>-c default_transaction_read_only=on</string>
+    <key>PHOTO_FILING_SECONDS</key><string>60</string>
     <key>CLOUDFLARE_ACCOUNT_ID</key><string>$account</string>
     $watch_intake
   </dict>
-  <key>StartInterval</key><integer>10800</integer>
+  <key>StartInterval</key><integer>600</integer>
   <key>RunAtLoad</key><true/>
   <key>Nice</key><integer>5</integer>
   <key>StandardOutPath</key><string>$LOG</string>
@@ -69,7 +70,7 @@ launchctl bootout "$target/$LABEL" 2>/dev/null
 launchctl enable "$target/$LABEL" 2>/dev/null
 launchctl bootstrap "$target" "$PLIST" || { echo "macOS would not load the job. Paste this whole output to Claude."; exit 1; }
 
-echo "Automatic publishing is on: every 3 hours, and once right now."
+echo "Automatic publishing is on: every 10 minutes, and once right now."
 envfile="$intake/.env"
 if [ -n "$intake" ] && grep -q '^TELEGRAM_BOT_TOKEN=.' "$envfile" 2>/dev/null && grep -q '^TELEGRAM_NOTIFY_CHAT_ID=.' "$envfile"; then
   echo "Failure alerts: to your Telegram."

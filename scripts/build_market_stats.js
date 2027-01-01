@@ -20,6 +20,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { computeMarketStats } from '../src/lib/market_stats.js';
 import { closeDataClient, createDataClient } from './lib/local_db.js';
+import { intakeLedger } from './lib/intake_ledger.js';
 import { libraryTotals } from './lib/photo_library.js';
 import { readPhotoFilingNotes } from './lib/photo_log.js';
 
@@ -89,9 +90,13 @@ async function fromDatabase() {
     FROM channel_messages WHERE message_date > now() - interval '30 days' GROUP BY 1 ORDER BY 3 DESC, 1`);
   const library = await libraryTotals(db).catch((error) => { console.warn(`[market] no photo library figures: ${error.message}`); return null; });
 
+  // The full day-by-channel ledger stays on the station's drive, beside its other state.
+  const ledger = path.join(process.env.AIRDND_STATE_DIR || '/Volumes/Data/AirDnD/state', 'ledger', 'intake.csv');
+  const intake = await intakeLedger(db, ledger).catch((error) => { console.warn(`[market] no intake ledger: ${error.message}`); return null; });
+
   const photoFiling = readPhotoFilingNotes(path.join(process.env.AIRDND_LOG_DIR || '/Volumes/Data/AirDnD/logs', 'publish-photos.log'));
 
-  return { source: 'archive', posts, archive: { asOf: new Date().toISOString(), messages, photos, since: monthly[0]?.month || null, sources, library, photoFiling }, history: monthly };
+  return { source: 'archive', posts, archive: { asOf: new Date().toISOString(), messages, photos, since: monthly[0]?.month || null, sources, library, photoFiling, intake }, history: monthly };
 }
 
 try {

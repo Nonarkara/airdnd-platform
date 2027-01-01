@@ -29,7 +29,7 @@ test('the job publishes with a read-only database and leaves other jobs alone', 
   const t = setup();
   const result = t.run();
   assert.equal(result.status, 0, result.stdout + result.stderr);
-  assert.match(result.stdout, /every 3 hours/);
+  assert.match(result.stdout, /every 10 minutes/);
   assert.match(result.stdout, /Failure alerts: to your Telegram/);
   assert.doesNotMatch(result.stdout + t.plist(), /secret-token/);
   assert.ok(t.plist().includes(`<key>INTAKE_LOG</key><string>${t.at('intake/runtime/logs/intake.log')}</string>`));
