@@ -34,3 +34,8 @@ test('photo filing may write; every other publisher step keeps the job read-only
   assert.equal(unset.length, 1);
   assert.match(unset[0], /^env -u PGOPTIONS node scripts\/build_photo_library\.js /);
 });
+
+test('a lock is taken over only when its publisher is gone', () => {
+  assert.match(script, /-mmin \+30 [^\n]*&& ! holder_alive/);
+  assert.match(script, /echo \$\$ > "\$LOCK\/pid"/);
+});
