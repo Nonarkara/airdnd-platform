@@ -14,7 +14,7 @@ const en = {
   basisHeads: ['Figure', 'What it says', 'What it rests on'],
   rail: {
     open: 'shops still open at 11.30 pm', hours: 'the busiest three hours for adverts', where: 'shops in {province}', districts: 'shops in {district}, the most of any district', reach: 'shops you can phone',
-    price: 'businesses that state a price in writing', photos: 'different pictures behind {posted} photo posts', repeat: 'of adverts repeat an earlier one', names: 'headings used by one phone number',
+    price: 'businesses that state a price in writing', photos: 'different pictures behind {posted} photo posts', repeat: 'of adverts repeat an earlier one', intake: 'of {messages} messages said something new', names: 'headings used by one phone number',
     channels: 'of adverts come from two channels', loud: 'of adverts with a phone number come from ten numbers', history: 'messages stored', about: 'What these figures leave out',
   },
   districts: {
@@ -53,6 +53,13 @@ const en = {
     body: '{posts} adverts came down to {distinct} different texts once dates and emoji were set aside. {cross}% of those texts ran in more than one channel.',
     basis: '{posts} adverts, {from} to {to}',
     sent: 'Adverts sent', distinct: 'Different texts',
+  },
+  intake: {
+    title: '{messages} messages arrived in 30 days. {fresh} said something new.',
+    body: '{repeats} repeated words already stored, and {wordless} had no words, mostly photos. All are kept.',
+    basis: 'every message stored from {from} to {to}. Emoji, numbers and spacing are ignored when comparing words',
+    heads: ['Kind', 'Messages', 'New words', 'Repeats', 'No words'],
+    kinds: { listing: 'Adverts', discussion: 'Talk', feedback: 'Reviews', admin: 'Channel notices', spam: 'Spam', unknown: 'Not sorted' },
   },
   names: {
     title: 'One phone number has posted under {max} different headings',
@@ -116,7 +123,7 @@ const th = {
   basisHeads: ['ตัวเลข', 'ความหมาย', 'ที่มา'],
   rail: {
     open: 'ร้านยังเปิดตอนห้าทุ่มครึ่ง', hours: 'ช่วงที่ลงประกาศมากที่สุด', where: 'ร้านอยู่ใน{province}', districts: 'ร้านใน{district} มากที่สุดในบรรดาเขตและอำเภอ', reach: 'ร้านที่โทรหาได้',
-    price: 'ร้านที่เขียนบอกราคา', photos: 'รูปที่ต่างกัน จากการโพสต์ {posted} ครั้ง', repeat: 'ของประกาศเป็นข้อความซ้ำ', names: 'หัวข้อประกาศที่ใช้กับเบอร์เดียว',
+    price: 'ร้านที่เขียนบอกราคา', photos: 'รูปที่ต่างกัน จากการโพสต์ {posted} ครั้ง', repeat: 'ของประกาศเป็นข้อความซ้ำ', intake: 'ข้อความมีเนื้อหาใหม่ จาก {messages} ข้อความ', names: 'หัวข้อประกาศที่ใช้กับเบอร์เดียว',
     channels: 'ของประกาศมาจากสองช่อง', loud: 'ของประกาศที่มีเบอร์โทรมาจากสิบเบอร์', history: 'ข้อความที่เก็บไว้', about: 'สิ่งที่ตัวเลขนี้ไม่ได้บอก',
   },
   districts: {
@@ -155,6 +162,13 @@ const th = {
     body: 'เมื่อไม่นับวันที่และอีโมจิ ประกาศ {posts} โพสต์เหลือข้อความที่ต่างกัน {distinct} แบบ และ {cross}% ของข้อความเหล่านั้นลงในหลายช่อง',
     basis: 'ประกาศ {posts} โพสต์ {from} ถึง {to}',
     sent: 'ประกาศที่ส่ง', distinct: 'ข้อความที่ต่างกัน',
+  },
+  intake: {
+    title: 'มีข้อความเข้ามา {messages} ข้อความใน 30 วัน มีเนื้อหาใหม่ {fresh} ข้อความ',
+    body: '{repeats} ข้อความซ้ำกับที่เก็บไว้แล้ว และ {wordless} ข้อความไม่มีตัวหนังสือ ส่วนใหญ่เป็นรูป เก็บไว้ทั้งหมด',
+    basis: 'ข้อความทุกข้อความที่เก็บตั้งแต่ {from} ถึง {to} เมื่อเทียบข้อความจะไม่นับอีโมจิ ตัวเลข และการเว้นวรรค',
+    heads: ['ประเภท', 'ข้อความ', 'เนื้อหาใหม่', 'ซ้ำ', 'ไม่มีตัวหนังสือ'],
+    kinds: { listing: 'ประกาศ', discussion: 'พูดคุย', feedback: 'รีวิว', admin: 'ประกาศของช่อง', spam: 'สแปม', unknown: 'ยังไม่จัดประเภท' },
   },
   names: {
     title: 'เบอร์โทรเดียวเคยใช้หัวข้อประกาศต่างกันถึง {max} แบบ',
@@ -218,7 +232,7 @@ const zh = {
   basisHeads: ['数字', '含义', '依据'],
   rail: {
     open: '家店晚上 11:30 仍营业', hours: '广告最集中的三个小时', where: '家店在 {province}', districts: '家店在 {district}，各区最多', reach: '家店可致电',
-    price: '家店用文字标明价格', photos: '张不同的照片，共发布 {posted} 次', repeat: '的广告是重复内容', names: '种标题共用一个电话',
+    price: '家店用文字标明价格', photos: '张不同的照片，共发布 {posted} 次', repeat: '的广告是重复内容', intake: '条消息有新内容（共 {messages} 条）', names: '种标题共用一个电话',
     channels: '的广告来自两个频道', loud: '的带电话广告来自十个号码', history: '条已保存的消息', about: '这些数字没有说明的事',
   },
   districts: {
@@ -257,6 +271,13 @@ const zh = {
     body: '去掉日期和表情后，{posts} 条广告只有 {distinct} 种不同的文字，其中 {cross}% 出现在多个频道。',
     basis: '{from} 至 {to} 的 {posts} 条广告',
     sent: '发出的广告', distinct: '不同的文字',
+  },
+  intake: {
+    title: '30 天内收到 {messages} 条消息，其中 {fresh} 条有新内容。',
+    body: '{repeats} 条与已保存的文字重复，{wordless} 条没有文字，多为图片。全部保留。',
+    basis: '{from} 至 {to} 保存的全部消息。比较文字时忽略表情、数字和空格',
+    heads: ['类别', '消息', '新内容', '重复', '无文字'],
+    kinds: { listing: '广告', discussion: '闲聊', feedback: '评价', admin: '频道通知', spam: '垃圾信息', unknown: '未分类' },
   },
   names: {
     title: '同一个电话号码用过 {max} 种标题',

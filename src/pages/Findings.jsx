@@ -56,7 +56,7 @@ function buildFindings({ market, text, num, day, language, locale, nowMs }) {
     [prices.hourly ? say('price', 'withMedian', { n: prices.hourly.businesses, median: num(prices.hourly.median), low: num(prices.hourly.low), high: num(prices.hourly.high) }) : text.price.body, text.price.correction],
     <Units total={prices.businesses} marked={prices.statingAPrice} note={text.square.business} labels={[`${text.price.yes}, ${num(prices.statingAPrice)}`, `${text.price.no}, ${num(prices.businesses - prices.statingAPrice)}`]} />);
 
-  add('hours', `${clock(posting.busiest.startHour)}–${clock(posting.busiest.endHour)}`, {}, say('hours', 'title', { start: clock(posting.busiest.startHour), end: clock(posting.busiest.endHour) }), basis('hours', span),
+  add('hours', `${clock(posting.busiest.startHour).slice(0, 2)}–${clock(posting.busiest.endHour).slice(0, 2)}`, {}, say('hours', 'title', { start: clock(posting.busiest.startHour), end: clock(posting.busiest.endHour) }), basis('hours', span),
     [say('hours', 'body', { share: Math.round(posting.busiest.share) })], <Columns label={text.hours.chart} columns={hourly(posting.byHour)} tick={hourTick} span={[0, 1, 2].map((i) => (posting.busiest.startHour + i) % 24)} />);
 
   const library = archive?.library;
@@ -91,6 +91,13 @@ function buildFindings({ market, text, num, day, language, locale, nowMs }) {
     add('loud', `${share}%`, {}, say('loud', 'title', { share }), basis('loud', { posts: num(businesses.postsWithPhone), count: num(businesses.identified) }),
       [say('loud', 'body', { median: num(businesses.medianPosts), max: num(businesses.maxPosts) })],
       <Units total={100} marked={share} note={text.square.percent} labels={text.loudKey.map((label) => fill(label, { share, rest: 100 - share }))} />);
+  }
+  const intake = archive?.intake;
+  if (intake?.messages) {
+    const values = { messages: num(intake.messages), fresh: num(intake.fresh), repeats: num(intake.repeats), wordless: num(intake.wordless) };
+    add('intake', values.fresh, values, say('intake', 'title', values), basis('intake', { from: day(intake.from), to: day(intake.to) }),
+      [say('intake', 'body', values)],
+      <Table heads={text.intake.heads} rows={intake.kinds.map((row) => [text.intake.kinds[row.kind] || row.kind, row.messages, row.fresh, row.repeats, row.wordless])} />);
   }
   if (archive && history?.length > 1) {
     add('history', num(archive.messages), {}, say('history', 'title', { messages: num(archive.messages), photos: num(archive.photos) }), basis('history', {}),

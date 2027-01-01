@@ -37,6 +37,9 @@ trap 'rm -rf "$LOCK"' EXIT
 watch() { node "$REPO/scripts/ops_watch.mjs" --event "$1" ${2:+--detail "$2"} >> "$LOG_DIR/ops-watch.log" 2>&1; }
 fail() { log "$1"; watch fail "$1"; exit 1; }
 
+# First, and even when paused: the intake needs the database too.
+[ -f "$REPO/scripts/db_guard.sh" ] && { bash "$REPO/scripts/db_guard.sh" >> "$LOG_DIR/db-guard.log" 2>&1 || log "warn: database not answering (see db-guard.log)"; }
+
 now=$(date +%s)
 RECEIPT="$STATE_DIR/verified_release"
 read -r last last_revision last_hash 2>/dev/null < "$RECEIPT" || {
@@ -75,9 +78,10 @@ bash scripts/update_intake.sh "$after" >> "$LOG_DIR/intake-update.log" 2>&1 || l
 # Each step is short and picks up where it stopped; neither blocks a release.
 node scripts/resolve_map_links.js >> "$LOG_DIR/publish-refresh.log" 2>&1 || log "warn: map links not opened this run"
 # Filing is the one step that writes to the database, so it drops the read-only
-# setting the release job runs with. It only fills the photo library. It gets up
-# to ten minutes a run, and ends early once there is nothing left to file.
-env -u PGOPTIONS node scripts/build_photo_library.js --seconds 600 >> "$LOG_DIR/publish-photos.log" 2>&1 || log "warn: photo library step failed (see publish-photos.log)"
+# setting the release job runs with. It only fills the photo library, ends early
+# once there is nothing left, and is kept short where the job runs often, so a
+# long filing run never delays new listings.
+env -u PGOPTIONS node scripts/build_photo_library.js --seconds "${PHOTO_FILING_SECONDS:-600}" >> "$LOG_DIR/publish-photos.log" 2>&1 || log "warn: photo library step failed (see publish-photos.log)"
 
 node scripts/refresh_public_snapshot.js > "$LOG_DIR/publish-refresh.log" 2>&1 || fail "snapshot refresh failed (see publish-refresh.log)"
 node scripts/refresh_feed_snapshot.js >> "$LOG_DIR/publish-refresh.log" 2>&1 || log "warn: feed refresh failed — keeping previous feed.json"
