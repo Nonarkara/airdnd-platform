@@ -122,7 +122,10 @@ function fillMonths(history) {
   return out;
 }
 
-const ESSAY_BODIES = { 'nine-in-ten': lazy(() => import('../essays/nine-in-ten')) };
+const ESSAY_BODIES = {
+  'everything-but-the-price': lazy(() => import('../essays/everything-but-the-price')),
+  'nine-in-ten': lazy(() => import('../essays/nine-in-ten')),
+};
 
 function Essay({ essay, day, back }) {
   const Body = ESSAY_BODIES[essay.slug];

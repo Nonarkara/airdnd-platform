@@ -3,6 +3,13 @@ export const SITE = 'https://sabaisabai-airdnd.pages.dev';
 
 export const ESSAYS = [
   {
+    slug: 'everything-but-the-price',
+    title: 'Everything but the price',
+    deck: 'Massage adverts usually give a phone number, and often a map and hours. We found a price in words for 7 of 126 businesses. We think one line would help.',
+    date: '2027-01-02',
+    minutes: 3,
+  },
+  {
     slug: 'nine-in-ten',
     title: 'Nine adverts in ten have been said before',
     deck: 'Massage shop adverts repeat the same words all day. Our reading is that the way the channels work pushes shops to do it. Five cheap changes would help.',
