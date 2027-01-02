@@ -12,7 +12,7 @@ credential. It is a published string.
 | **Firestore service account** (`otop-firestore-admin`) | `~/.config/otop/firebase-admin.json` (mode 600), named by `FIREBASE_ADMIN_CREDENTIALS` | IAM: `roles/datastore.user` on `sub-i-platform-v3`, and nothing else. A service account obeys no Firestore rules, so the rules cannot protect it — the role is the whole boundary. | Delete the key in the IAM console, create another, and put the new path in `.env`. One key exists; the others were deleted. |
 | Supabase **secret** key (service role) | `.env` only | It was **revoked** — it is no longer on the project. The project is `INACTIVE` and its hostname no longer resolves. | Nothing to rotate: the credential is already dead. Check `api.supabase.com/v1/projects/<ref>/api-keys` — if a secret key is listed, that is a live one. |
 | Supabase **publishable** key | `.env`, `VITE_SUPABASE_*` | Row-level security on the tables. This is a client identifier by design. | Rotate in the dashboard; nothing else depends on it. |
-| Firebase **Web** API key | `.env` as `FIREBASE_API_KEY` and `VITE_FIREBASE_API_KEY` | Google's own documentation: a Firebase Web key is a **client identifier**, not a secret — it ships in browser apps. It is API-restricted to Firebase only, and `firestore.rules` now denies it every read and every write. | Restrict or rotate it in the Cloud console (API Keys API). The key is public by design; the rules, not the key, are what protect the data. |
+| Firebase **Web** API key | `.env` as `FIREBASE_API_KEY` | Google's own documentation: a Firebase Web key is a **client identifier**, not a secret — it ships in browser apps. It is API-restricted to Firebase only, `firestore.rules` denies it every read and every write, and since 3 Jan 2027 **no bundle carries it**: the `/admin` route and the Firebase client were removed. | Restrict or rotate it in the Cloud console (API Keys API). The key is public by design; the rules, not the key, are what protect the data. |
 | Google OAuth (`credentials.json`, `token.json`) | local only, never committed | The keychain and the local file system. | Re-authorise: `node scripts/google_reauth.js`. |
 | Telegram bot token / session | `.env`, `scripts/userbot.js` | The file system; the session string is in the env, not the source. | Re-authenticate with `node scripts/userbot.js`; revoke the bot token with BotFather. |
 | Cloudflare, GitHub | local config (`~/.wrangler`, `gh auth`) | The local machine. | `wrangler login`; `gh auth login`. |
@@ -48,21 +48,17 @@ nothing.
 
 ## What is still open
 
-- **The browser cannot read Firestore.** The public site never did — it reads the
-  published `public/data.json` — but two admin components
-  (`src/components/admin/PopularListings.jsx`, `src/components/admin/AdminDashboard.jsx`)
-  query the database directly and will now be refused. No Air-DnD deployment is
-  live, so nothing breaks today; if one is deployed, those two views need a
-  server-side read instead.
-- **The page-view tracker cannot write.** `src/lib/tracker.js` writes `page_views`
-  and `signals` from the browser; the write is refused, and the tracker turns
-  itself off after the first refusal rather than asking the API the same
-  question on every page. So the browser collects no analytics, and the admin
-  dashboard that reads them is empty. Both now say so: the dashboard states
-  that the numbers are *unknown, not zero* rather than rendering an empty day,
-  and the listing table says the names could not be loaded instead of showing
-  ids that look like unresolved names. Restoring the analytics needs a
-  server-side writer — a service account behind an endpoint — not a browser key.
+- **The browser has no database at all.** The public site reads the published
+  `public/data.json` and nothing else. The `/admin` route, the two components
+  that queried Firestore directly, the sign-in screen and `src/lib/firebase.js`
+  were removed on 3 Jan 2027, and `test/visitor_privacy.test.js` now fails if
+  anything under `src` imports Firebase. `npm uninstall firebase` followed, so
+  the 575 KB client chunk is gone from the build and `firebase-admin` is the
+  only Firebase left in the tree — used by scripts, never by a browser.
+- **There is no analytics.** The page-view tracker that wrote `page_views` and
+  `signals` from the browser is gone, and nothing writes them now. Bringing
+  visitor numbers back needs a **server-side writer** — a service account
+  behind an endpoint — not a browser key.
 - **The Firestore read budget is finite, and a full pass is most of it.** The
   collection holds 14,473 documents; a full pass costs 14,473 reads. Measured:
   a full pass succeeded twice, and after a few more passes even a

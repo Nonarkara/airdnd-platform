@@ -324,3 +324,21 @@ Read at the start of every session. The same mistake never happens twice.
   the same person on the same machine. A check that cannot fail when the
   operator forgets something is a receipt, not a gate — and a receipt that
   cannot go red is not worth keeping.
+
+## 2027-01-03 · A surface that cannot work is deleted, not left failing politely
+
+- **What went wrong:** closing Firestore to clients left `/admin` alive on a
+  live site: a sign-in screen whose every read is refused, an "Admin sign-in
+  is not set up on this build" notice nobody reads, and a 575 KB Firebase
+  chunk loaded to render it. Failing loudly was right while the route still
+  had something to say; once nothing could reach the database, the honest
+  answer was that the route should not exist.
+- **Correct behaviour:** when a dependency is retired, delete every surface
+  that existed only to serve it — route, components, styles, the client
+  module and the dependency itself — and tighten the gate that guarded it.
+  `test/visitor_privacy.test.js` went from "only admin code may import
+  Firebase" to "nothing under `src` may import Firebase", and it failed on
+  exactly the five files being removed before they were removed.
+- **How to recognise:** a page whose only content is an explanation of why it
+  is empty. If the explanation has been there for weeks, the page is not
+  informing anyone — it is waiting to be deleted.

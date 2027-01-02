@@ -8,16 +8,17 @@ const sources = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((entr
   return entry.isDirectory() ? sources(file) : /\.jsx?$/.test(entry.name) ? [file] : [];
 });
 
-// Firebase throws at import on a build without its key. Dec 2026: App.jsx
-// imported it, so every public page would have rendered blank.
-test('only admin code imports Firebase', () => {
-  const allowed = /src\/(lib\/firebase\.js|components\/Login\.jsx|components\/admin\/.*)$/;
+// Firebase threw at import on a build without its key, and in Dec 2026 App.jsx
+// imported it, so every public page would have rendered blank. In Jan 2027 the
+// /admin route and the Firebase client were removed outright: the browser has
+// no database to talk to, so nothing in `src` may reach for one.
+test('no source file imports Firebase', () => {
   const offenders = sources('src').filter((file) => /from ['"][^'"]*firebase/.test(readFileSync(file, 'utf8')));
-  assert.deepEqual(offenders.filter((file) => !allowed.test(file)), []);
+  assert.deepEqual(offenders, []);
 });
 
 test('public pages read only published files, and tell nobody who is reading', () => {
-  for (const file of sources('src').filter((name) => !/admin|Login|firebase|supabase/.test(name))) {
+  for (const file of sources('src')) {
     const code = readFileSync(file, 'utf8');
     for (const [, url] of code.matchAll(/fetch\(\s*['"`]([^'"`]+)/g)) assert.match(url, /^\//, `${file} fetches ${url}`);
     assert.doesNotMatch(code, /sendBeacon|ipapi|ipinfo|geolocation-db/, file);

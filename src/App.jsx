@@ -16,7 +16,6 @@ const Photos = lazy(() => import('./pages/Photos'));
 const Findings = lazy(() => import('./pages/Findings'));
 const Health = lazy(() => import('./pages/Health'));
 const About = lazy(() => import('./pages/About'));
-const AdminApp = lazy(() => import('./components/admin/AdminApp'));
 
 const REFRESH_MS = 120_000; // the station publishes at most every ten minutes
 
@@ -112,8 +111,6 @@ export default function App() {
     const essay = ESSAYS.find((item) => essayPath(item) === pathname);
     document.title = `${(shop && shop.name) || essay?.title || text.nav[key]} · Sabai Sabai`;
   }, [area, pathname, site, text]);
-
-  if (area === '/admin') return <Suspense fallback={null}><AdminApp /></Suspense>;
 
   return (
     <SiteContext.Provider value={site}>

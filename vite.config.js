@@ -94,7 +94,6 @@ export default defineConfig({
         // cacheable chunks instead.
         manualChunks(id) {
           if (!id.includes('node_modules')) return undefined;
-          if (id.includes('firebase')) return 'vendor-firebase';
           if (id.includes('leaflet')) return 'vendor-leaflet';
           if (id.includes('react')) return 'vendor-react';
           return undefined;
