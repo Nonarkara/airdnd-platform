@@ -8,6 +8,10 @@
 # break: the deploy silently served an OLD bundle, the registry artefacts are
 # missing or truncated, and the SPA fallback stopped catching deep links.
 # Any of those and the page is up while showing nothing, or showing yesterday.
+#
+# The first check compares the live bundle with the local build directory, and
+# on its own that is not enough: a local directory can be as stale as the site.
+# The build stamp (check 1b) is what makes "is the site current?" answerable.
 set -uo pipefail
 
 BASE="${BASE:-https://otop.pages.dev}"
@@ -41,6 +45,53 @@ if [[ -d "$DIST" ]]; then
   fi
 else
   say "bundle vs local dist" "skipped — no $DIST"
+fi
+
+# 1b. THE BUILD STAMP. Check 1 asks whether the live bundle is the one in the
+#     local folder, and that question has an answer even when both are three
+#     weeks old — which is exactly what happened: every check here passed while
+#     the site served a build from 12 December. The stamp records the commit a
+#     build came from, so this asks the question that matters: is the live site
+#     current? A site with no stamp was deployed by a build that did not record
+#     its source, and that is a failure rather than a pass.
+expected_sha=$(git rev-parse --verify --quiet origin/main 2>/dev/null || git rev-parse --verify --quiet HEAD 2>/dev/null || true)
+stamp=$(curl -sS --max-time "$TIMEOUT" "$BASE/build.json" || true)
+if [[ -z "$expected_sha" ]]; then
+  say "build stamp" "skipped — no git repository here"
+elif [[ -z "$stamp" ]]; then
+  bad "build stamp" "no build.json — the live site was deployed by a build that did not record its source"
+else
+  stamp_line=$(node -e '
+    let raw = ""; process.stdin.on("data", (c) => { raw += c; });
+    process.stdin.on("end", () => {
+      let d; try { d = JSON.parse(raw); } catch { console.log("NOSTAMP"); return; }
+      if (!d.sha) { console.log("NOSTAMP"); return; }
+      if (d.dirty) { console.log("DIRTY " + d.sha + " " + (d.dirtyPaths || []).length); return; }
+      console.log("OK " + d.sha);
+    });
+  ' <<<"$stamp")
+  case "$stamp_line" in
+    OK*)
+      live_sha="${stamp_line#OK }"
+      if [[ "$live_sha" == "$expected_sha" ]]; then
+        say "build stamp" "match (${live_sha:0:7} = main)"
+      else
+        bad "build stamp" "live ${live_sha:0:7} != main ${expected_sha:0:7} — the site is behind main"
+      fi
+      ;;
+    DIRTY*)
+      bad "build stamp" "built from uncommitted changes (${stamp_line##* } paths) — not reproducible from the repository"
+      ;;
+    NOSTAMP)
+      # A path that is not a file gets the SPA shell, so an unparseable body
+      # means the same thing as an empty one: this build never recorded where
+      # it came from, and nothing here can say how old the site is.
+      bad "build stamp" "no build.json — the live site was deployed by a build that did not record its source"
+      ;;
+    *)
+      bad "build stamp" "${stamp_line#ERR }"
+      ;;
+  esac
 fi
 
 # 2. The Atlas chunk is split out, so a broken lazy import shows as a blank
