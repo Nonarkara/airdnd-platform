@@ -76,7 +76,7 @@
   },
   "dependencies": {
     "@fontsource/ibm-plex-sans-thai": "^6.0.0",
-    "@fontsource/josefin-sans": "^6.0.1",
+    "@fontsource/josefin-sans": "^6.0.2",
     "@google/genai": "^3.12.0",
     "@supabase/supabase-js": "^2.108.1",
     "dotenv": "^18.0.10",
@@ -87,7 +87,7 @@
     "leaflet": "^1.9.4",
     "leaflet.heat": "^1.0.1",
     "leaflet.markercluster": "^2.0.0",
-    "node-telegram-bot-api": "^0.67.0",
+    "node-telegram-bot-api": "^2.5.1",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "react-router-dom": "^7.13.2",
@@ -114,10 +114,10 @@
     "eslint-plugin-react-hooks": "^7.0.1",
     "eslint-plugin-react-refresh": "^0.5.8",
     "globals": "^17.15.1",
-    "hono": "^5.0.6",
+    "hono": "^5.0.7",
     "pg": "^8.23.0",
     "playwright": "^1.61.0",
-    "satori": "^0.67.1",
+    "satori": "^0.67.2",
     "vite": "^8.4.6",
     "wrangler": "^4.130.0"
   }
