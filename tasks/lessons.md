@@ -306,3 +306,21 @@ Read at the start of every session. The same mistake never happens twice.
 - "Address known" was 9 of 79 because the parser read the advert's words. The answer was in the link each advert already carried.
 - Line length is a measured thing. Count the characters on rendered lines; a `ch` width in CSS is not a character count (a `ch` in Plex is about 1.2 letters).
 - A part-year is not a year. Never headline a figure from the year the data was fetched in.
+
+## 2027-01-02 · A verifier that compares the live site with a local folder passes when both are stale
+
+- **What went wrong:** `verify-live.sh` checked that the live bundle was the
+  bundle in `dist-otop`, and reported 24 of 24 for three weeks. Both were the
+  build from 12 December. `main` had carried a fix to the home view since the
+  27th and it had never been deployed, because nothing asked whether the site
+  was *current* — only whether it matched a directory that was equally old.
+- **Correct behaviour:** the artefact under test has to carry its own
+  provenance. Every build writes `build.json` with the commit it came from and
+  whether the tree was dirty; the verifier reads that from the live site and
+  compares it with `main`. A site with no stamp fails: it was deployed by a
+  build that did not record where it came from, so nothing can say how old it
+  is. `scripts/otop/stamp.mjs` writes it, `otop:ship` runs it before deploying.
+- **How to recognise:** any green check whose two sides are both produced by
+  the same person on the same machine. A check that cannot fail when the
+  operator forgets something is a receipt, not a gate — and a receipt that
+  cannot go red is not worth keeping.
