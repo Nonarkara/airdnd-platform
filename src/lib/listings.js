@@ -1,5 +1,12 @@
 // Which of a listing's photos may be shown.
+import hidden from './hidden_media.json' with { type: 'json' };
 import { isFlaggedUnsafe } from './listing_contract.js';
+
+const HIDDEN_PHONES = new Set(hidden.phones);
+const HIDDEN_PHOTOS = new Set(hidden.photos);
+/** True for a number, or a list of numbers, that a person has hidden. */
+export const isHiddenPhone = (phone) => String(phone || '').split(/[\s,/]+/).some((part) => HIDDEN_PHONES.has(part.replace(/\D/g, '').slice(-9)));
+export const isHiddenPhoto = (url) => HIDDEN_PHOTOS.has(String(url || '').match(/[0-9a-f]{64}/)?.[0]);
 
 const UNSAFE_VISUAL_TAGS = new Set([
   'Adult Entertainment',
@@ -58,7 +65,7 @@ export function hasUnsafeVisualSignal(listing) {
 }
 
 export function isListingMediaSafe(listing) {
-  return !isFlaggedUnsafe(listing?.isSafeImage) && !isFlaggedUnsafe(listing?.is_safe_image) && !hasUnsafeVisualSignal(listing);
+  return !isHiddenPhone(listing?.phone) && !isFlaggedUnsafe(listing?.isSafeImage) && !isFlaggedUnsafe(listing?.is_safe_image) && !hasUnsafeVisualSignal(listing);
 }
 
 export function getSafeListingGalleryUrls(listing) {

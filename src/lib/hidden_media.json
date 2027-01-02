@@ -1,0 +1,16 @@
+{
+  "about": "Shops (last 9 digits of the number) and pictures (SHA-256) that a person looked at and hid. The screen that reads words cannot see pictures.",
+  "phones": [
+    "632020278"
+  ],
+  "photos": [
+    "10d691ceb0c0fd5f7eb95229c3450dcef35404786bb83c0978cac306432e0ee6",
+    "0d840a3bb4f0216ec8c4887ada19f85870a9ee4d12e461273bfcd603e25e644b",
+    "7ec81edd630eb3e7c1e951b8cafc361b0dde89fe89f005aa72a9dcefcb9a0028",
+    "92c70f71051ccdad1c09df620acd0529e06e025303affa487c75a0311294e0a8",
+    "75fac0136c8dcc9b1748ce28311f7ada936b9ff016fd49665f59730d0bf9f2be",
+    "cc90006f125608a14a41a4d1ac43b46dbba64e219f8a04e6c79f727b75868b18",
+    "1244c2a821c679c4e139d928847f6c9ceace7741aa52269ab0ec95b1d5447e18",
+    "81765499534e889e125672e53ed27fd1512a22f0174e46cf05dd9119298a32c5"
+  ]
+}

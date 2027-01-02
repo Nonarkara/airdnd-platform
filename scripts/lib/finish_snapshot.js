@@ -4,7 +4,7 @@ import { buildAdminIndex } from './geo_index.js';
 import { attachMapPlaces } from './map_links.js';
 import { prepareAdminIndex } from '../../src/lib/place_resolver.js';
 import { buildShops } from '../../src/lib/shops.js';
-import { isListingMediaSafe } from '../../src/lib/listings.js';
+import { isHiddenPhoto, isListingMediaSafe } from '../../src/lib/listings.js';
 import { pictureKey, uniquePhotos } from '../../src/lib/photo_identity.js';
 
 export const PHOTOS_PER_SHOP = Number(process.env.SNAPSHOT_PHOTOS_PER_LISTING || 24);
@@ -22,7 +22,7 @@ function photosOf(shop, canonical) {
     if (!other) kept.set(photo.picture, photo);
     else if (photo.posted > other.posted) kept.set(photo.picture, photo); // same place in the order
   }
-  return [...kept.values()].map((photo) => photo.url);
+  return [...kept.values()].map((photo) => photo.url).filter((url) => !isHiddenPhoto(url));
 }
 
 /** @param canonical Map from photo_library.canonicalPhotos; empty when there is no library. */

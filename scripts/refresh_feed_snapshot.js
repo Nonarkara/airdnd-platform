@@ -20,6 +20,7 @@ import { fileURLToPath } from 'url';
 import { createDataClient, closeDataClient } from './lib/local_db.js';
 import { telegramPostKey } from './lib/telegram_post_key.js';
 import { uniquePhotos } from '../src/lib/photo_identity.js';
+import { screenFeed } from './lib/screen_feed.js';
 import { rewriteMediaUrl } from '../src/lib/media.js';
 import dotenv from 'dotenv';
 import { formatTelLink, formatLineUrl, formatTelegramUrl, formatMapsUrl, inferCityFromLocation } from '../src/lib/normalization.js';
@@ -290,7 +291,7 @@ async function main() {
       })).sort((a, b) => new Date(b.messageDate) - new Date(a.messageDate));
 
       const feedOutPath = path.join(__dirname, '../public/feed.json');
-      fs.writeFileSync(feedOutPath, JSON.stringify(fallbackCards, null, 2));
+      fs.writeFileSync(feedOutPath, JSON.stringify(screenFeed(fallbackCards, dataListings), null, 2));
       // Say so. This fallback is the deduplicated directory wearing the feed's
       // clothes — one card per business, not the per-post firehose the tab
       // claims to be. Without this marker the LIVE tab silently becomes a
@@ -445,7 +446,9 @@ async function main() {
 
   // The publisher keeps the previous feed when this step fails.
   if (!finalCards.length) throw new Error(`no card from ${messages.length} messages and ${photos.length} photos`);
-  fs.writeFileSync(path.join(ROOT, 'public', 'feed.json'), JSON.stringify(finalCards, null, 0));
+  // data.json is written just before this step and carries each shop's verdict.
+  const shops = JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'data.json'), 'utf8'));
+  fs.writeFileSync(path.join(ROOT, 'public', 'feed.json'), JSON.stringify(screenFeed(finalCards, shops), null, 0));
   writeFeedMeta({ degraded: false, source: 'channel_messages', cards: finalCards.length });
 
   const withPhotos = finalCards.filter((c) => c.primaryPhoto).length;
